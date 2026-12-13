@@ -39,7 +39,7 @@
             note: 'Nota', duration: 'Duración estimada', weeks: 'semanas',
             hint: 'Selecciona el fármaco e introduce la dosis actual para generar la pauta.',
             badDose: 'Introduce una dosis mayor que 0 mg.',
-            aboveMax: m => `La dosis supera el escalón más alto de la tabla (${m} mg): la pauta empieza en la dosis actual y continúa por la tabla.`,
+            aboveMax: (m, p) => `La dosis supera el escalón más alto de la tabla (${m} mg): hasta llegar a él, cada paso baja como mucho un ${p} % de la dosis anterior, la misma proporción que el primer escalón de la tabla; después sigue la tabla.`,
             pace: 'Ajusta el ritmo a la tolerancia: si aparecen síntomas de retirada, mantén la dosis o vuelve al escalón anterior hasta que se estabilicen antes de seguir bajando.',
             smallVol: m => `Los volúmenes por debajo de ${m} mL (marcados con ⚠) son difíciles de medir con precisión. Valora diluir la solución, prepararla en el momento y ajustar el volumen al factor de dilución, o consultar con farmacia.`,
             lblHiper: 'Hiperbólica (escalones)', lblLineal: 'Lineal rápida (2 meses)',
@@ -61,7 +61,7 @@
             note: 'Note', duration: 'Estimated duration', weeks: 'weeks',
             hint: 'Select the drug and enter the current dose to build the plan.',
             badDose: 'Enter a dose above 0 mg.',
-            aboveMax: m => `The dose is above the highest step in the table (${m} mg): the plan starts at the current dose and then follows the table.`,
+            aboveMax: (m, p) => `The dose is above the highest step in the table (${m} mg): until it is reached, each step reduces the previous dose by at most ${p}%, the same proportion as the first step of the table; the plan then follows the table.`,
             pace: 'Adjust the pace to tolerability: if withdrawal symptoms appear, hold the dose or go back to the previous step until they settle before reducing further.',
             smallVol: m => `Volumes below ${m} mL (marked ⚠) are hard to measure accurately. Consider diluting the solution, preparing it fresh and scaling the volume by the dilution factor, or ask the pharmacy.`,
             lblHiper: 'Hyperbolic (steps)', lblLineal: 'Fast linear (2 months)',
@@ -132,11 +132,29 @@
     // ------------------------------------------------------------------
     function generarPlan(drug, dosis, semanas) {
         if (!drug || !(dosis > 0)) return null;
-        const max = drug.escalones[0];
-        const pasos = [dosis, ...drug.escalones.filter(s => s < dosis)];
+        const tabla = drug.escalones, max = tabla[0];
+        const pasos = [dosis];
+        let bajada = 0;
+        // Por encima de la tabla no se salta de golpe al primer escalón: se baja en la misma
+        // proporción que el primer paso de la tabla (redondeando hacia arriba al medio escalón),
+        // para que ningún paso sea mayor, en proporción, que los de la propia tabla.
+        if (dosis > max && tabla.length > 1) {
+            const ratio = tabla[1] / tabla[0];
+            const q = (tabla[0] - tabla[1]) / 2;
+            bajada = Math.round((1 - ratio) * 100);
+            let d = dosis;
+            for (let i = 0; i < 100; i++) {
+                let sig = Math.ceil((d * ratio) / q - 1e-9) * q;
+                if (sig >= d) sig = d - q;
+                if (sig <= max) break;
+                pasos.push(sig);
+                d = sig;
+            }
+        }
+        pasos.push(...tabla.filter(s => s < pasos[pasos.length - 1]));
         const filas = pasos.map((mg, i) => ({ semana: i * semanas, mg, ml: drug.conc ? mg / drug.conc : null }));
         filas.push({ semana: pasos.length * semanas, mg: 0, ml: null, fin: true });
-        return { filas, porEncima: dosis > max, max, duracion: pasos.length * semanas };
+        return { filas, porEncima: dosis > max, max, bajada, duracion: pasos.length * semanas };
     }
 
     function linealComparada(filas, semanas) {
@@ -277,7 +295,7 @@
         }).join('');
 
         out.innerHTML = `
-            ${plan.porEncima ? `<div class="depre-box depre-alert"><i class="fas fa-exclamation-triangle"></i> ${t.aboveMax(fmtMg(plan.max))}</div>` : ''}
+            ${plan.porEncima ? `<div class="depre-box depre-alert"><i class="fas fa-exclamation-triangle"></i> ${t.aboveMax(fmtMg(plan.max), plan.bajada)}</div>` : ''}
             <div class="depre-chart-box"><canvas id="taperChart" aria-label="${t.plan}"></canvas></div>
             <div class="depre-table-header">
                 <span class="depre-label" style="margin:0">${t.plan} · <span class="depre-dur">${t.duration}: ${plan.duracion} ${t.weeks}</span></span>
@@ -347,7 +365,7 @@
             txt += `${t.week} ${f.semana}: ${f.fin ? '0' : fmtMg(f.mg)} mg${extra}\n`;
         });
         txt += `\n${t.duration}: ${plan.duracion} ${t.weeks}\n`;
-        if (plan.porEncima) txt += `\n${t.aboveMax(fmtMg(plan.max))}\n`;
+        if (plan.porEncima) txt += `\n${t.aboveMax(fmtMg(plan.max), plan.bajada)}\n`;
         if (notaTxt) txt += `\n${t.note}: ${notaTxt}\n`;
         if (hayPequenos) txt += `\n${t.smallVol(fmtMl(ML_MIN))}\n`;
         txt += `\n${t.pace}\n\nThe Maudsley Deprescribing Guidelines (Horowitz & Taylor, 2024) · psqaldia.com`;

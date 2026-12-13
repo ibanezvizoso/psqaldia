@@ -39,6 +39,7 @@ const ASSETS = [
   '/spi',
   '/spi.js',
   '/alta-voluntaria',
+  '/js/vendor/leaflet/leaflet.js',
   '/juegos',
   '/juegos/ventana-terapeutica',
   '/juegos/cronologia',
@@ -48,7 +49,7 @@ const ASSETS = [
   '/js/qr.js',
   '/js/vendor/qrcode.js',
   '/js/vendor/chart.umd.min.js',
-  '/Logo.png',
+  '/favicon-48.png',
   '/placeholder.svg',
   '/icon-192.png'
 ];

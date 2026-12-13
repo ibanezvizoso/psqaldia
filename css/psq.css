@@ -404,3 +404,19 @@ body.psq-tool .site-bottom-info img {
 :where(.site-bottom-info img) { height: 18px; vertical-align: middle; margin-right: 8px; opacity: .5; border-radius: 5px; }
 :where(.nav-footer) { display: block; margin-top: 3rem; text-align: center; padding: 2rem; border-top: 1px solid var(--border); }
 :where(.link-back) { color: var(--brand); font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; text-transform: uppercase; letter-spacing: .5px; }
+
+/* Navidad (15 dic – 6 ene): gorro discreto sobre el logo. Lo activa /js/tema.js */
+.psq-gorro { position: relative; display: inline-block; line-height: 0; flex: none; }
+.psq-gorro::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: -10px;
+    width: 22px;
+    height: 19px;
+    transform: rotate(-24deg);
+    pointer-events: none;
+    z-index: 1;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 38'%3E%3Cpath d='M6 28 C8 14 18 4 30 4 C36 4 40 9 39 16 L36 15 C35 11 32 10 29 11 C24 13 22 22 21 28 Z' fill='%23c0392b'/%3E%3Crect x='3' y='26' width='24' height='8' rx='4' fill='%23f8fafc'/%3E%3Ccircle cx='38' cy='18' r='5' fill='%23f8fafc'/%3E%3C/svg%3E") no-repeat center / contain;
+    filter: drop-shadow(0 1px 1px rgba(15, 23, 42, .25));
+}

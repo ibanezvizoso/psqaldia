@@ -3,109 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AutoEPP: generador de exploración psicopatológica para la historia clínica | psq al día</title>
-    <link rel="stylesheet" href="/css/all.min.css">
-    
-    <style>
-        :root {
-            --primary: #4338ca;
-            --bg: #f8fafc;
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-            --border: #e2e8f0;
-            --white: #ffffff;
-        }
-
-        body { 
-    /* Pila nativa: usa San Francisco en iOS/Mac, Segoe UI en Windows y Roboto en Android */
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
-    background-color: var(--bg); 
-    color: var(--text-main); 
-    margin: 0; 
-    padding: 0;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased; /* Mejora la nitidez en Mac/iOS */
-}
-
-        /* Cabecera Estándar PSQ al día */
-        header {
-            background: var(--white);
-            padding: 1.5rem;
-            text-align: center;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .logo-text {
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: var(--text-main);
-            text-decoration: none;
-            letter-spacing: -0.025em;
-        }
-
-        .logo-text span { color: var(--primary); }
-
-        .container { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
-
-        /* Hero & Header */
-        .hero { text-align: center; margin-bottom: 3rem; }
-        .hero h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem; }
-        .hero p { color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
-
-        /* Cuadros explicativos */
-        .grid-info { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); 
-            gap: 1.5rem; 
-            margin-bottom: 3rem; 
-        }
-        .info-card { 
-            background: var(--white); 
-            padding: 1.5rem; 
-            border-radius: 16px; 
-            border: 1px solid var(--border); 
-            text-align: center;
-            transition: transform 0.2s;
-        }
-        .info-card i { color: var(--primary); font-size: 1.5rem; margin-bottom: 1rem; }
-        .info-card h3 { font-size: 1rem; margin-bottom: 0.5rem; font-weight: 700; }
-        .info-card p { font-size: 0.85rem; color: var(--text-muted); }
-
-        /* Contenedor de la Herramienta */
-        #tool-wrapper {
-            background: var(--white);
-            border-radius: 20px;
-            border: 1px solid var(--border);
-            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);
-            overflow: visible; /* Clave para el scroll */
-            margin-bottom: 2rem;
-        }
-
-        /* Botón Volver Inferior */
-        .back-link-bottom {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--text-muted);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-            padding: 12px 24px;
-            border-radius: 12px;
-            background: var(--white);
-            border: 1px solid var(--border);
-            transition: 0.2s;
-            margin-top: 1rem;
-        }
-        .back-link-bottom:hover { color: var(--primary); border-color: var(--primary); transform: translateY(-2px); }
-
-        footer { text-align: center; padding: 4rem 1rem; color: var(--text-muted); font-size: 0.8rem; }
-
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 1.8rem; }
-            .grid-info { grid-template-columns: 1fr; }
-        }
-    </style>
+    <title>AutoEPP: exploración psicopatológica automática | psq al día</title>
     <meta name="description" content="Generador de la exploración psicopatológica (EPP) con lógica condicional y concordancia gramatical, listo para la historia clínica.">
     <link rel="canonical" href="https://psqaldia.com/autoepp">
     <meta property="og:type" content="website">
@@ -117,68 +15,188 @@
     <meta property="og:locale" content="es_ES">
     <meta name="twitter:card" content="summary">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"AutoEPP: generador de exploración psicopatológica para la historia clínica","alternateName":"AutoEPP","description":"Generador de la exploración psicopatológica (EPP) con lógica condicional y concordancia gramatical, listo para la historia clínica.","url":"https://psqaldia.com/autoepp","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":"es","isAccessibleForFree":true,"audience":{"@type":"MedicalAudience","audienceType":"Profesionales sanitarios"},"author":{"@type":"Person","name":"Jesús Ibáñez Vizoso"},"publisher":{"@type":"Organization","name":"psq al día","url":"https://psqaldia.com/","logo":"https://psqaldia.com/og-psq.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://psqaldia.com/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://psqaldia.com/herramientas"},{"@type":"ListItem","position":3,"name":"AutoEPP","item":"https://psqaldia.com/autoepp"}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"AutoEPP: generador de exploración psicopatológica para la historia clínica","alternateName":"AutoEPP","description":"Generador de la exploración psicopatológica (EPP) con lógica condicional y concordancia gramatical, listo para la historia clínica.","url":"https://psqaldia.com/autoepp","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":["es","en"],"isAccessibleForFree":true,"audience":{"@type":"MedicalAudience","audienceType":"Profesionales sanitarios"},"author":{"@type":"Person","name":"Jesús Ibáñez Vizoso"},"publisher":{"@type":"Organization","name":"psq al día","url":"https://psqaldia.com/","logo":"https://psqaldia.com/og-psq.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://psqaldia.com/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://psqaldia.com/herramientas"},{"@type":"ListItem","position":3,"name":"AutoEPP","item":"https://psqaldia.com/autoepp"}]}]}</script>
+    <link rel="stylesheet" href="/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #eff6ff;
+            --bg: #fcfdfe;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border: #f1f5f9;
+            --radius: 1.5rem;
+        }
+
+        body { 
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            background: var(--bg); 
+            color: var(--text-main); 
+            line-height: 1.6;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .nav-header { padding: 1.5rem 2rem; max-width: 1000px; margin: auto; width: 100%; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: 800; font-size: 1.2rem; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        
+        .hero { text-align: center; padding: 4rem 1.5rem 3rem; background: radial-gradient(circle at top, var(--primary-light) 0%, transparent 70%); }
+        .hero h1 { font-size: 2.8rem; font-weight: 800; letter-spacing: -0.04em; margin-bottom: 0.5rem; margin-top: 0; }
+        .hero p { color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: auto; }
+
+        .main-content { padding: 0 1.5rem 5rem; max-width: 1000px; margin: auto; flex: 1; width: 100%; box-sizing: border-box; }
+
+        /* --- GRID DE BENEFICIOS --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            margin-top: -1rem;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.02);
+            transition: transform 0.2s;
+        }
+
+        .feature-card:hover { transform: translateY(-3px); }
+
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            background: var(--primary-light);
+            width: 60px; height: 60px;
+            border-radius: 12px;
+            display: inline-flex; align-items: center; justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 { font-size: 1.2rem; font-weight: 700; margin: 0 0 0.8rem 0; letter-spacing: -0.01em; }
+        .feature-card p { font-size: 0.95rem; color: var(--text-muted); margin: 0; line-height: 1.5; }
+
+        /* Contenedor de la herramienta */
+        #modalData { 
+            width: 100%; max-width: 1000px; margin: 0 auto 3rem;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Paneles de Información */
+        .info-panel {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            margin: 2rem auto 0;
+            max-width: 1000px;
+        }
+        .info-panel h2 { font-size: 1.1rem; margin-top: 0; margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; }
+        .info-panel i { color: var(--primary); }
+
+        /* Guía de interpretación visual */
+        .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; margin-top: 1rem; }
+        .guide-item { padding: 1rem; border-radius: 12px; font-size: 0.85rem; font-weight: 700; border-left: 4px solid; line-height: 1.4; }
+        .info-panel a { color: var(--primary); }
+
+        /* Navegación y Footer Final */
+        .nav-footer { margin-top: 4rem; text-align: center; padding: 2rem; border-top: 1px solid var(--border); }
+        .link-back { color: var(--primary); font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        .site-bottom-info {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: #f8fafc;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+        }
+        .site-bottom-info img {
+            height: 18px;
+            vertical-align: middle;
+            margin-right: 8px;
+            opacity: 0.4;
+            filter: grayscale(100%);
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.2rem; }
+            .nav-header { padding: 1rem; }
+            .features-grid { gap: 1rem; }
+        }
+    </style>
     <link rel="stylesheet" href="/css/psq.css">
     <script src="/js/tema.js"></script>
     <script src="/js/qr.js" defer></script>
 </head>
-<body>
+<body class="psq-tool">
 
-    <nav class="psq-topbar">
-    <a href="/" class="psq-brand"><img src="/icon-192.png" alt="" width="34" height="34"><span>psq <b>al día</b></span></a>
-    <a href="/herramientas" class="psq-nav-link"><i class="fas fa-toolbox"></i><span>Herramientas</span></a>
-</nav>
+    <nav class="nav-header psq-topbar">
+        <a href="/" class="psq-brand"><img src="/icon-192.png" alt="" width="34" height="34"><span>psq <b>al día</b></span></a>
+        <a href="/herramientas" class="psq-nav-link"><i class="fas fa-toolbox"></i><span id="ui-nav">Herramientas</span></a>
+    </nav>
 
-    <div class="container">
-        <div class="hero psq-glow">
-            <h1 class="psq-grad-text">AutoEPP</h1>
-            <p>Generador inteligente de Exploración Psicopatológica con lógica condicional y adaptación gramatical.</p>
-        </div>
+    <header class="hero psq-glow">
+        <h1 id="ui-main-title">AutoEPP</h1>
+        <p id="ui-main-subtitle">Genera la exploración psicopatológica para la historia clínica a partir de lo que marques en cada esfera.</p>
+    </header>
 
-        <div class="grid-info">
-            <div class="info-card">
-                <i class="fas fa-venus-mars"></i>
-                <h3>Género Adaptativo</h3>
-                <p>Ajuste automático de la gramática según el sexo del paciente seleccionado.</p>
-            </div>
-            <div class="info-card">
-                <i class="fas fa-align-left"></i>
-                <h3>Formatos de Salida</h3>
-                <p>Exporta en formato de apartados clínicos o bloque de texto único.</p>
-            </div>
-            <div class="info-card">
-                <i class="fas fa-project-diagram"></i>
-                <h3>Lógica en Cascada</h3>
-                <p>Las sub-opciones se activan dinámicamente según tus selecciones previas.</p>
-            </div>
-            <div class="info-card">
-                <i class="fas fa-shield-virus"></i>
-                <h3>Módulo de Riesgo</h3>
-                <p>Incluye valoraciones específicas de conducta suicida.</p>
-            </div>
-        </div>
+    <main class="main-content">
 
-        <div id="tool-wrapper">
-            <div id="modalData" class="psq-light-island">
-                <div style="padding:4rem; text-align:center;">
-                    <i class="fas fa-circle-notch fa-spin fa-2x" style="color:var(--primary);"></i>
-                    <p style="margin-top:1rem; font-weight:600;">Sincronizando con base de datos...</p>
-                </div>
+        <section class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-venus-mars"></i></div>
+                <h3 id="ui-c1-t">Concordancia de género</h3>
+                <p id="ui-c1-p">El texto se ajusta al sexo del paciente: orientado u orientada, colaborador o colaboradora.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-diagram-project"></i></div>
+                <h3 id="ui-c2-t">Opciones en cascada</h3>
+                <p id="ui-c2-p">Los subtipos aparecen según lo que elijas, y el resultado sale en un bloque o por apartados.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-shield-heart"></i></div>
+                <h3 id="ui-c3-t">Riesgo suicida</h3>
+                <p id="ui-c3-p">Módulo opcional con antecedentes, planificación, letalidad, rescatabilidad, crítica y soporte.</p>
+            </div>
+        </section>
+
+        <div id="modalData" class="psq-light-island">
+            <div style="padding:4rem; text-align:center;">
+                <i class="fas fa-circle-notch fa-spin fa-2x" style="color:var(--primary);"></i>
+                <p id="ui-loading" style="margin-top:1rem; font-weight:700; color:var(--text-muted);">Cargando esferas…</p>
             </div>
         </div>
 
-    </div>
+        <section class="info-panel">
+            <h2><i class="fas fa-book"></i> <span id="ui-b-title">Fuentes</span></h2>
+            <p id="ui-b-p" style="font-size: 0.9rem; color: var(--text-muted); margin: 0; line-height: 1.5;">
+                Esferas, frases y lógica de elaboración propia de psq al día, según el esquema habitual de la exploración psicopatológica en la historia clínica de psiquiatría. Es una ayuda de redacción: el texto debe reflejar lo explorado en cada paciente.
+            </p>
+        </section>
 
-    <footer class="nav-footer">
-        <a href="/herramientas" class="link-back"><i class="fas fa-arrow-left"></i> VOLVER A HERRAMIENTAS</a>
-    </footer>
+        <footer class="nav-footer">
+            <a href="/herramientas" class="link-back"><i class="fas fa-arrow-left"></i> <span id="ui-volver">VOLVER A HERRAMIENTAS</span></a>
+        </footer>
+    </main>
+
     <footer class="site-bottom-info">
-        <img src="/Logo.png" alt="PSQ AL DÍA">
+        <img src="/favicon-48.png" alt="PSQ AL DÍA">
         <span>&copy; 2026 PSQ AL DÍA · Herramientas clínicas</span>
     </footer>
 
-    <script>window.WORKER_URL = "https://psqaldia.com/";</script>
-    <script src="autoepp.js"></script>
+    <script src="/autoepp.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             if (typeof iniciarAutoEPP === 'function') iniciarAutoEPP();

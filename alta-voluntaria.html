@@ -1,48 +1,9 @@
 <!DOCTYPE html>
-<html lang="es" class="psq-light-only">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alta voluntaria: redactor de evolutivo para la historia clínica | psq al día</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/all.min.css">
-    <style>
-        /* Estética base de PSQALDÍA */
-        :root {
-            --primary: #2563eb;
-            --primary-light: #eff6ff;
-            --bg: #fcfdfe;
-            --card-bg: #ffffff;
-            --text-main: #0f172a;
-            --text-muted: #475569;
-            --border: #f1f5f9;
-            --radius: 1.5rem;
-        }
-
-        body { 
-            background-color: var(--bg); 
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
-            color: var(--text-main);
-            margin: 0;
-        }
-
-        /* Cabecera Estilo FAE */
-        .nav-header { padding: 1.5rem 2rem; max-width: 1000px; margin: auto; width: 100%; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-weight: 800; font-size: 1.2rem; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 8px; }
-
-        /* Estilos específicos del formulario (Mantenidos del original) */
-        .card { border: 1px solid var(--border); border-radius: 12px; transition: 0.3s; background: var(--card-bg); }
-        .btn-psq { background-color: #2c3e50; color: white; border-radius: 8px; }
-        .btn-psq:hover { background-color: #1a252f; color: white; }
-        .form-label { font-weight: 600; color: #34495e; }
-        #resultadoIA { background-color: #fff9e6; border-left: 5px solid #f1c40f; white-space: pre-wrap; min-height: 450px; font-size: 0.95rem; }
-
-        /* Pie de página Estilo FAE */
-        .nav-footer { margin-top: 4rem; text-align: center; padding: 2rem; border-top: 1px solid var(--border); }
-        .link-back { color: var(--primary); font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; text-transform: uppercase; }
-        .site-bottom-info { text-align: center; padding: 2rem 1rem; background: #f8fafc; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border); }
-        .site-bottom-info img { height: 18px; vertical-align: middle; margin-right: 8px; opacity: 0.4; filter: grayscale(100%); }
-    </style>
+    <title>Alta voluntaria: redactor de evolutivo con IA | psq al día</title>
     <meta name="description" content="Asistente que redacta con IA el evolutivo de un alta voluntaria a partir de los datos marcados, listo para la historia clínica.">
     <link rel="canonical" href="https://psqaldia.com/alta-voluntaria">
     <meta property="og:type" content="website">
@@ -54,252 +15,389 @@
     <meta property="og:locale" content="es_ES">
     <meta name="twitter:card" content="summary">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Alta voluntaria: redactor de evolutivo para la historia clínica","alternateName":"Alta Voluntaria (IA)","description":"Asistente que redacta con IA el evolutivo de un alta voluntaria a partir de los datos marcados, listo para la historia clínica.","url":"https://psqaldia.com/alta-voluntaria","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":"es","isAccessibleForFree":true,"audience":{"@type":"MedicalAudience","audienceType":"Profesionales sanitarios"},"author":{"@type":"Person","name":"Jesús Ibáñez Vizoso"},"publisher":{"@type":"Organization","name":"psq al día","url":"https://psqaldia.com/","logo":"https://psqaldia.com/og-psq.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://psqaldia.com/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://psqaldia.com/herramientas"},{"@type":"ListItem","position":3,"name":"Alta Voluntaria (IA)","item":"https://psqaldia.com/alta-voluntaria"}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Alta voluntaria: redactor de evolutivo para la historia clínica","alternateName":"Alta Voluntaria (IA)","description":"Asistente que redacta con IA el evolutivo de un alta voluntaria a partir de los datos marcados, listo para la historia clínica.","url":"https://psqaldia.com/alta-voluntaria","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":["es","en"],"isAccessibleForFree":true,"audience":{"@type":"MedicalAudience","audienceType":"Profesionales sanitarios"},"author":{"@type":"Person","name":"Jesús Ibáñez Vizoso"},"publisher":{"@type":"Organization","name":"psq al día","url":"https://psqaldia.com/","logo":"https://psqaldia.com/og-psq.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://psqaldia.com/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://psqaldia.com/herramientas"},{"@type":"ListItem","position":3,"name":"Alta Voluntaria (IA)","item":"https://psqaldia.com/alta-voluntaria"}]}]}</script>
+    <link rel="stylesheet" href="/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #eff6ff;
+            --bg: #fcfdfe;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border: #f1f5f9;
+            --radius: 1.5rem;
+        }
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg); color: var(--text-main); line-height: 1.6; margin: 0;
+            display: flex; flex-direction: column; min-height: 100vh; -webkit-font-smoothing: antialiased;
+        }
+        .nav-header { padding: 1.5rem 2rem; max-width: 1000px; margin: auto; width: 100%; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; }
+        .hero { text-align: center; padding: 4rem 1.5rem 3rem; background: radial-gradient(circle at top, var(--primary-light) 0%, transparent 70%); }
+        .hero h1 { font-size: 2.8rem; font-weight: 800; letter-spacing: -0.04em; margin: 0 0 0.5rem; }
+        .hero p { color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: auto; }
+        .main-content { padding: 0 1.5rem 5rem; max-width: 1000px; margin: auto; flex: 1; width: 100%; box-sizing: border-box; }
+
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin: -1rem 0 3rem; }
+        .feature-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.02); transition: transform 0.2s; }
+        .feature-card:hover { transform: translateY(-3px); }
+        .feature-icon { font-size: 2rem; color: var(--primary); background: var(--primary-light); width: 60px; height: 60px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; }
+        .feature-card h3 { font-size: 1.2rem; font-weight: 700; margin: 0 0 0.8rem; letter-spacing: -0.01em; }
+        .feature-card p { font-size: 0.95rem; color: var(--text-muted); margin: 0; line-height: 1.5; }
+
+        /* Herramienta */
+        #modalData { width: 100%; margin: 0 auto 3rem; background: var(--card-bg); border-radius: var(--radius); border: 1px solid var(--border); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.05); box-sizing: border-box; padding: 1.8rem; }
+        .av-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.2rem; }
+        .av-head h2 { margin: 0; font-size: 1.25rem; letter-spacing: -0.02em; }
+        .lang-toggle { display: flex; background: #f0f3f7; border-radius: 0.8rem; padding: 2px; }
+        .lang-btn { padding: 4px 10px; border-radius: 0.6rem; border: none; cursor: pointer; font-size: 0.72rem; font-weight: 800; color: var(--text-muted); background: transparent; }
+        .lang-btn.active { background: #fff; color: var(--primary); box-shadow: 0 2px 4px rgba(0,0,0,0.06); }
+        .av-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem; align-items: start; }
+        .av-sec { border-top: 1px solid #e2e8f0; padding-top: 1rem; margin-top: 1rem; }
+        .av-sec:first-child { border-top: none; padding-top: 0; margin-top: 0; }
+        .av-label { display: block; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin-bottom: 0.45rem; }
+        .av-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.8rem; }
+        .av-input { width: 100%; box-sizing: border-box; padding: 0.65rem 0.8rem; border: 1px solid #e2e8f0; border-radius: 0.8rem; background: #f8fafc; font: inherit; font-size: 0.95rem; color: var(--text-main); }
+        .av-input:focus { outline: 2px solid var(--primary); outline-offset: 1px; background: #fff; }
+        textarea.av-input { resize: vertical; }
+        .av-seg { display: flex; border: 1px solid #e2e8f0; border-radius: 0.8rem; overflow: hidden; }
+        .av-seg label { flex: 1; text-align: center; padding: 0.6rem 0.4rem; cursor: pointer; font-weight: 700; font-size: 0.9rem; color: var(--text-muted); background: #f8fafc; }
+        .av-seg input { position: absolute; opacity: 0; pointer-events: none; }
+        .av-seg input:checked + label { background: var(--primary); color: #fff; }
+        .av-seg input:focus-visible + label { outline: 2px solid var(--primary); outline-offset: -2px; }
+        .av-check { display: flex; gap: 0.55rem; align-items: flex-start; padding: 0.3rem 0; font-size: 0.93rem; cursor: pointer; }
+        .av-check input { margin-top: 0.3rem; width: 1rem; height: 1rem; accent-color: var(--primary); flex: none; }
+        .av-check.fuerte { font-weight: 700; }
+        .av-mt { margin-top: 0.5rem; }
+        .av-aviso { font-size: 0.82rem; color: var(--text-muted); margin: 1.2rem 0 0.8rem; display: flex; gap: 0.5rem; }
+        .av-aviso i { color: var(--primary); margin-top: 0.2rem; }
+        .av-btn { width: 100%; border: none; border-radius: 1rem; padding: 1rem; font: inherit; font-weight: 800; font-size: 0.95rem; letter-spacing: 0.02em; cursor: pointer; background: var(--primary); color: #fff; box-shadow: 0 10px 15px -3px rgba(37,99,235,0.25); display: inline-flex; justify-content: center; align-items: center; gap: 0.5rem; }
+        .av-btn:disabled { opacity: 0.6; cursor: wait; }
+        .av-btn-sec { background: var(--primary-light); color: var(--primary); box-shadow: none; padding: 0.7rem 1rem; width: auto; font-size: 0.85rem; }
+        .av-res-box { position: sticky; top: 90px; }
+        #resultadoIA { white-space: pre-wrap; min-height: 420px; font-size: 0.95rem; background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid #f59e0b; border-radius: 1rem; padding: 1rem 1.1rem; margin-bottom: 0.8rem; color: var(--text-main); }
+        #resultadoIA.vacio { color: var(--text-muted); font-style: italic; }
+        .av-nota { font-size: 0.8rem; color: var(--text-muted); margin: 0.6rem 0 0; }
+        [hidden] { display: none !important; }
+
+        .info-panel { background: white; padding: 2rem; border-radius: var(--radius); border: 1px solid var(--border); margin: 2rem auto 0; }
+        .info-panel h2 { font-size: 1.1rem; margin: 0 0 1rem; display: flex; align-items: center; gap: 10px; }
+        .info-panel i { color: var(--primary); }
+        .info-panel p { font-size: 0.9rem; color: var(--text-muted); margin: 0 0 0.8rem; line-height: 1.5; }
+        .info-panel p:last-child { margin-bottom: 0; }
+        .info-panel a { color: var(--primary); }
+
+        .nav-footer { margin-top: 4rem; text-align: center; padding: 2rem; border-top: 1px solid var(--border); }
+        .link-back { color: var(--primary); font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .site-bottom-info { text-align: center; padding: 2rem 1rem; background: #f8fafc; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border); }
+        .site-bottom-info img { height: 18px; vertical-align: middle; margin-right: 8px; opacity: 0.4; filter: grayscale(100%); }
+
+        @media (max-width: 760px) {
+            .av-grid { grid-template-columns: 1fr; }
+            .av-res-box { position: static; }
+            #resultadoIA { min-height: 220px; }
+        }
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.2rem; }
+            .nav-header { padding: 1rem; }
+            .features-grid { gap: 1rem; }
+            #modalData { padding: 1.2rem; }
+            .av-row { grid-template-columns: 1fr 1fr; }
+            .av-row > div:last-child { grid-column: 1 / -1; }
+        }
+    </style>
     <link rel="stylesheet" href="/css/psq.css">
     <script src="/js/tema.js"></script>
     <script src="/js/qr.js" defer></script>
 </head>
 <body class="psq-tool">
 
-<nav class="nav-header psq-topbar">
+    <nav class="nav-header psq-topbar">
         <a href="/" class="psq-brand"><img src="/icon-192.png" alt="" width="34" height="34"><span>psq <b>al día</b></span></a>
-    <span class="badge rounded-pill bg-light text-dark border">Asistente: Alta Voluntaria</span>
-</nav>
+        <a href="/herramientas" class="psq-nav-link"><i class="fas fa-toolbox"></i><span id="ui-nav">Herramientas</span></a>
+    </nav>
 
-<div class="container mb-5 mt-4">
-    <div class="row">
-        <div class="col-lg-6">
-            <div class="card shadow-sm p-4 mb-4">
-                <form id="altaForm">
-                    <div class="row mb-3">
-                        <div class="col-md-4">
-                            <label class="form-label">Fecha</label>
-                            <input type="date" id="fecha" class="form-control">
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Hora</label>
-                            <input type="time" id="hora" class="form-control">
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Género</label>
-                            <div class="btn-group w-100" role="group">
-                                <input type="radio" class="btn-check" name="genero" id="genH" value="H" onclick="actualizarEPP()" checked>
-                                <label class="btn btn-outline-primary" for="genH">H</label>
-                                <input type="radio" class="btn-check" name="genero" id="genM" value="M" onclick="actualizarEPP()">
-                                <label class="btn btn-outline-danger" for="genM">M</label>
+    <header class="hero psq-glow">
+        <h1 id="ui-main-title">Alta voluntaria</h1>
+        <p id="ui-main-subtitle">Redacta con IA el evolutivo de un alta voluntaria a partir de lo que marques, listo para la historia clínica.</p>
+    </header>
+
+    <main class="main-content">
+
+        <section class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-list-check"></i></div>
+                <h3 id="ui-c1-t">Lo esencial, marcado</h3>
+                <p id="ui-c1-p">Motivos, riesgos explicados, capacidad, exploración psicopatológica, familia y plan al alta.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-wand-magic-sparkles"></i></div>
+                <h3 id="ui-c2-t">Redacción con IA</h3>
+                <p id="ui-c2-p">Convierte los datos en un evolutivo en prosa clínica. Revísalo siempre antes de pegarlo.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-user-shield"></i></div>
+                <h3 id="ui-c3-t">Sin datos identificativos</h3>
+                <p id="ui-c3-p">No se pide ni se envía el nombre del paciente: solo «el paciente» o «la paciente».</p>
+            </div>
+        </section>
+
+        <div id="modalData" class="psq-light-island">
+            <div class="av-head">
+                <h2 id="ui-tool-title">Datos del alta</h2>
+                <div class="lang-toggle">
+                    <button type="button" class="lang-btn" data-lang="es">ES</button>
+                    <button type="button" class="lang-btn" data-lang="en">EN</button>
+                </div>
+            </div>
+            <div class="av-grid">
+                <form id="altaForm" onsubmit="return false;">
+                    <div class="av-sec">
+                        <div class="av-row">
+                            <div>
+                                <label class="av-label" for="fecha" id="ui-fecha">Fecha</label>
+                                <input type="date" id="fecha" class="av-input">
+                            </div>
+                            <div>
+                                <label class="av-label" for="hora" id="ui-hora">Hora</label>
+                                <input type="time" id="hora" class="av-input">
+                            </div>
+                            <div>
+                                <span class="av-label" id="ui-sexo">Sexo</span>
+                                <div class="av-seg" role="radiogroup" aria-labelledby="ui-sexo">
+                                    <input type="radio" name="genero" id="genH" value="H" checked>
+                                    <label for="genH" id="ui-genH">Hombre</label>
+                                    <input type="radio" name="genero" id="genM" value="M">
+                                    <label for="genM" id="ui-genM">Mujer</label>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="mb-3">
-                        <label class="form-label">Motivos aducidos (múltiple):</label>
-                        <div class="form-check">
-                            <input class="form-check-input motivo" type="checkbox" value="mejoría de los síntomas">
-                            <label class="form-check-label">Mejoría de los síntomas</label>
-                        </div>
-                        <div class="form-check">
-                            <input class="form-check-input motivo" type="checkbox" value="remisión de ideas de suicidio">
-                            <label class="form-check-label">Remisión de ideas de suicidio</label>
-                        </div>
-                        <div class="form-check">
-                            <input class="form-check-input motivo" type="checkbox" value="empeoramiento en contexto de ingreso">
-                            <label class="form-check-label">Empeoramiento en contexto de ingreso</label>
-                        </div>
-                        <div class="form-check">
-                            <input class="form-check-input motivo" type="checkbox" value="preferencia por tratamiento ambulatorio">
-                            <label class="form-check-label">Preferencia por tratamiento ambulatorio</label>
-                        </div>
-                        <div class="form-check">
-                            <input class="form-check-input motivo" type="checkbox" value="deseo de acompañamiento familiar">
-                            <label class="form-check-label">Deseo de acompañamiento familiar</label>
-                        </div>
-                        <input type="text" id="otrosMotivos" class="form-control form-control-sm mt-2" placeholder="Otros motivos...">
+                    <div class="av-sec">
+                        <span class="av-label" id="ui-motivos">Motivos que aduce</span>
+                        <label class="av-check"><input type="checkbox" class="motivo" value="mejoría de los síntomas"><span data-t="m1">Mejoría de los síntomas</span></label>
+                        <label class="av-check"><input type="checkbox" class="motivo" value="remisión de ideas de suicidio"><span data-t="m2">Remisión de ideas de suicidio</span></label>
+                        <label class="av-check"><input type="checkbox" class="motivo" value="empeoramiento en contexto de ingreso"><span data-t="m3">Empeoramiento en el contexto del ingreso</span></label>
+                        <label class="av-check"><input type="checkbox" class="motivo" value="preferencia por tratamiento ambulatorio"><span data-t="m4">Prefiere tratamiento ambulatorio</span></label>
+                        <label class="av-check"><input type="checkbox" class="motivo" value="deseo de acompañamiento familiar"><span data-t="m5">Desea estar con su familia</span></label>
+                        <input type="text" id="otrosMotivos" class="av-input av-mt" placeholder="Otros motivos…" aria-label="Otros motivos">
                     </div>
 
-                    <hr>
-
-                    <div class="row mb-3">
-                        <div class="col-md-7">
-                            <div class="form-check mb-2">
-                                <input class="form-check-input" type="checkbox" id="checkRiesgos" onclick="toggleRiesgos()">
-                                <label class="form-check-label fw-bold">Se explican riesgos:</label>
-                            </div>
-                            <div id="contenedorRiesgos" class="d-none">
-                                <textarea id="textoRiesgos" class="form-control" rows="2" placeholder="Recaída, abandono tto..."></textarea>
-                            </div>
-                        </div>
-                        <div class="col-md-5">
-                            <label class="form-label small">Capacidad/Comprensión:</label>
-    
-                            <div class="form-check small">
-                                <input class="form-check-input capacidad" type="checkbox" data-tipo="alteracion" value="no presenta alteraciones cognitivas">
-                                <label class="form-check-label">No alteraciones cognitivas</label>
-                            </div>
-                            <div class="form-check small">
-                                <input class="form-check-input capacidad" type="checkbox" data-tipo="alteracion" value="no presenta alteraciones psicopatológicas significativas">
-                                <label class="form-check-label">No alteraciones psicopatológicas</label>
-                            </div>
-                        </div>
+                    <div class="av-sec">
+                        <label class="av-check fuerte"><input type="checkbox" id="checkRiesgos"><span id="ui-riesgos">Se le explican los riesgos</span></label>
+                        <textarea id="textoRiesgos" class="av-input av-mt" rows="2" placeholder="Recaída, abandono del tratamiento…" aria-label="Riesgos explicados" hidden></textarea>
                     </div>
 
-                    <div class="mb-3">
-                        <label class="form-label d-flex justify-content-between align-items-center">
-                            Exploración psicopatológica:
-                            <div class="btn-group btn-group-sm">
-                                <input type="radio" class="btn-check" name="tipoExp" id="expNormal" onclick="setExploracion('default')" checked>
-                                <label class="btn btn-outline-secondary" for="expNormal">Por defecto</label>
-                                <input type="radio" class="btn-check" name="tipoExp" id="expLibre" onclick="setExploracion('libre')">
-                                <label class="btn btn-outline-secondary" for="expLibre">Texto libre</label>
-                            </div>
-                        </label>
-                        <div id="contenedorExploracion" class="d-none mt-2">
-                            <textarea id="textoExploracion" class="form-control" rows="5"></textarea>
-                        </div>
+                    <div class="av-sec">
+                        <span class="av-label" id="ui-capacidad">Capacidad y comprensión</span>
+                        <label class="av-check"><input type="checkbox" class="capacidad" data-tipo="alteracion" value="no presenta alteraciones cognitivas"><span data-t="c1">Sin alteraciones cognitivas</span></label>
+                        <label class="av-check"><input type="checkbox" class="capacidad" data-tipo="alteracion" value="no presenta alteraciones psicopatológicas significativas"><span data-t="c2">Sin alteraciones psicopatológicas significativas</span></label>
                     </div>
 
-                    <div class="form-check mb-3">
-                        <input class="form-check-input" type="checkbox" id="checkFamilia">
-                        <label class="form-check-label fw-bold">Comunicación familiar (acuerdo).</label>
+                    <div class="av-sec">
+                        <span class="av-label" id="ui-epp">Exploración psicopatológica</span>
+                        <div class="av-seg" role="radiogroup" aria-labelledby="ui-epp">
+                            <input type="radio" name="tipoExp" id="expNormal" value="default" checked>
+                            <label for="expNormal" id="ui-expNormal">Normal (por defecto)</label>
+                            <input type="radio" name="tipoExp" id="expLibre" value="libre">
+                            <label for="expLibre" id="ui-expLibre">Texto libre</label>
+                        </div>
+                        <textarea id="textoExploracion" class="av-input av-mt" rows="6" aria-label="Exploración psicopatológica" hidden></textarea>
                     </div>
 
-                    <div class="mb-3">
-                        <label class="form-label">Plan al alta (múltiple):</label>
-                        <div class="form-check small">
-                            <input class="form-check-input check-plan" type="checkbox" value="Acudirá a cita programada con psiquiatría en USM de referencia">
-                            <label class="form-check-label">Cita programada en USM</label>
-                        </div>
-                        <div class="form-check small">
-                            <input class="form-check-input check-plan" type="checkbox" value="Continuará con su tratamiento psicofarmacológico habitual">
-                            <label class="form-check-label">Continuar tto. habitual</label>
-                        </div>
-                        <div class="form-check small">
-                            <input class="form-check-input check-plan" type="checkbox" value="En caso de empeoramiento clínico acudirá al servicio de urgencias de referencia">
-                            <label class="form-check-label">Urgencias si empeoramiento</label>
-                        </div>
-                        <textarea id="planAltaLibre" class="form-control mt-2" rows="2" placeholder="Otros detalles del plan..."></textarea>
+                    <div class="av-sec">
+                        <label class="av-check fuerte"><input type="checkbox" id="checkFamilia"><span id="ui-familia">Se informa a la familia, que está de acuerdo</span></label>
                     </div>
 
-                    <p class="small text-muted mb-2"><i class="fas fa-shield-alt me-1"></i> El texto se envía a un servicio de IA para redactarlo. No escribas nombres ni otros datos que identifiquen al paciente.</p>
-                    <button type="button" onclick="redactarEvolutivo()" class="btn btn-psq w-100 p-3 shadow">
-                        <i class="fas fa-magic me-2"></i> REDACTAR CON IA (repetir click si error)
-                    </button>
+                    <div class="av-sec">
+                        <span class="av-label" id="ui-plan">Plan al alta</span>
+                        <label class="av-check"><input type="checkbox" class="check-plan" value="Acudirá a cita programada con psiquiatría en USM de referencia"><span data-t="p1">Cita programada en la USM</span></label>
+                        <label class="av-check"><input type="checkbox" class="check-plan" value="Continuará con su tratamiento psicofarmacológico habitual"><span data-t="p2">Continúa con su tratamiento habitual</span></label>
+                        <label class="av-check"><input type="checkbox" class="check-plan" value="En caso de empeoramiento clínico acudirá al servicio de urgencias de referencia"><span data-t="p3">Urgencias si empeora</span></label>
+                        <textarea id="planAltaLibre" class="av-input av-mt" rows="2" placeholder="Otros detalles del plan…" aria-label="Otros detalles del plan"></textarea>
+                    </div>
+
+                    <p class="av-aviso"><i class="fas fa-shield-halved"></i><span id="ui-aviso">El texto se envía a un servicio de IA para redactarlo. No escribas nombres ni otros datos que identifiquen al paciente.</span></p>
+                    <button type="button" id="btnRedactar" class="av-btn"><i class="fas fa-wand-magic-sparkles"></i> <span id="ui-redactar">Redactar con IA</span></button>
                 </form>
+
+                <div class="av-res-box">
+                    <span class="av-label" id="ui-propuesta">Propuesta de redacción</span>
+                    <div id="resultadoIA" class="vacio" aria-live="polite">Aquí aparecerá el evolutivo.</div>
+                    <button type="button" id="btnCopiar" class="av-btn av-btn-sec"><i class="fas fa-copy"></i> <span id="ui-copiar">Copiar</span></button>
+                    <p class="av-nota" id="ui-nota">Revisa el texto antes de pegarlo en la historia clínica.</p>
+                </div>
             </div>
         </div>
 
-        <div class="col-lg-6">
-            <div class="card shadow-sm p-4 sticky-top" style="top: 20px;">
-                <label class="form-label text-primary fw-bold">Propuesta de redacción (HC):</label>
-                <div id="resultadoIA" class="form-control p-3 mb-3">Los resultados aparecerán aquí...</div>
-                <button class="btn btn-outline-secondary btn-sm" onclick="copyResult()">
-                    <i class="fas fa-copy me-1"></i> Copiar al portapapeles
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
+        <section class="info-panel">
+            <h2><i class="fas fa-book"></i> <span id="ui-b-title">Fuentes</span></h2>
+            <p>Ley 41/2002, de 14 de noviembre, básica reguladora de la autonomía del paciente y de derechos y obligaciones en materia de información y documentación clínica: artículos 2, 8 y 21 (alta del paciente). BOE núm. 274, de 15/11/2002. <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2002-22188" target="_blank" rel="noopener noreferrer">boe.es</a></p>
+        </section>
 
-<footer class="nav-footer">
-        <a href="/herramientas" class="link-back"><i class="fas fa-arrow-left"></i> VOLVER A HERRAMIENTAS</a>
+        <footer class="nav-footer">
+            <a href="/herramientas" class="link-back"><i class="fas fa-arrow-left"></i> <span id="ui-volver">VOLVER A HERRAMIENTAS</span></a>
+        </footer>
+    </main>
+
+    <footer class="site-bottom-info">
+        <img src="/favicon-48.png" alt="PSQ AL DÍA">
+        <span>&copy; 2026 PSQ AL DÍA · Herramientas clínicas</span>
     </footer>
 
-<footer class="site-bottom-info">
-    <img src="/Logo.png" alt="PSQ AL DÍA"> 
-    <span>&copy; 2026 PSQ AL DÍA · Herramientas clínicas</span>
-</footer>
-
 <script>
-    const EPP_H = "Consciente. Abordable y colaborador. Orientado globalmente. Atento. Lenguaje fluido y espontáneo. Discurso coherente. No alteraciones psicomotrices. No alteraciones en el contenido del pensamiento. No alteraciones sensoperceptivas. Eutímico. No apatía ni anhedonia. No ansiedad patológica. Sueño conservado. Normorexia. No auto ni heteroagresividad. No ideas de suicidio en este momento.";
-    const EPP_M = "Consciente. Abordable y colaboradora. Orientada globalmente. Atenta. Lenguaje fluido y espontáneo. Discurso coherente. No alteraciones psicomotrices. No alteraciones en el contenido del pensamiento. No alteraciones sensoperceptivas. Eutímica. No apatía ni anhedonia. No ansiedad patológica. Sueño conservado. Normorexia. No auto ni heteroagresividad. No ideas de suicidio en este momento.";
+(function () {
+    'use strict';
+    // El evolutivo se redacta siempre en español (historia clínica): los valores enviados no cambian con el idioma.
+    var EPP_H = "Consciente. Abordable y colaborador. Orientado globalmente. Atento. Lenguaje fluido y espontáneo. Discurso coherente. No alteraciones psicomotrices. No alteraciones en el contenido del pensamiento. No alteraciones sensoperceptivas. Eutímico. No apatía ni anhedonia. No ansiedad patológica. Sueño conservado. Normorexia. No auto ni heteroagresividad. No ideas de suicidio en este momento.";
+    var EPP_M = "Consciente. Abordable y colaboradora. Orientada globalmente. Atenta. Lenguaje fluido y espontáneo. Discurso coherente. No alteraciones psicomotrices. No alteraciones en el contenido del pensamiento. No alteraciones sensoperceptivas. Eutímica. No apatía ni anhedonia. No ansiedad patológica. Sueño conservado. Normorexia. No auto ni heteroagresividad. No ideas de suicidio en este momento.";
+    var LS_KEY = 'psq_idioma';
 
-    window.onload = () => {
-        const ahora = new Date();
-        document.getElementById('fecha').value = ahora.toISOString().split('T')[0];
-        document.getElementById('hora').value = ahora.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
-        actualizarEPP();
+    var TXT = {
+        es: {
+            'ui-nav': 'Herramientas', 'ui-main-title': 'Alta voluntaria',
+            'ui-main-subtitle': 'Redacta con IA el evolutivo de un alta voluntaria a partir de lo que marques, listo para la historia clínica.',
+            'ui-c1-t': 'Lo esencial, marcado', 'ui-c1-p': 'Motivos, riesgos explicados, capacidad, exploración psicopatológica, familia y plan al alta.',
+            'ui-c2-t': 'Redacción con IA', 'ui-c2-p': 'Convierte los datos en un evolutivo en prosa clínica. Revísalo siempre antes de pegarlo.',
+            'ui-c3-t': 'Sin datos identificativos', 'ui-c3-p': 'No se pide ni se envía el nombre del paciente: solo «el paciente» o «la paciente».',
+            'ui-tool-title': 'Datos del alta', 'ui-fecha': 'Fecha', 'ui-hora': 'Hora', 'ui-sexo': 'Sexo', 'ui-genH': 'Hombre', 'ui-genM': 'Mujer',
+            'ui-motivos': 'Motivos que aduce', m1: 'Mejoría de los síntomas', m2: 'Remisión de ideas de suicidio', m3: 'Empeoramiento en el contexto del ingreso',
+            m4: 'Prefiere tratamiento ambulatorio', m5: 'Desea estar con su familia',
+            'ui-riesgos': 'Se le explican los riesgos', 'ui-capacidad': 'Capacidad y comprensión',
+            c1: 'Sin alteraciones cognitivas', c2: 'Sin alteraciones psicopatológicas significativas',
+            'ui-epp': 'Exploración psicopatológica', 'ui-expNormal': 'Normal (por defecto)', 'ui-expLibre': 'Texto libre',
+            'ui-familia': 'Se informa a la familia, que está de acuerdo', 'ui-plan': 'Plan al alta',
+            p1: 'Cita programada en la USM', p2: 'Continúa con su tratamiento habitual', p3: 'Urgencias si empeora',
+            'ui-aviso': 'El texto se envía a un servicio de IA para redactarlo. No escribas nombres ni otros datos que identifiquen al paciente.',
+            'ui-redactar': 'Redactar con IA', 'ui-propuesta': 'Propuesta de redacción', 'ui-copiar': 'Copiar',
+            'ui-nota': 'Revisa el texto antes de pegarlo en la historia clínica.', 'ui-b-title': 'Fuentes', 'ui-volver': 'VOLVER A HERRAMIENTAS',
+            ph: { otrosMotivos: 'Otros motivos…', textoRiesgos: 'Recaída, abandono del tratamiento…', planAltaLibre: 'Otros detalles del plan…' },
+            vacio: 'Aquí aparecerá el evolutivo.', procesando: 'Redactando…', copiado: 'Copiado',
+            errIA: 'La IA no ha devuelto una respuesta válida. Vuelve a intentarlo.', errRed: 'No se ha podido conectar con el servicio de IA. Comprueba la conexión y vuelve a intentarlo.'
+        },
+        en: {
+            'ui-nav': 'Tools', 'ui-main-title': 'Discharge against medical advice',
+            'ui-main-subtitle': 'Drafts with AI the progress note for a patient-initiated discharge from what you tick, ready for the clinical record.',
+            'ui-c1-t': 'The essentials, ticked', 'ui-c1-p': 'Reasons, risks explained, capacity, mental state examination, family and discharge plan.',
+            'ui-c2-t': 'AI drafting', 'ui-c2-p': 'Turns the data into a clinical progress note. Always review it before pasting.',
+            'ui-c3-t': 'No identifying data', 'ui-c3-p': 'The patient\'s name is neither asked for nor sent: only "the patient".',
+            'ui-tool-title': 'Discharge details', 'ui-fecha': 'Date', 'ui-hora': 'Time', 'ui-sexo': 'Sex', 'ui-genH': 'Male', 'ui-genM': 'Female',
+            'ui-motivos': 'Reasons given', m1: 'Symptoms have improved', m2: 'Suicidal ideation has resolved', m3: 'Worsening in the context of admission',
+            m4: 'Prefers outpatient treatment', m5: 'Wishes to be with family',
+            'ui-riesgos': 'Risks have been explained', 'ui-capacidad': 'Capacity and understanding',
+            c1: 'No cognitive impairment', c2: 'No significant psychopathology',
+            'ui-epp': 'Mental state examination', 'ui-expNormal': 'Normal (default)', 'ui-expLibre': 'Free text',
+            'ui-familia': 'Family informed and in agreement', 'ui-plan': 'Discharge plan',
+            p1: 'Scheduled appointment at the community mental health unit', p2: 'Continues usual medication', p3: 'Emergency department if worse',
+            'ui-aviso': 'The text is sent to an AI service to be drafted. Do not enter names or any other data that could identify the patient.',
+            'ui-redactar': 'Draft with AI', 'ui-propuesta': 'Draft note', 'ui-copiar': 'Copy',
+            'ui-nota': 'The note is drafted in Spanish for the clinical record. Review it before pasting.', 'ui-b-title': 'Sources', 'ui-volver': 'BACK TO TOOLS',
+            ph: { otrosMotivos: 'Other reasons…', textoRiesgos: 'Relapse, stopping treatment…', planAltaLibre: 'Other plan details…' },
+            vacio: 'The note will appear here.', procesando: 'Drafting…', copiado: 'Copied',
+            errIA: 'The AI did not return a valid response. Please try again.', errRed: 'Could not reach the AI service. Check the connection and try again.'
+        }
     };
 
-    function toggleRiesgos() {
-        document.getElementById('contenedorRiesgos').classList.toggle('d-none', !document.getElementById('checkRiesgos').checked);
-    }
+    var $ = function (id) { return document.getElementById(id); };
+    var lang = (function () { try { return localStorage.getItem(LS_KEY) === 'en' ? 'en' : 'es'; } catch (e) { return 'es'; } })();
+    var generado = false;
 
-    function actualizarEPP() {
-        const generoInput = document.querySelector('input[name="genero"]:checked');
-        if (!generoInput) return;
-        
-        const genero = generoInput.value;
-        const area = document.getElementById('textoExploracion');
-        if (document.getElementById('expNormal').checked) {
-            area.value = (genero === 'H') ? EPP_H : EPP_M;
-        }
-    }
-
-    function setExploracion(tipo) {
-        const contenedor = document.getElementById('contenedorExploracion');
-        if (tipo === 'default') {
-            contenedor.classList.add('d-none');
-            actualizarEPP();
-        } else {
-            contenedor.classList.remove('d-none');
-            document.getElementById('textoExploracion').focus();
-        }
-    }
-
-async function redactarEvolutivo() {
-    const btn = event.currentTarget;
-    const resDiv = document.getElementById('resultadoIA');
-    btn.disabled = true;
-    btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Procesando...';
-    
-    const capacidadSel = Array.from(document.querySelectorAll('.capacidad:checked'));
-    const generoSel = document.querySelector('input[name="genero"]:checked');
-
-    const datos = {
-        // Nunca se envía el nombre del paciente al servicio de IA
-        nombre: (generoSel && generoSel.value === 'M') ? "la paciente" : "el paciente",
-        fecha: document.getElementById('fecha').value,
-        hora: document.getElementById('hora').value,
-        genero: generoSel ? generoSel.value : "N/S",
-        motivos: Array.from(document.querySelectorAll('.motivo:checked')).map(el => el.value),
-        otrosMotivos: document.getElementById('otrosMotivos').value,
-        epp: document.getElementById('textoExploracion').value,
-        riesgosCheck: document.getElementById('checkRiesgos').checked,
-        riesgosTexto: document.getElementById('textoRiesgos').value,
-        capacidadItems: capacidadSel.map(el => ({ val: el.value, tipo: el.dataset.tipo })),
-        familia: document.getElementById('checkFamilia').checked,
-        planChecks: Array.from(document.querySelectorAll('.check-plan:checked')).map(el => el.value),
-        planLibre: document.getElementById('planAltaLibre').value
-    };
-
-    try {
-        const response = await fetch('/api/ia', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ 
-                toolId: 'alta-voluntaria', 
-                context: JSON.stringify(datos) 
-            })
+    function aplicarIdioma() {
+        var t = TXT[lang];
+        document.documentElement.lang = lang;
+        Object.keys(t).forEach(function (k) {
+            if (typeof t[k] !== 'string') return;
+            var el = $(k); if (el) el.textContent = t[k];
         });
-        
-        const data = await response.json();
-        
-        if (data.response) {
-            resDiv.innerText = data.response.replace(/\*\*|Párrafo \d+:|###|##/g, '').trim();
-        } else {
-            resDiv.innerText = "Error: La IA no devolvió una respuesta válida.";
-        }
-    } catch (e) {
-        resDiv.innerText = "Error: Verifica la conexión con el Worker.";
-    } finally {
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fas fa-magic me-2"></i> REDACTAR CON IA';
+        document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t[el.getAttribute('data-t')]; });
+        Object.keys(t.ph).forEach(function (id) { $(id).placeholder = t.ph[id]; $(id).setAttribute('aria-label', t.ph[id].replace('…', '')); });
+        document.querySelectorAll('.lang-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-lang') === lang); });
+        if (!generado) $('resultadoIA').textContent = t.vacio;
     }
-}
 
-    function copyResult() {
-        navigator.clipboard.writeText(document.getElementById('resultadoIA').innerText);
-        alert('Copiado');
+    function pad(n) { return String(n).padStart(2, '0'); }
+    function genero() { var g = document.querySelector('input[name="genero"]:checked'); return g ? g.value : 'H'; }
+    function actualizarEPP() { if ($('expNormal').checked) $('textoExploracion').value = genero() === 'M' ? EPP_M : EPP_H; }
+
+    async function redactar() {
+        var t = TXT[lang], btn = $('btnRedactar'), res = $('resultadoIA');
+        btn.disabled = true;
+        $('ui-redactar').textContent = t.procesando;
+        var datos = {
+            // Nunca se envía el nombre del paciente al servicio de IA
+            nombre: genero() === 'M' ? 'la paciente' : 'el paciente',
+            fecha: $('fecha').value,
+            hora: $('hora').value,
+            genero: genero(),
+            motivos: Array.from(document.querySelectorAll('.motivo:checked')).map(function (el) { return el.value; }),
+            otrosMotivos: $('otrosMotivos').value,
+            epp: $('textoExploracion').value,
+            riesgosCheck: $('checkRiesgos').checked,
+            riesgosTexto: $('textoRiesgos').value,
+            capacidadItems: Array.from(document.querySelectorAll('.capacidad:checked')).map(function (el) { return { val: el.value, tipo: el.dataset.tipo }; }),
+            familia: $('checkFamilia').checked,
+            planChecks: Array.from(document.querySelectorAll('.check-plan:checked')).map(function (el) { return el.value; }),
+            planLibre: $('planAltaLibre').value
+        };
+        try {
+            var r = await fetch('/api/ia', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ toolId: 'alta-voluntaria', context: JSON.stringify(datos) })
+            });
+            var data = await r.json();
+            if (data && data.response) {
+                res.textContent = data.response.replace(/\*\*|Párrafo \d+:|###|##/g, '').trim();
+                res.classList.remove('vacio');
+                generado = true;
+            } else {
+                res.textContent = t.errIA;
+            }
+        } catch (e) {
+            res.textContent = t.errRed;
+        } finally {
+            btn.disabled = false;
+            $('ui-redactar').textContent = TXT[lang]['ui-redactar'];
+        }
     }
+
+    function copiar() {
+        if (!generado) return;
+        var btn = $('btnCopiar'), lbl = $('ui-copiar');
+        navigator.clipboard.writeText($('resultadoIA').innerText).then(function () {
+            lbl.textContent = TXT[lang].copiado;
+            setTimeout(function () { lbl.textContent = TXT[lang]['ui-copiar']; }, 1500);
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        var ahora = new Date();   // fecha y hora locales (no UTC)
+        $('fecha').value = ahora.getFullYear() + '-' + pad(ahora.getMonth() + 1) + '-' + pad(ahora.getDate());
+        $('hora').value = pad(ahora.getHours()) + ':' + pad(ahora.getMinutes());
+        document.querySelectorAll('input[name="genero"]').forEach(function (r) { r.addEventListener('change', actualizarEPP); });
+        document.querySelectorAll('input[name="tipoExp"]').forEach(function (r) {
+            r.addEventListener('change', function () {
+                var libre = $('expLibre').checked;
+                $('textoExploracion').hidden = !libre;
+                if (libre) $('textoExploracion').focus(); else actualizarEPP();
+            });
+        });
+        $('checkRiesgos').addEventListener('change', function () { $('textoRiesgos').hidden = !this.checked; });
+        $('btnRedactar').addEventListener('click', redactar);
+        $('btnCopiar').addEventListener('click', copiar);
+        document.querySelectorAll('.lang-btn').forEach(function (b) {
+            b.addEventListener('click', function () {
+                lang = b.getAttribute('data-lang');
+                try { localStorage.setItem(LS_KEY, lang); } catch (e) { /* sin almacenamiento */ }
+                aplicarIdioma();
+            });
+        });
+        actualizarEPP();
+        aplicarIdioma();
+    });
+})();
 </script>
 </body>
 </html>

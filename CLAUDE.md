@@ -18,6 +18,7 @@ psqaldia.com es una plataforma para profesionales de la salud mental con conteni
 - Las páginas leen los datos con `/?sheet=NOMBRE`. El Worker devuelve el rango A2:Z500, sin la fila de cabecera.
 - El Worker no está en el repositorio: cuando cambia, se entrega el archivo completo y el autor lo pega en Cloudflare.
 - En cada cambio publicado, sube la versión de la caché en `sw.js` (`psq-vNN`).
+- Font Awesome es un subconjunto (`css/all.min.css` y sus woff2). Si usas un icono nuevo, ejecuta `python3 scripts/iconos.py`; los originales completos están en `scripts/fontawesome/`.
 - Para que una página nueva entre en el sitemap, añádela a `paginas.json`. Cuida el título y la descripción de cada página para que Google la muestre bien.
 - Las herramientas siguen un formato común: tres tarjetas de presentación, la herramienta, las fuentes, el botón "VOLVER A HERRAMIENTAS" y la línea final "© 2026 PSQ AL DÍA · Herramientas clínicas".
 - Siempre que sea posible, las herramientas tendrán un selector de idioma español/english.

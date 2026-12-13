@@ -42,9 +42,9 @@ const deNombre = e => (e.id === 'comun' ? 'la Parte Común' : e.nombre);
 function pagina({ e, slug: s, url }) {
     const años = listaAños(e);
     const titulo = e.id === 'comun'
-        ? `OPE SERGAS Parte Común: examen oficial con respuestas (${años.join(' y ')})`
-        : `OPE SERGAS ${e.nombre}: examen oficial con respuestas (${años.join(' y ')})`;
-    const descripcion = `Preguntas del examen oficial de ${deNombre(e)} de la OPE del SERGAS (${unirY(años)}) con la plantilla de respuestas definitiva. Haz el examen online con corrección automática o lee todas las preguntas.`;
+        ? `OPE SERGAS Parte Común: examen con respuestas (${años.join(' y ')})`
+        : `OPE SERGAS ${e.nombre}: examen con respuestas (${años.join(' y ')})`;
+    const descripcion = `Examen oficial de ${deNombre(e)} de la OPE del SERGAS (${unirY(años)}) con la plantilla definitiva: hazlo online con corrección automática o lee las preguntas.`;
     const h1 = e.id === 'comun' ? 'OPE SERGAS: Parte Común' : `OPE SERGAS de ${e.nombre}`;
     const ld = {
         '@context': 'https://schema.org',
@@ -99,7 +99,8 @@ function pagina({ e, slug: s, url }) {
     <meta property="og:url" content="${url}">
     <meta property="og:image" content="${SITE}/og-psq.png">
     <meta name="twitter:card" content="summary">
-    <link rel="icon" type="image/png" href="/Logo.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="stylesheet" href="/css/all.min.css">
     <link rel="stylesheet" href="/css/psq.css">
     <link rel="stylesheet" href="/css/ope.css">

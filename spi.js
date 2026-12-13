@@ -202,7 +202,7 @@ async function spi_cargarChartJS() {
     if (window.Chart) return;
     return new Promise(res => {
         const s = document.createElement('script');
-        s.src = "https://cdn.jsdelivr.net/npm/chart.js";
+        s.src = "/js/vendor/chart.umd.min.js";
         s.onload = res;
         document.head.appendChild(s);
     });

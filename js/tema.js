@@ -49,6 +49,24 @@
 
     aplicar(leer());
 
+    // Navidad: del 15 de diciembre al 6 de enero (hora local) el logo lleva un gorro discreto.
+    // Se apaga solo el 7 de enero; el estilo está en /css/psq.css (.psq-gorro).
+    var hoy = new Date(), mes = hoy.getMonth(), dia = hoy.getDate();
+    if ((mes === 11 && dia >= 15) || (mes === 0 && dia <= 6)) {
+        raiz.classList.add('psq-navidad');
+        document.addEventListener('DOMContentLoaded', function () {
+            var logos = document.querySelectorAll('.psq-brand img, .logo-img-modern');
+            for (var i = 0; i < logos.length; i++) {
+                var img = logos[i];
+                if (img.parentNode.classList.contains('psq-gorro')) continue;
+                var envoltorio = document.createElement('span');
+                envoltorio.className = 'psq-gorro';
+                img.parentNode.insertBefore(envoltorio, img);
+                envoltorio.appendChild(img);
+            }
+        });
+    }
+
     // Las etiquetas meta del final del <head> aún no existen al cargar este script: se ajustan al terminar
     document.addEventListener('DOMContentLoaded', function () { aplicar(leer()); });
 

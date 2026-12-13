@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Enceph-Match: encefalitis autoinmune o infecciosa, diagnóstico diferencial | psq al día</title>
+    <title>Encefalitis autoinmune o infecciosa: Enceph-Match | psq al día</title>
     <meta name="description" content="Calculadora multidimensional de afinidad clínica pretest y diagnóstico diferencial de encefalitis infecciosas y autoinmunes según la evidencia de The Lancet (2026).">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="psq al día">
@@ -14,7 +14,8 @@
     <meta property="og:locale" content="es_ES">
     <meta name="twitter:card" content="summary">
     <link rel="canonical" href="https://psqaldia.com/encefalitis">
-    <link rel="icon" type="image/png" href="/Logo.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     
     <link rel="stylesheet" href="/css/all.min.css">
     <style>
@@ -147,7 +148,7 @@
         }
     </style>
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Enceph-Match: encefalitis autoinmune o infecciosa, diagnóstico diferencial","alternateName":"Enceph-Match","description":"Calculadora multidimensional de afinidad clínica pretest y diagnóstico diferencial de encefalitis infecciosas y autoinmunes según la evidencia de The Lancet (2026).","url":"https://psqaldia.com/encefalitis","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":"es","isAccessibleForFree":true,"audience":{"@type":"MedicalAudience","audienceType":"Profesionales sanitarios"},"author":{"@type":"Person","name":"Jesús Ibáñez Vizoso"},"publisher":{"@type":"Organization","name":"psq al día","url":"https://psqaldia.com/","logo":"https://psqaldia.com/og-psq.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://psqaldia.com/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://psqaldia.com/herramientas"},{"@type":"ListItem","position":3,"name":"Enceph-Match","item":"https://psqaldia.com/encefalitis"}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Enceph-Match: encefalitis autoinmune o infecciosa, diagnóstico diferencial","alternateName":"Enceph-Match","description":"Calculadora multidimensional de afinidad clínica pretest y diagnóstico diferencial de encefalitis infecciosas y autoinmunes según la evidencia de The Lancet (2026).","url":"https://psqaldia.com/encefalitis","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":["es","en"],"isAccessibleForFree":true,"audience":{"@type":"MedicalAudience","audienceType":"Profesionales sanitarios"},"author":{"@type":"Person","name":"Jesús Ibáñez Vizoso"},"publisher":{"@type":"Organization","name":"psq al día","url":"https://psqaldia.com/","logo":"https://psqaldia.com/og-psq.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://psqaldia.com/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://psqaldia.com/herramientas"},{"@type":"ListItem","position":3,"name":"Enceph-Match","item":"https://psqaldia.com/encefalitis"}]}]}</script>
     <link rel="stylesheet" href="/css/psq.css">
     <script src="/js/tema.js"></script>
     <script src="/js/qr.js" defer></script>
@@ -156,12 +157,12 @@
 
     <nav class="nav-header psq-topbar">
         <a href="/" class="psq-brand"><img src="/icon-192.png" alt="" width="34" height="34"><span>psq <b>al día</b></span></a>
-        <a href="/herramientas" class="psq-nav-link"><i class="fas fa-toolbox"></i><span>Herramientas</span></a>
+        <a href="/herramientas" class="psq-nav-link"><i class="fas fa-toolbox"></i><span id="ui-nav">Herramientas</span></a>
     </nav>
 
     <header class="hero psq-glow">
         <h1>Enceph-Match</h1>
-        <p>Proyección multidimensional pretest y orientación diagnóstica diferencial de encefalitis.</p>
+        <p id="ui-main-subtitle">Proyección multidimensional pretest y orientación diagnóstica diferencial de encefalitis.</p>
     </header>
 
     <main class="main-content">
@@ -169,26 +170,26 @@
         <section class="features-grid">
             <div class="feature-card">
                 <div class="feature-icon"><i class="fas fa-calculator"></i></div>
-                <h3>Dos pasos, como el Seminar</h3>
-                <p>Primero, las señales que orientan a infecciosa o autoinmune (velocidad de inicio, fiebre, RM, LCR, PCR). Después, qué causa encaja mejor dentro de cada grupo.</p>
+                <h3 id="ui-c1-t">Dos pasos, como el Seminar</h3>
+                <p id="ui-c1-p">Primero, las señales que orientan a infecciosa o autoinmune (velocidad de inicio, fiebre, RM, LCR, PCR). Después, qué causa encaja mejor dentro de cada grupo.</p>
             </div>
             
             <div class="feature-card">
                 <div class="feature-icon"><i class="fas fa-vials"></i></div>
-                <h3>Cada grupo con sus datos</h3>
-                <p>Los cinco virus se comparan entre sí con la figura 2C y los cuatro autoanticuerpos con la 3B, por similitud de coseno ajustada por edad y sexo. Las pruebas no realizadas no cuentan.</p>
+                <h3 id="ui-c2-t">Cada grupo con sus datos</h3>
+                <p id="ui-c2-p">Los cinco virus se comparan entre sí con la figura 2C y los cuatro autoanticuerpos con la 3B, por similitud de coseno ajustada por edad y sexo. Las pruebas no realizadas no cuentan.</p>
             </div>
             
             <div class="feature-card">
                 <div class="feature-icon"><i class="fas fa-bell"></i></div>
-                <h3>Alertas</h3>
-                <p>Aciclovir empírico y estudio en paralelo siempre visibles, y avisos según el perfil: cribado tumoral, RM normal, LCR sin células, patrón de GAD65, VZV con PCR negativa.</p>
+                <h3 id="ui-c3-t">Alertas</h3>
+                <p id="ui-c3-p">Aciclovir empírico y estudio en paralelo siempre visibles, y avisos según el perfil: cribado tumoral, RM normal, LCR sin células, patrón de GAD65, VZV con PCR negativa.</p>
             </div>
         </section>
 
         <div class="legend">
-            <div class="legend-item"><div class="dot" style="background: #fee2e2; border-color: #fca5a5;"></div> Origen Infeccioso / Viral</div>
-            <div class="legend-item"><div class="dot" style="background: #dbeafe; border-color: #93c5fd;"></div> Origen Inmunomediado / Autoinmune</div>
+            <div class="legend-item"><div class="dot" style="background: #fee2e2; border-color: #fca5a5;"></div> <span id="ui-leg-inf">Origen infeccioso / viral</span></div>
+            <div class="legend-item"><div class="dot" style="background: #dbeafe; border-color: #93c5fd;"></div> <span id="ui-leg-aut">Origen inmunomediado / autoinmune</span></div>
         </div>
 
         <div id="modalData" class="psq-light-island">
@@ -200,11 +201,11 @@
 
         <section class="info-panel">
             <div>
-                <h3 style="margin-top:0; margin-bottom: 1rem; color: var(--primary); font-size: 1.1rem;"><i class="fas fa-info-circle"></i> Aplicación en Práctica</h3>
-                <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0;">Esta herramienta recopila los datos epidemiológicos y la exploración complementaria inicial para guiar el juicio clínico hacia la sospecha pretest más idónea, optimizando los tiempos previos a los paneles definitivos de LCR y anticuerpos séricos.</p>
+                <h3 style="margin-top:0; margin-bottom: 1rem; color: var(--primary); font-size: 1.1rem;"><i class="fas fa-info-circle"></i> <span id="ui-uso-t">Aplicación en la práctica</span></h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0;" id="ui-uso-p">Esta herramienta recopila los datos epidemiológicos y la exploración complementaria inicial para guiar el juicio clínico hacia la sospecha pretest más idónea, optimizando los tiempos previos a los paneles definitivos de LCR y anticuerpos séricos.</p>
             </div>
             <div>
-                <h3 style="margin-top:0; margin-bottom: 1rem; color: var(--primary); font-size: 1.1rem;"><i class="fas fa-book"></i> Evidencia Científica</h3>
+                <h3 style="margin-top:0; margin-bottom: 1rem; color: var(--primary); font-size: 1.1rem;"><i class="fas fa-book"></i> <span id="ui-ev-t">Evidencia científica</span></h3>
                 <ul style="list-style: none; padding: 0; color: var(--text-muted); font-size: 0.85rem; margin: 0;">
                     <li style="margin-bottom: 8px;">• <strong>Binks SNM, Saylor D, Easton A, Thakur KT, Irani SR.</strong> Encephalitis. <em>The Lancet</em> 2026; 407: 1968-83.</li>
                 </ul>
@@ -212,12 +213,12 @@
         </section>
 
         <footer class="nav-footer">
-        <a href="/herramientas" class="link-back"><i class="fas fa-arrow-left"></i> VOLVER A HERRAMIENTAS</a>
+        <a href="/herramientas" class="link-back"><i class="fas fa-arrow-left"></i> <span id="ui-volver">VOLVER A HERRAMIENTAS</span></a>
     </footer>
     </main>
 
     <footer class="site-bottom-info">
-        <img src="/Logo.png" alt="PSQ AL DÍA"> 
+        <img src="/favicon-48.png" alt="PSQ AL DÍA"> 
         <span>&copy; 2026 PSQ AL DÍA · Herramientas clínicas</span>
     </footer>
 
