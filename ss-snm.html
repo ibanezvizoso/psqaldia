@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Síndrome serotoninérgico vs. síndrome neuroléptico maligno: diferencias | psq al día</title>
-    <meta name="description" content="Herramienta clínica de diagnóstico diferencial entre Síndrome Serotoninérgico y Síndrome Neuroléptico Maligno basada en criterios de Hunter y Levenson.">
+    <title>Síndrome serotoninérgico o neuroléptico maligno: criterios y diferencias | psq al día</title>
+    <meta name="description" content="Criterios de Hunter y Levenson para síndrome serotoninérgico y neuroléptico maligno, con aviso de gravedad y tabla de rasgos diferenciales.">
     <link rel="canonical" href="https://psqaldia.com/ss-snm">
     <link rel="icon" type="image/png" href="/Logo.png">
     
@@ -77,40 +77,31 @@
         .feature-card h3 { font-size: 1.2rem; font-weight: 700; margin: 0 0 0.8rem 0; letter-spacing: -0.01em; }
         .feature-card p { font-size: 0.95rem; color: var(--text-muted); margin: 0; line-height: 1.5; }
 
-        /* Contenedor de la herramienta (Adaptación del Modal) */
-        #modal { display: flex !important; position: relative !important; width: 100% !important; z-index: 1 !important; margin-bottom: 2rem; }
+        /* Contenedor de la herramienta */
         #modalData { 
-            width: 100%; max-width: 800px; margin: auto;
+            width: 100%; max-width: 800px; margin: 0 auto 3rem;
             background: var(--card-bg);
             border-radius: var(--radius);
             border: 1px solid var(--border);
             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
-            overflow: hidden;
         }
 
-        /* Estilos inyectados por diagnostico.js */
-        .calc-ui { padding: 2rem !important; height: auto !important; }
-        #check-list-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px !important; margin-top: 1.5rem !important; }
-        #check-list-container label { 
-            background: #fff !important; padding: 1rem !important; border: 1px solid var(--border) !important; 
-            border-radius: 12px !important; font-weight: 600; font-size: 0.85rem !important; transition: 0.2s all ease; 
-        }
-        #check-list-container label:hover { border-color: var(--primary) !important; background: var(--primary-light) !important; }
-
-        /* Panel de Referencias */
+        /* Paneles de Información */
         .info-panel {
             background: white;
             padding: 2rem;
             border-radius: var(--radius);
             border: 1px solid var(--border);
-            margin: 3rem auto 0;
+            margin: 2rem auto 0;
             max-width: 800px;
         }
         .info-panel h2 { font-size: 1.1rem; margin-top: 0; margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; }
         .info-panel i { color: var(--primary); }
-        .ref-list { list-style: none; padding: 0; color: var(--text-muted); font-size: 0.9rem; }
-        .ref-list li { margin-bottom: 0.6rem; display: flex; align-items: center; gap: 10px; }
-        .ref-list li::before { content: "•"; color: var(--primary); font-weight: bold; }
+
+        /* Guía de interpretación visual */
+        .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; margin-top: 1rem; }
+        .guide-item { padding: 1rem; border-radius: 12px; font-size: 0.85rem; font-weight: 700; border-left: 4px solid; line-height: 1.4; }
+        .info-panel a { color: var(--primary); }
 
         /* Navegación y Footer Final */
         .nav-footer { margin-top: 4rem; text-align: center; padding: 2rem; border-top: 1px solid var(--border); }
@@ -133,14 +124,13 @@
         }
 
         @media (max-width: 600px) {
-            .hero h1 { font-size: 2rem; }
+            .hero h1 { font-size: 2.2rem; }
             .nav-header { padding: 1rem; }
             .features-grid { gap: 1rem; }
-            .calc-ui { padding: 1.2rem !important; }
         }
     </style>
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Síndrome serotoninérgico vs. síndrome neuroléptico maligno: diferencias","alternateName":"SS vs SNM","description":"Herramienta clínica de diagnóstico diferencial entre Síndrome Serotoninérgico y Síndrome Neuroléptico Maligno basada en criterios de Hunter y Levenson.","url":"https://psqaldia.com/ss-snm","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":"es","isAccessibleForFree":true,"audience":{"@type":"MedicalAudience","audienceType":"Profesionales sanitarios"},"author":{"@type":"Person","name":"Jesús Ibáñez Vizoso"},"publisher":{"@type":"Organization","name":"psq al día","url":"https://psqaldia.com/","logo":"https://psqaldia.com/og-psq.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://psqaldia.com/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://psqaldia.com/herramientas"},{"@type":"ListItem","position":3,"name":"SS vs SNM","item":"https://psqaldia.com/ss-snm"}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Síndrome serotoninérgico o neuroléptico maligno: criterios y diferencias","alternateName":"SS vs SNM","description":"Criterios de Hunter y Levenson para síndrome serotoninérgico y neuroléptico maligno, con aviso de gravedad y tabla de rasgos diferenciales.","url":"https://psqaldia.com/ss-snm","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":["es","en"],"isAccessibleForFree":true,"audience":{"@type":"MedicalAudience","audienceType":"Profesionales sanitarios"},"author":{"@type":"Person","name":"Jesús Ibáñez Vizoso"},"publisher":{"@type":"Organization","name":"psq al día","url":"https://psqaldia.com/","logo":"https://psqaldia.com/og-psq.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://psqaldia.com/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://psqaldia.com/herramientas"},{"@type":"ListItem","position":3,"name":"SS vs SNM","item":"https://psqaldia.com/ss-snm"}]}]}</script>
     <link rel="stylesheet" href="/css/psq.css">
     <script src="/js/tema.js"></script>
     <script src="/js/qr.js" defer></script>
@@ -153,52 +143,47 @@
     </nav>
 
     <header class="hero psq-glow">
-        <h1>SS vs SNM</h1>
-        <p>Herramienta avanzada para la distinción clínica entre toxicidad serotoninérgica y neuroléptica.</p>
+        <h1 id="ui-main-title">Síndrome serotoninérgico o neuroléptico maligno</h1>
+        <p id="ui-main-subtitle">Criterios diagnósticos de cada cuadro y rasgos clínicos que los diferencian.</p>
     </header>
 
     <main class="main-content">
-        
+
         <section class="features-grid">
             <div class="feature-card">
                 <div class="feature-icon"><i class="fas fa-vial"></i></div>
-                <h3>Criterios de Hunter</h3>
-                <p>Algoritmo de decisión para el diagnóstico de Síndrome Serotoninérgico.</p>
+                <h3 id="ui-c1-t">Criterios de Hunter</h3>
+                <p id="ui-c1-p">Reglas de decisión para la toxicidad serotoninérgica, con aviso de gravedad.</p>
             </div>
-            
             <div class="feature-card">
                 <div class="feature-icon"><i class="fas fa-clipboard-list"></i></div>
-                <h3>Criterios de Levenson</h3>
-                <p>Evaluación de criterios mayores y menores para la sospecha de Síndrome Neuroléptico Maligno.</p>
+                <h3 id="ui-c2-t">Criterios de Levenson</h3>
+                <p id="ui-c2-p">Criterios mayores y menores del síndrome neuroléptico maligno.</p>
             </div>
-            
             <div class="feature-card">
-                <div class="feature-icon"><i class="fas fa-balance-scale"></i></div>
-                <h3>Diferencial Dinámico</h3>
-                <p>Comparación instantánea de perfiles para una distinción precisa.</p>
+                <div class="feature-icon"><i class="fas fa-scale-balanced"></i></div>
+                <h3 id="ui-c3-t">Rasgos diferenciales</h3>
+                <p id="ui-c3-p">Inicio, pupilas, tono, reflejos y estado mental de cada cuadro, cara a cara.</p>
             </div>
         </section>
 
-        <div id="modal">
-            <div id="modalData" class="psq-light-island">
-                <div style="padding:5rem; text-align:center;">
-                    <i class="fas fa-circle-notch fa-spin fa-2x" style="color:var(--primary);"></i>
-                    <p style="margin-top:1rem; font-weight:700; color:var(--text-muted);">Sincronizando criterios clínicos...</p>
-                </div>
+        <div id="modalData" class="psq-light-island">
+            <div style="padding:5rem; text-align:center;">
+                <i class="fas fa-sync fa-spin fa-2x" style="color:var(--primary);"></i>
+                <p id="ui-loading" style="margin-top:1rem; font-weight:700; color:var(--text-muted);">Cargando criterios…</p>
             </div>
         </div>
 
-        <section class="references-section">
-            <h2><i class="fas fa-book-medical"></i> Referencias</h2>
-            <ul class="ref-list">
-                <li>Criterios de Hunter</li>
-                <li>Criterios de Levenson</li>
-            </ul>
+        <section class="info-panel">
+            <h2><i class="fas fa-book"></i> <span id="ui-b-title">Fuentes</span></h2>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0 0 0.8rem; line-height: 1.5;">Dunkley EJC, Isbister GK, Sibbritt D, Dawson AH, Whyte IM. The Hunter Serotonin Toxicity Criteria: simple and accurate diagnostic decision rules for serotonin toxicity. QJM. 2003;96(9):635-42. <a href="https://doi.org/10.1093/qjmed/hcg109" target="_blank" rel="noopener noreferrer">doi:10.1093/qjmed/hcg109</a></p>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0 0 0.8rem; line-height: 1.5;">Levenson JL. Neuroleptic malignant syndrome. Am J Psychiatry. 1985;142(10):1137-45. <a href="https://doi.org/10.1176/ajp.142.10.1137" target="_blank" rel="noopener noreferrer">doi:10.1176/ajp.142.10.1137</a></p>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0; line-height: 1.5;">Boyer EW, Shannon M. The serotonin syndrome. N Engl J Med. 2005;352(11):1112-20. <a href="https://doi.org/10.1056/NEJMra041867" target="_blank" rel="noopener noreferrer">doi:10.1056/NEJMra041867</a></p>
         </section>
 
         <footer class="nav-footer">
-        <a href="/herramientas" class="link-back"><i class="fas fa-arrow-left"></i> VOLVER A HERRAMIENTAS</a>
-    </footer>
+            <a href="/herramientas" class="link-back"><i class="fas fa-arrow-left"></i> VOLVER A HERRAMIENTAS</a>
+        </footer>
     </main>
 
     <footer class="site-bottom-info">
@@ -206,16 +191,6 @@
         <span>&copy; 2026 PSQ AL DÍA · Herramientas clínicas</span>
     </footer>
 
-    <script>
-        window.WORKER_URL = "https://psqaldia.com/"; 
-
-        document.addEventListener('DOMContentLoaded', () => {
-            if (typeof openDiagUI === 'function') {
-                openDiagUI();
-                setTimeout(() => { document.body.style.overflow = 'auto'; }, 500);
-            }
-        });
-    </script>
     <script src="/diagnostico.js"></script>
 </body>
 </html>
