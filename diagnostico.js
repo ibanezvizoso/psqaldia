@@ -57,6 +57,12 @@
                 5: 'hipertonía + fiebre > 38 °C + clonus ocular o inducible'
             },
             noExp: 'Los signos cumplen una regla, pero Hunter exige exposición a un serotoninérgico.',
+            watch: 'Vigilar',
+            falta: { agitDiaf: 'agitación o diaforesis', temblor: 'temblor', hiperreflexia: 'hiperreflexia', rigidez: 'hipertonía', fiebre: 'fiebre > 38 °C', clonus: 'clonus ocular o inducible' },
+            cercaH: (n, f) => `regla ${n}: falta ${f}`,
+            cercaL: (M, m) => M === 2 ? `falta 1 mayor o ${4 - m} ${4 - m === 1 ? 'menor' : 'menores'}` : 'falta 1 mayor',
+            mayores: 'Mayores',
+            menores: 'Menores',
             lev3: '3 criterios mayores',
             lev24: '2 mayores + 4 menores',
             levCount: (M, m) => `${M} ${M === 1 ? 'mayor' : 'mayores'} · ${m} ${m === 1 ? 'menor' : 'menores'}`,
@@ -120,6 +126,12 @@
                 5: 'hypertonia + fever > 38 °C + ocular or inducible clonus'
             },
             noExp: 'The signs meet a rule, but Hunter requires exposure to a serotonergic agent.',
+            watch: 'Watch',
+            falta: { agitDiaf: 'agitation or diaphoresis', temblor: 'tremor', hiperreflexia: 'hyperreflexia', rigidez: 'hypertonia', fiebre: 'fever > 38 °C', clonus: 'ocular or inducible clonus' },
+            cercaH: (n, f) => `rule ${n}: ${f} missing`,
+            cercaL: (M, m) => M === 2 ? `1 major or ${4 - m} minor missing` : '1 major missing',
+            mayores: 'Major',
+            menores: 'Minor',
             lev3: '3 major criteria',
             lev24: '2 major + 4 minor',
             levCount: (M, m) => `${M} major · ${m} minor`,
@@ -196,6 +208,20 @@
         return 0;
     }
 
+    // Reglas de Hunter a las que les falta un solo elemento (solo si ninguna se cumple)
+    function hunterCerca() {
+        const ad = on('agitacion') || on('diaforesis');
+        const clon = on('clonus_ocu') || on('clonus_ind');
+        const out = [];
+        if (on('clonus_ind') && !ad) out.push([2, 'agitDiaf']);
+        if (on('clonus_ocu') && !ad) out.push([3, 'agitDiaf']);
+        if (on('temblor') !== on('hiperreflexia')) out.push([4, on('temblor') ? 'hiperreflexia' : 'temblor']);
+        const r5 = [['rigidez', on('rigidez')], ['fiebre', on('fiebre')], ['clonus', clon]];
+        const faltan5 = r5.filter(x => !x[1]);
+        if (faltan5.length === 1) out.push([5, faltan5[0][0]]);
+        return out;
+    }
+
     function evaluar() {
         const regla = hunterRegla();
         const exp = on('exp_serot');
@@ -204,9 +230,12 @@
         const m = act.filter(s => s.esMenor).length;
         const lev = M >= 3 ? 'lev3' : (M >= 2 && m >= 4 ? 'lev24' : '');
         const hayDopa = st.db.some(s => s.id === 'exp_dopa');
+        const cercaH = regla || !exp ? [] : hunterCerca();
+        const hEstado = exp && regla ? 'met' : ((regla && !exp) || cercaH.length ? 'cerca' : 'no');
+        const lEstado = lev ? 'met' : (M === 2 || (M === 1 && m >= 4) ? 'cerca' : 'no');
         return {
-            hunter: { met: exp && regla > 0, regla, sinExp: !exp && regla > 0 },
-            levenson: { met: !!lev, via: lev, M, m, sinExp: !!lev && hayDopa && !on('exp_dopa') },
+            hunter: { estado: hEstado, met: hEstado === 'met', regla, sinExp: !exp && regla > 0, cerca: cercaH },
+            levenson: { estado: lEstado, met: !!lev, via: lev, M, m, sinExp: !!lev && hayDopa && !on('exp_dopa') },
             grave: exp && regla > 0 && (on('rigidez') || on('fiebre'))
         };
     }
@@ -232,6 +261,19 @@
             .ss-card.ss-ss.met .ss-st { color: #0369a1; }
             .ss-card.ss-nms.met { background: #fef9c3; border-color: #fde047; }
             .ss-card.ss-nms.met .ss-st { color: #a16207; }
+            .ss-card.cerca { background: #fff7ed; border-color: #fdba74; }
+            .ss-card.cerca .ss-st { color: #c2410c; }
+            .ss-meter { display: flex; gap: 3px; margin: 0.45rem 0 0.15rem; }
+            .ss-meter i { flex: 1; height: 6px; border-radius: 3px; background: #e2e8f0; }
+            .ss-card.cerca .ss-meter i.on { background: #fb923c; }
+            .ss-card.ss-ss.met .ss-meter i.on { background: #0ea5e9; }
+            .ss-card.ss-nms.met .ss-meter i.on { background: #eab308; }
+            .ss-dots { display: grid; grid-template-columns: auto 1fr; gap: 3px 8px; align-items: center; margin: 0.45rem 0 0.15rem; font-size: 0.68rem; font-weight: 700; color: var(--text-muted); }
+            .ss-dots span.d { display: flex; gap: 4px; }
+            .ss-dots b { width: 10px; height: 10px; border-radius: 50%; background: #e2e8f0; display: inline-block; }
+            .ss-dots b.on { background: #94a3b8; }
+            .ss-card.cerca .ss-dots b.on { background: #fb923c; }
+            .ss-card.ss-nms.met .ss-dots b.on { background: #eab308; }
             .ss-note { font-size: 0.8rem; margin-top: 0.4rem; color: #92400e; line-height: 1.35; }
             .ss-alert { margin-top: 0.8rem; padding: 0.75rem 0.9rem; border-radius: 12px; font-size: 0.84rem; line-height: 1.45; }
             .ss-alert.grave { background: #ffe4e6; border: 1px solid #fda4af; color: #9f1239; }
@@ -294,8 +336,8 @@
             </div>
 
             <div class="ss-res" id="ss-res">
-                <div class="ss-card ss-ss" id="card-ss"><h3>${t.hunter}</h3><div class="ss-st" id="st-ss"></div><div class="ss-det" id="det-ss"></div><div class="ss-note" id="note-ss" hidden></div></div>
-                <div class="ss-card ss-nms" id="card-nms"><h3>${t.levenson}</h3><div class="ss-st" id="st-nms"></div><div class="ss-det" id="det-nms"></div><div class="ss-note" id="note-nms" hidden></div></div>
+                <div class="ss-card ss-ss" id="card-ss"><h3>${t.hunter}</h3><div class="ss-st" id="st-ss"></div><div class="ss-meter" id="meter-ss"><i></i><i></i><i></i></div><div class="ss-det" id="det-ss"></div><div class="ss-note" id="note-ss" hidden></div></div>
+                <div class="ss-card ss-nms" id="card-nms"><h3>${t.levenson}</h3><div class="ss-st" id="st-nms"></div><div class="ss-dots" id="dots-nms"></div><div class="ss-det" id="det-nms"></div><div class="ss-note" id="note-nms" hidden></div></div>
             </div>
             <div class="ss-alert grave" id="alert-grave" hidden>${t.severe}</div>
             <div class="ss-alert both" id="alert-both" hidden>${t.both}</div>
@@ -347,24 +389,38 @@
 
     function textos(r) {
         const t = T();
-        return {
-            ssEstado: r.hunter.met ? `${t.meets} · ${t.rule(r.hunter.regla)}` : t.notMeets,
-            ssDet: r.hunter.regla ? t.rules[r.hunter.regla] : '',
-            nmsEstado: r.levenson.met ? t.meets : t.notMeets,
-            nmsDet: r.levenson.met ? t[r.levenson.via] : t.levCount(r.levenson.M, r.levenson.m)
-        };
+        const h = r.hunter, l = r.levenson;
+        let ssEstado, ssDet = '';
+        if (h.estado === 'met') { ssEstado = `${t.meets} · ${t.rule(h.regla)}`; ssDet = t.rules[h.regla]; }
+        else if (h.estado === 'cerca') {
+            ssEstado = t.watch;
+            ssDet = h.sinExp ? t.noExp : h.cerca.slice(0, 2).map(([n, f]) => t.cercaH(n, t.falta[f])).join(' · ');
+        } else ssEstado = t.notMeets;
+        let nmsEstado, nmsDet;
+        if (l.estado === 'met') { nmsEstado = t.meets; nmsDet = t[l.via]; }
+        else if (l.estado === 'cerca') { nmsEstado = t.watch; nmsDet = t.cercaL(l.M, l.m); }
+        else { nmsEstado = t.notMeets; nmsDet = t.levCount(l.M, l.m); }
+        return { ssEstado, ssDet, nmsEstado, nmsDet };
     }
 
     function actualizar() {
         const t = T();
         const r = evaluar();
         const x = textos(r);
-        $('card-ss').classList.toggle('met', r.hunter.met);
+        const hc = $('card-ss');
+        hc.classList.toggle('met', r.hunter.estado === 'met');
+        hc.classList.toggle('cerca', r.hunter.estado === 'cerca');
+        const lleno = r.hunter.estado === 'met' ? 3 : (r.hunter.estado === 'cerca' ? 2 : 0);
+        [...$('meter-ss').children].forEach((el, k) => el.classList.toggle('on', k < lleno));
         $('st-ss').textContent = x.ssEstado;
         $('det-ss').textContent = x.ssDet;
-        $('note-ss').hidden = !r.hunter.sinExp;
-        $('note-ss').textContent = t.noExp;
-        $('card-nms').classList.toggle('met', r.levenson.met);
+        $('note-ss').hidden = true;
+
+        const lc = $('card-nms');
+        lc.classList.toggle('met', r.levenson.estado === 'met');
+        lc.classList.toggle('cerca', r.levenson.estado === 'cerca');
+        const dots = (n, tot) => Array.from({ length: tot }, (_, k) => `<b class="${k < n ? 'on' : ''}"></b>`).join('');
+        $('dots-nms').innerHTML = `<span>${t.mayores}</span><span class="d">${dots(Math.min(r.levenson.M, 3), 3)}</span><span>${t.menores}</span><span class="d">${dots(Math.min(r.levenson.m, 4), 4)}</span>`;
         $('st-nms').textContent = x.nmsEstado;
         $('det-nms').textContent = x.nmsDet;
         $('note-nms').hidden = !r.levenson.sinExp;
@@ -381,7 +437,7 @@
         const lineas = [
             t.title.toUpperCase(),
             `${t.signs} (${signos.length}): ${signos.length ? signos.join(', ') : t.none}`,
-            `${t.hunter}: ${x.ssEstado}${x.ssDet && r.hunter.met ? ` (${x.ssDet})` : ''}`,
+            `${t.hunter}: ${x.ssEstado}${x.ssDet ? ` (${x.ssDet})` : ''}`,
             `${t.levenson}: ${x.nmsEstado} (${x.nmsDet})`
         ];
         if (r.grave) lineas.push(t.severe.replace(/<[^>]+>/g, ''));
