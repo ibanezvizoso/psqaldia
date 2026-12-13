@@ -20,8 +20,6 @@
 
     // Orden de las categorías de la columna C
     const CATS = ['Antecedente', 'Motor', 'Autonómico', 'Mental', 'Laboratorio'];
-    // Ítems que usa Hunter (para la etiqueta "H")
-    const HUNTER_IDS = ['exp_serot', 'clonus_esp', 'clonus_ind', 'clonus_ocu', 'agitacion', 'diaforesis', 'temblor', 'hiperreflexia', 'rigidez', 'fiebre'];
 
     const I18N = {
         es: {
@@ -46,10 +44,8 @@
                 taquipnea: 'Taquipnea',
                 leucocitos: 'Leucocitosis'
             },
-            tagMayor: 'L mayor',
-            tagMenor: 'L menor',
-            hunter: 'Hunter · síndrome serotoninérgico',
-            levenson: 'Levenson · neuroléptico maligno',
+            hunter: 'Serotoninérgico · Hunter',
+            levenson: 'Neuroléptico maligno · Levenson',
             meets: 'Cumple',
             notMeets: 'No cumple',
             rule: n => `regla ${n}`,
@@ -111,10 +107,8 @@
                 taquipnea: 'Tachypnoea',
                 leucocitos: 'Leucocytosis'
             },
-            tagMayor: 'L major',
-            tagMenor: 'L minor',
-            hunter: 'Hunter · serotonin syndrome',
-            levenson: 'Levenson · neuroleptic malignant syndrome',
+            hunter: 'Serotonin syndrome · Hunter',
+            levenson: 'NMS · Levenson',
             meets: 'Met',
             notMeets: 'Not met',
             rule: n => `rule ${n}`,
@@ -229,7 +223,7 @@
             .lang-toggle { display: flex; background: var(--bg-alt, #f0f3f7); border-radius: 0.8rem; padding: 2px; }
             .lang-btn { padding: 4px 10px; border-radius: 0.6rem; border: none; cursor: pointer; font-size: 0.72rem; font-weight: 800; color: var(--text-muted); background: transparent; }
             .lang-btn.active { background: var(--card, #fff); color: var(--primary); box-shadow: 0 2px 4px rgba(0,0,0,0.06); }
-            .ss-res { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+            .ss-res { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; position: sticky; top: 0; z-index: 5; background: var(--card, #fff); padding: 0.5rem 0; }
             .ss-card { border-radius: 12px; padding: 0.8rem 0.9rem; border: 1px solid var(--border); background: var(--bg-alt, #f0f3f7); }
             .ss-card h3 { margin: 0 0 0.3rem; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-muted); font-weight: 800; }
             .ss-card .ss-st { font-size: 1rem; font-weight: 800; }
@@ -252,10 +246,6 @@
             .ss-chk:has(input:checked) { border-color: var(--primary); background: var(--primary-light); font-weight: 700; }
             .ss-chk input { width: 17px; height: 17px; min-width: 17px; margin: 0; accent-color: var(--primary); }
             .ss-chk .ss-txt { flex: 1; }
-            .ss-tags { display: flex; gap: 3px; flex-wrap: wrap; justify-content: flex-end; }
-            .ss-tag { font-size: 0.6rem; font-weight: 800; padding: 1px 5px; border-radius: 4px; white-space: nowrap; }
-            .ss-tag.h { background: #e0f2fe; color: #0369a1; }
-            .ss-tag.l { background: #fef9c3; color: #a16207; }
             .ss-diff { margin-top: 1.6rem; }
             .ss-diff h3 { font-size: 0.95rem; margin: 0 0 0.6rem; }
             .ss-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
@@ -268,7 +258,10 @@
             .ss-err { padding: 2rem; text-align: center; color: var(--text-muted); font-weight: 600; }
             @media (max-width: 700px) {
                 .ss-ui { padding: 1rem; }
-                .ss-res { grid-template-columns: 1fr; }
+                .ss-card { padding: 0.6rem 0.7rem; }
+                .ss-card h3 { font-size: 0.62rem; }
+                .ss-card .ss-st { font-size: 0.9rem; }
+                .ss-card .ss-det, .ss-note { font-size: 0.72rem; }
                 .ss-grid { grid-template-columns: 1fr; }
                 .ss-table { font-size: 0.8rem; }
             }
@@ -283,15 +276,6 @@
             (out[c] = out[c] || []).push(s);
         });
         return [...CATS, 'Otros'].filter(c => out[c]).map(c => [c, out[c]]);
-    }
-
-    function tags(s) {
-        const t = T();
-        const out = [];
-        if (HUNTER_IDS.includes(s.id)) out.push('<span class="ss-tag h">H</span>');
-        if (s.esMayor) out.push(`<span class="ss-tag l">${t.tagMayor}</span>`);
-        if (s.esMenor) out.push(`<span class="ss-tag l">${t.tagMenor}</span>`);
-        return out.join('');
     }
 
     function render() {
@@ -309,7 +293,7 @@
                 </div>
             </div>
 
-            <div class="ss-res">
+            <div class="ss-res" id="ss-res">
                 <div class="ss-card ss-ss" id="card-ss"><h3>${t.hunter}</h3><div class="ss-st" id="st-ss"></div><div class="ss-det" id="det-ss"></div><div class="ss-note" id="note-ss" hidden></div></div>
                 <div class="ss-card ss-nms" id="card-nms"><h3>${t.levenson}</h3><div class="ss-st" id="st-nms"></div><div class="ss-det" id="det-nms"></div><div class="ss-note" id="note-nms" hidden></div></div>
             </div>
@@ -328,7 +312,6 @@
                         <label class="ss-chk">
                             <input type="checkbox" data-id="${esc(s.id)}" ${on(s.id) ? 'checked' : ''}>
                             <span class="ss-txt">${esc(etiqueta(s))}</span>
-                            <span class="ss-tags">${tags(s)}</span>
                         </label>`).join('')}
                 </div>`).join('')}
 
@@ -350,8 +333,17 @@
         }));
         $('ss-reset').addEventListener('click', () => { st.marcados.clear(); render(); });
         $('ss-copy').addEventListener('click', copiar);
+        ajustarSticky();
         actualizar();
     }
+
+    // Las tarjetas quedan fijas justo debajo de la barra superior de la web
+    function ajustarSticky() {
+        const tb = document.querySelector('.psq-topbar');
+        const el = $('ss-res');
+        if (el) el.style.top = (tb && getComputedStyle(tb).position === 'sticky' ? tb.offsetHeight : 0) + 'px';
+    }
+    window.addEventListener('resize', ajustarSticky);
 
     function textos(r) {
         const t = T();
