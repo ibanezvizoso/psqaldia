@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Deprescripción hiperbólica de psicofármacos: pauta de retirada gradual | psq al día</title>
-    <meta name="description" content="Planificador de reducción gradual de psicofármacos basado en modelos de ocupación de receptores.">
+    <meta name="description" content="Pautas de retirada gradual hiperbólica de antidepresivos y benzodiacepinas según la ocupación de receptores, con cálculo de mL en soluciones orales.">
     
     <link rel="stylesheet" href="/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -94,7 +94,8 @@
 
     .biblio-section { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); color: var(--text-muted); }
     .biblio-section h4 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; }
-    .biblio-section p { font-size: 0.85rem; font-style: italic; }
+    .biblio-section p { font-size: 0.85rem; line-height: 1.55; margin: .5rem 0; }
+    .biblio-section a { color: var(--primary); }
 
     footer { text-align: center; margin-top: 3rem; }
     .btn-home { color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: 0.2s; }
@@ -106,7 +107,7 @@
     }
 </style>
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Deprescripción hiperbólica de psicofármacos: pauta de retirada gradual","alternateName":"Deprescripción","description":"Planificador de reducción gradual de psicofármacos basado en modelos de ocupación de receptores.","url":"https://psqaldia.com/deprescripcion","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":"es","isAccessibleForFree":true,"audience":{"@type":"MedicalAudience","audienceType":"Profesionales sanitarios"},"author":{"@type":"Person","name":"Jesús Ibáñez Vizoso"},"publisher":{"@type":"Organization","name":"psq al día","url":"https://psqaldia.com/","logo":"https://psqaldia.com/og-psq.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://psqaldia.com/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://psqaldia.com/herramientas"},{"@type":"ListItem","position":3,"name":"Deprescripción","item":"https://psqaldia.com/deprescripcion"}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Deprescripción hiperbólica de psicofármacos: pauta de retirada gradual","alternateName":"Deprescripción","description":"Pautas de retirada gradual hiperbólica de antidepresivos y benzodiacepinas según la ocupación de receptores, con cálculo de mL en soluciones orales.","url":"https://psqaldia.com/deprescripcion","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":["es","en"],"isAccessibleForFree":true,"audience":{"@type":"MedicalAudience","audienceType":"Profesionales sanitarios"},"author":{"@type":"Person","name":"Jesús Ibáñez Vizoso"},"publisher":{"@type":"Organization","name":"psq al día","url":"https://psqaldia.com/","logo":"https://psqaldia.com/og-psq.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://psqaldia.com/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://psqaldia.com/herramientas"},{"@type":"ListItem","position":3,"name":"Deprescripción","item":"https://psqaldia.com/deprescripcion"}]}]}</script>
     <link rel="stylesheet" href="/css/psq.css">
     <script src="/js/tema.js"></script>
     <script src="/js/qr.js" defer></script>
@@ -119,30 +120,23 @@
 </nav>
 
 <header class="header psq-glow">
-    <h1 class="psq-grad-text">Deprescripción Hiperbólica</h1>
-    <p>Algoritmos de reducción gradual para minimizar el riesgo de síntomas de retirada.</p>
+    <h1 class="psq-grad-text" data-depre-i18n="hero_t">Deprescripción Hiperbólica</h1>
+    <p data-depre-i18n="hero_p">Pautas de reducción gradual de antidepresivos y benzodiacepinas para minimizar el riesgo de síntomas de retirada.</p>
 </header>
 
 <div class="container">
     <div class="info-grid">
         <div class="info-card">
             <i class="fas fa-microscope"></i>
-            <div><h3>Base Neurobiológica</h3><p>Cálculo basado en la ocupación de receptores cerebrales.</p></div>
+            <div><h3 data-depre-i18n="c1_t">Base neurobiológica</h3><p data-depre-i18n="c1_p">Escalones basados en la ocupación de receptores, comparados con una retirada lineal rápida.</p></div>
         </div>
         <div class="info-card">
             <i class="fas fa-tint"></i>
-            <div><h3>Ajuste de Presentación</h3><p>Cálculo automático de mL para soluciones líquidas.</p></div>
-        </div>
-        <div class="info-card">
-            <i class="fas fa-chart-area"></i>
-            <div><h3>Comparativa Visual</h3><p>Contraste entre reducción lineal e hiperbólica.</p></div>
+            <div><h3 data-depre-i18n="c2_t">Presentaciones líquidas</h3><p data-depre-i18n="c2_p">Cálculo automático del volumen en mL cuando existe solución oral o gotas.</p></div>
         </div>
         <div class="info-card">
             <i class="fas fa-user-clock"></i>
-            <div>
-                <h3>¿Cuándo usar?</h3>
-                <p>Tratamientos largos, vida media corta o historia de síntomas de retirada.</p>
-            </div>
+            <div><h3 data-depre-i18n="c3_t">¿Cuándo usarla?</h3><p data-depre-i18n="c3_p">Tratamientos largos, fármacos de semivida corta o antecedentes de síntomas de retirada.</p></div>
         </div>
     </div>
 
@@ -151,12 +145,15 @@
     </main>
 
     <section class="biblio-section">
-        <h4>Referencias Bibliográficas</h4>
-        <p><i class="fas fa-book-medical"></i> The Maudsley Deprescribing Guidelines: Antidepressants, Benzodiazepines, Gabapentinoids and Z-drugs. Mark Horowitz y David Taylor, 2024.</p>
+        <h4 data-depre-i18n="src_h">Fuentes</h4>
+        <p>Horowitz MA, Taylor DM. <i>The Maudsley Deprescribing Guidelines: Antidepressants, Benzodiazepines, Gabapentinoids and Z-drugs</i>. Chichester: Wiley-Blackwell; 2024.</p>
+        <p>Horowitz MA, Taylor D. Tapering of SSRI treatment to mitigate withdrawal symptoms. <i>Lancet Psychiatry</i>. 2019;6(6):538-546. doi:10.1016/S2215-0366(19)30032-X</p>
+        <p>NHS Specialist Pharmacy Service. Implementing a process to deprescribe an antidepressant. <a href="https://sps.nhs.uk/articles/implementing-a-process-to-deprescribe-an-antidepressant/" target="_blank" rel="noopener noreferrer">sps.nhs.uk</a></p>
+        <p>AEMPS. Centro de Información online de Medicamentos (CIMA): fichas técnicas de las soluciones orales y gotas. <a href="https://cima.aemps.es/" target="_blank" rel="noopener noreferrer">cima.aemps.es</a></p>
     </section>
 
     <footer class="nav-footer">
-        <a href="/herramientas" class="link-back"><i class="fas fa-arrow-left"></i> VOLVER A HERRAMIENTAS</a>
+        <a href="/herramientas" class="link-back"><i class="fas fa-arrow-left"></i> <span data-depre-i18n="back">VOLVER A HERRAMIENTAS</span></a>
     </footer>
     <footer class="site-bottom-info">
         <img src="/Logo.png" alt="PSQ AL DÍA">

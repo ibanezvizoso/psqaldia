@@ -31,7 +31,7 @@
     const ORDEN_RESERVA = ["Sertralina", "Fluoxetina", "Paroxetina", "Escitalopram", "Citalopram",
         "Fluvoxamina", "Duloxetina", "Venlafaxina IR", "Vortioxetina", "Clomipramina", "Mirtazapina", "Trazodona"];
 
-    const norm = s => String(s ?? '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const norm = s => String(s ?? '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const fmt = n => String(Math.round(n * 1000) / 1000);
 
