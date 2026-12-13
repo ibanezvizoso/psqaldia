@@ -3,190 +3,200 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Titulación de clozapina: calendario de inicio personalizado | psq al día</title>
-    <meta name="description" content="Planificador dinámico de titulación de clozapina ajustado por sexo y hábito tabáquico según la guía Maudsley 15.">
+    <title>Titulación de clozapina: calendario de inicio por sexo y tabaco | psq al día</title>
+    <meta name="description" content="Calendario de inicio de clozapina según sexo y tabaco (Maudsley 15), con fechas y monitorización de hemograma y miocarditis (troponina, PCR, NT-proBNP).">
+    <link rel="canonical" href="https://psqaldia.com/clozapina">
+    <link rel="icon" type="image/png" href="/Logo.png">
     
     <link rel="stylesheet" href="/css/all.min.css">
 
     <style>
-    :root {
-        --primary: #4338ca; 
-        --primary-light: #eef2ff; 
-        --bg: #f8fafc;
-        --card-bg: #ffffff; 
-        --text-main: #1e293b; 
-        --text-muted: #64748b;
-        --border: #e2e8f0; 
-        --radius: 1.5rem;
-    }
+        :root {
+            --primary: #2563eb;
+            --primary-light: #eff6ff;
+            --bg: #fcfdfe;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border: #f1f5f9;
+            --radius: 1.5rem;
+        }
 
-    /* 1. Cambio a fuente nativa y suavizado */
-    body { 
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
-        background: var(--bg); 
-        color: var(--text-main); 
-        margin: 0; 
-        line-height: 1.6;
-        -webkit-font-smoothing: antialiased;
-    }
+        body { 
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            background: var(--bg); 
+            color: var(--text-main); 
+            line-height: 1.6;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
 
-    /* 2. Cabecera con más aire */
-    .header { 
-        padding: 4rem 1.5rem 4.5rem; /* Aumentamos ligeramente el padding inferior */
-        text-align: center; 
-        background: radial-gradient(circle at top, var(--primary-light) 0%, transparent 70%); 
-    }
+        .nav-header { padding: 1.5rem 2rem; max-width: 1000px; margin: auto; width: 100%; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: 800; font-size: 1.2rem; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        
+        .hero { text-align: center; padding: 4rem 1.5rem 3rem; background: radial-gradient(circle at top, var(--primary-light) 0%, transparent 70%); }
+        .hero h1 { font-size: 2.8rem; font-weight: 800; letter-spacing: -0.04em; margin-bottom: 0.5rem; margin-top: 0; }
+        .hero p { color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: auto; }
 
-    /* 3. Ajuste de pesos: 700 es el nuevo 800 para fuentes nativas */
-    .logo-text { 
-        font-weight: 700; 
-        color: var(--primary); 
-        letter-spacing: 0.5px; 
-        text-decoration: none; 
-        font-size: 0.85rem; 
-        text-transform: uppercase;
-    }
+        .main-content { padding: 0 1.5rem 5rem; max-width: 1000px; margin: auto; flex: 1; width: 100%; box-sizing: border-box; }
 
-    .header h1 { 
-        font-size: 2.5rem; 
-        font-weight: 700; 
-        margin: 1rem 0 0.75rem; 
-        letter-spacing: -0.02em; /* Spacing proporcional, no fijo, para que no se peguen las letras */
-    }
+        /* --- GRID DE BENEFICIOS --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            margin-top: -1rem;
+        }
 
-    .header p { 
-        color: var(--text-muted); 
-        font-size: 1.1rem; 
-        max-width: 700px; 
-        margin: auto; 
-        opacity: 0.9;
-    }
+        .feature-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.02);
+            transition: transform 0.2s;
+        }
 
-    .container { max-width: 1000px; margin: 0 auto; padding: 0 1.5rem 5rem; }
+        .feature-card:hover { transform: translateY(-3px); }
 
-    /* 4. Rejilla de información: Menos solapamiento para evitar el efecto 'apelotonado' */
-    .info-grid { 
-        display: grid; 
-        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); 
-        gap: 1.2rem; 
-        margin-bottom: 3rem; 
-        margin-top: -2rem; /* Reducido de -2.5rem a -2rem */
-    }
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            background: var(--primary-light);
+            width: 60px; height: 60px;
+            border-radius: 12px;
+            display: inline-flex; align-items: center; justify-content: center;
+            margin-bottom: 1.5rem;
+        }
 
-    .info-card { 
-        background: var(--card-bg); 
-        padding: 1.2rem; 
-        border-radius: 1.25rem; 
-        border: 1px solid var(--border); 
-        display: flex; 
-        gap: 0.8rem; 
-        align-items: flex-start; 
-        box-shadow: 0 10px 15px -3px rgba(0,0,0,0.04); 
-    }
+        .feature-card h3 { font-size: 1.2rem; font-weight: 700; margin: 0 0 0.8rem 0; letter-spacing: -0.01em; }
+        .feature-card p { font-size: 0.95rem; color: var(--text-muted); margin: 0; line-height: 1.5; }
 
-    .info-card i { color: var(--primary); font-size: 1.1rem; margin-top: 3px; }
+        /* Contenedor de la herramienta */
+        #modalData { 
+            width: 100%; max-width: 800px; margin: 0 auto 3rem;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+        }
 
-    .info-card h3 { 
-        font-size: 0.9rem; 
-        font-weight: 700; /* Bajado de 800 a 700 */
-        margin: 0 0 0.3rem; 
-        color: var(--text-main);
-    }
+        /* Paneles de Información */
+        .info-panel {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            margin: 2rem auto 0;
+            max-width: 800px;
+        }
+        .info-panel h2 { font-size: 1.1rem; margin-top: 0; margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; }
+        .info-panel i { color: var(--primary); }
 
-    .info-card p { font-size: 0.8rem; color: var(--text-muted); margin: 0; line-height: 1.4; }
+        /* Guía de interpretación visual */
+        .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; margin-top: 1rem; }
+        .guide-item { padding: 1rem; border-radius: 12px; font-size: 0.85rem; font-weight: 700; border-left: 4px solid; line-height: 1.4; }
+        .info-panel a { color: var(--primary); }
 
-    #modalData { 
-        background: var(--card-bg); 
-        border-radius: var(--radius); 
-        border: 1px solid var(--border);
-        box-shadow: 0 20px 40px -15px rgba(0,0,0,0.05); 
-        min-height: 400px;
-        overflow: hidden; 
-    }
+        /* Navegación y Footer Final */
+        .nav-footer { margin-top: 4rem; text-align: center; padding: 2rem; border-top: 1px solid var(--border); }
+        .link-back { color: var(--primary); font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
 
-    .biblio-section { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); color: var(--text-muted); }
-    .biblio-section h4 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; }
-    .biblio-section p { font-size: 0.85rem; font-style: italic; }
+        .site-bottom-info {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: #f8fafc;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+        }
+        .site-bottom-info img {
+            height: 18px;
+            vertical-align: middle;
+            margin-right: 8px;
+            opacity: 0.4;
+            filter: grayscale(100%);
+        }
 
-    footer { text-align: center; margin-top: 3rem; }
-    .btn-home { color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: 0.2s; }
-    .btn-home:hover { color: var(--primary); }
-
-    /* Ajuste móvil para que no se amontone el título */
-    @media (max-width: 600px) {
-        .header h1 { font-size: 2rem; }
-        .header { padding: 3rem 1rem 4rem; }
-    }
-</style>
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.2rem; }
+            .nav-header { padding: 1rem; }
+            .features-grid { gap: 1rem; }
+        }
+    </style>
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Titulación de clozapina: calendario de inicio personalizado","alternateName":"Titulación Clozapina","description":"Planificador dinámico de titulación de clozapina ajustado por sexo y hábito tabáquico según la guía Maudsley 15.","url":"https://psqaldia.com/clozapina","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":"es","isAccessibleForFree":true,"audience":{"@type":"MedicalAudience","audienceType":"Profesionales sanitarios"},"author":{"@type":"Person","name":"Jesús Ibáñez Vizoso"},"publisher":{"@type":"Organization","name":"psq al día","url":"https://psqaldia.com/","logo":"https://psqaldia.com/og-psq.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://psqaldia.com/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://psqaldia.com/herramientas"},{"@type":"ListItem","position":3,"name":"Titulación Clozapina","item":"https://psqaldia.com/clozapina"}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Titulación de clozapina: calendario de inicio por sexo y tabaco","alternateName":"Titulación Clozapina","description":"Calendario de inicio de clozapina según sexo y tabaco (Maudsley 15), con fechas y monitorización de hemograma y miocarditis (troponina, PCR, NT-proBNP).","url":"https://psqaldia.com/clozapina","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":["es","en"],"isAccessibleForFree":true,"audience":{"@type":"MedicalAudience","audienceType":"Profesionales sanitarios"},"author":{"@type":"Person","name":"Jesús Ibáñez Vizoso"},"publisher":{"@type":"Organization","name":"psq al día","url":"https://psqaldia.com/","logo":"https://psqaldia.com/og-psq.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://psqaldia.com/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://psqaldia.com/herramientas"},{"@type":"ListItem","position":3,"name":"Titulación Clozapina","item":"https://psqaldia.com/clozapina"}]}]}</script>
     <link rel="stylesheet" href="/css/psq.css">
     <script src="/js/tema.js"></script>
     <script src="/js/qr.js" defer></script>
 </head>
-<body>
+<body class="psq-tool">
 
-<nav class="psq-topbar">
-    <a href="/" class="psq-brand"><img src="/icon-192.png" alt="" width="34" height="34"><span>psq <b>al día</b></span></a>
-    <a href="/herramientas" class="psq-nav-link"><i class="fas fa-toolbox"></i><span>Herramientas</span></a>
-</nav>
+    <nav class="nav-header psq-topbar">
+        <a href="/" class="psq-brand"><img src="/icon-192.png" alt="" width="34" height="34"><span>psq <b>al día</b></span></a>
+        <a href="/herramientas" class="psq-nav-link"><i class="fas fa-toolbox"></i><span>Herramientas</span></a>
+    </nav>
 
-<header class="header psq-glow">
-    <h1 class="psq-grad-text">Titulación de Clozapina</h1>
-    <p>Planificación personalizada de inicio de tratamiento ajustada por factores individuales.</p>
-</header>
+    <header class="hero psq-glow">
+        <h1 id="ui-main-title">Titulación de clozapina</h1>
+        <p id="ui-main-subtitle">Calendario de inicio según sexo y tabaco, con la monitorización de las primeras semanas.</p>
+    </header>
 
-<div class="container">
-    <div class="info-grid">
-        <div class="info-card">
-            <i class="fas fa-dna"></i>
-            <div><h3>Ajuste Metabólico</h3><p>Dosis calculadas según el impacto del sexo y el tabaco en el metabolismo.</p></div>
-        </div>
-        <div class="info-card">
-            <i class="fas fa-calendar-check"></i>
-            <div><h3>Cronología Real</h3><p>Conversión automática de días de protocolo a fechas de calendario real.</p></div>
-        </div>
-        <div class="info-card">
-            <i class="fas fa-vial"></i>
-            <div><h3>Seguridad Crítica</h3><p>Recordatorios de monitorización.</p></div>
-        </div>
-        <div class="info-card">
-            <i class="fas fa-clipboard-list"></i>
-            <div><h3>Evidencia 2025</h3><p>Protocolos basados estrictamente en la 15ª edición de la guía Maudsley.</p></div>
-        </div>
-    </div>
+    <main class="main-content">
 
-    <main id="modalData" class="psq-light-island">
-        <div style="padding:4rem; text-align:center;">
-            <i class="fas fa-sync fa-spin fa-2x" style="color:var(--primary);"></i>
-            <p style="margin-top:1rem; color:var(--text-muted); font-weight:600;">Cargando motor de titulación...</p>
+        <section class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-user-gear"></i></div>
+                <h3 id="ui-c1-t">Pauta por sexo y tabaco</h3>
+                <p id="ui-c1-p">Cuatro pautas de inicio según el efecto del sexo y del tabaco sobre el metabolismo de la clozapina.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-calendar-check"></i></div>
+                <h3 id="ui-c2-t">Calendario real</h3>
+                <p id="ui-c2-p">Convierte los días de la pauta en fechas y permite copiarla para la historia clínica.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-heart-pulse"></i></div>
+                <h3 id="ui-c3-t">Monitorización</h3>
+                <p id="ui-c3-p">Hemograma semanal y vigilancia de miocarditis con troponina, PCR y NT-proBNP durante el inicio.</p>
+            </div>
+        </section>
+
+        <div id="modalData" class="psq-light-island">
+            <div style="padding:5rem; text-align:center;">
+                <i class="fas fa-sync fa-spin fa-2x" style="color:var(--primary);"></i>
+                <p id="ui-loading" style="margin-top:1rem; font-weight:700; color:var(--text-muted);">Cargando pauta…</p>
+            </div>
         </div>
+
+        <section class="info-panel">
+            <h2><i class="fas fa-book"></i> <span id="ui-b-title">Fuentes</span></h2>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0 0 0.8rem; line-height: 1.5;">
+                Taylor DM, Barnes TRE, Young AH. <em>The Maudsley Prescribing Guidelines in Psychiatry</em>. 15th ed. Chichester: Wiley-Blackwell; 2025.
+            </p>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0 0 0.8rem; line-height: 1.5;">
+                AEMPS. Ficha técnica de Leponex (clozapina), secciones 4.2 y 4.4. <a href="https://cima.aemps.es/cima/dochtml/ft/59547/FichaTecnica.html" target="_blank" rel="noopener noreferrer">cima.aemps.es</a>
+            </p>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0; line-height: 1.5;">
+                Gómez-Fontenla A, García-Campos-Losada E, Ibáñez Vizoso JE. Miocarditis asintomática inducida por clozapina: la importancia de la monitorización en el diagnóstico precoz. Psiquiatr Biol. 2026;33:100907. <a href="https://doi.org/10.1016/j.psiq.2026.100907" target="_blank" rel="noopener noreferrer">doi:10.1016/j.psiq.2026.100907</a>
+            </p>
+        </section>
+
+        <footer class="nav-footer">
+            <a href="/herramientas" class="link-back"><i class="fas fa-arrow-left"></i> VOLVER A HERRAMIENTAS</a>
+        </footer>
     </main>
 
-    <section class="biblio-section">
-        <h4>Referencias y Guías Clínicas</h4>
-        <p><i class="fas fa-book-medical"></i> The Maudsley Prescribing Guidelines in Psychiatry, 15th Edition. David Taylor, Thomas R. E. Barnes, and Young-Hee Young. Wiley-Blackwell, 2025.</p>
-    </section>
-
-    <footer class="nav-footer">
-        <a href="/herramientas" class="link-back"><i class="fas fa-arrow-left"></i> VOLVER A HERRAMIENTAS</a>
-    </footer>
     <footer class="site-bottom-info">
-        <img src="/Logo.png" alt="PSQ AL DÍA">
+        <img src="/Logo.png" alt="PSQ AL DÍA"> 
         <span>&copy; 2026 PSQ AL DÍA · Herramientas clínicas</span>
     </footer>
-</div>
 
-<script src="/clozapina.js"></script>
-<script>
-    // URL del worker para que el script js sepa a dónde llamar
-    window.WORKER_URL = "/"; 
-    
-    document.addEventListener('DOMContentLoaded', () => {
-        if (typeof window.iniciarClozapina === 'function') {
-            window.iniciarClozapina();
-        }
-    });
-</script>
+    <script src="/clozapina.js"></script>
 </body>
 </html>
