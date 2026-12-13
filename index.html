@@ -530,7 +530,7 @@ async function compartirRecurso(e, id) {
                 // Toda la tarjeta es un enlace real (/nombre-entrada) que Google puede seguir; ver .card-link
 
         
-        card.innerHTML = `<button class="fav-btn ${isFav?'is-fav':''}" onclick="toggleFavorite(event,'${item.id}')"><i class="fa${isFav?'s':'r'} fa-star"></i></button>
+        card.innerHTML = `<button class="fav-btn ${isFav?'is-fav':''}" aria-label="${isFav?'Quitar de favoritos':'Añadir a favoritos'}" aria-pressed="${isFav}" onclick="toggleFavorite(event,'${item.id}')"><i class="fa${isFav?'s':'r'} fa-star"></i></button>
             <div class="card-media">
                 <img src="${item.imagen || PLACEHOLDER_IMG}" class="card-img" loading="lazy" alt="" onerror="this.onerror=null; this.src=PLACEHOLDER_IMG;">
                 <span class="tag" style="${getPasteColor(item.categoria, 0.88)}">${item.categoria}</span>
@@ -541,7 +541,7 @@ async function compartirRecurso(e, id) {
                 <div class="card-date"><i class="far fa-calendar-alt"></i> ${item.fecha || 'Reciente'}</div>
                 <div class="card-actions">
                     <button class="btn btn-primary">${textoBoton}</button> 
-                    <button class="btn btn-share" onclick="compartirRecurso(event, '${item.id}')">
+                    <button class="btn btn-share" aria-label="Compartir" onclick="compartirRecurso(event, '${item.id}')">
                         <i class="fa-solid fa-share-nodes"></i>
                     </button>
                 </div>
@@ -568,7 +568,7 @@ async function compartirRecurso(e, id) {
             <p style="color:var(--text-main); line-height:1.6;">${item.resumen}</p>
             <div class="card-actions" style="margin-top:20px;">
                 ${accessBtn}
-                <button class="btn btn-share" style="flex: 0 0 60px;" onclick="compartirRecurso(event, '${item.id}')">
+                <button class="btn btn-share" aria-label="Compartir" style="flex: 0 0 60px;" onclick="compartirRecurso(event, '${item.id}')">
                     <i class="fa-solid fa-share-nodes"></i>
                 </button>
             </div>

@@ -11,7 +11,7 @@
     const SHEET = 'Data_Farmacocinetica';
     const COL = { NOMBRE: 0, FAMILIA: 5, ESCALONES: 6, PRESENTACION: 7 };
     const LS_KEY = 'psq_idioma';
-    const CHART_SRC = 'https://cdn.jsdelivr.net/npm/chart.js';
+    const CHART_SRC = '/js/vendor/chart.umd.min.js';
     const ML_MIN = 0.1;               // por debajo, el volumen es difícil de medir con precisión
     const LINEAL_SEMANAS = 8;         // comparador didáctico: retirada lineal en 2 meses
 
