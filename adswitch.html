@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AD Switch: cambio de antidepresivos, switch y cross-tapering | psq al día</title>
-    <meta name="description" content="Guía interactiva de conmutación y rotación de antidepresivos basada en las Guías Maudsley 15ª Edición.">
+    <meta name="description" content="Pautas día a día para cambiar de antidepresivo: cambio directo, lavado o cross-tapering, con avisos de interacciones. Basado en Maudsley 15.ª ed. y SPS (NHS).">
     <link rel="canonical" href="https://psqaldia.com/adswitch">
     <link rel="icon" type="image/png" href="/Logo.png">
     
@@ -102,6 +102,12 @@
         }
         .info-panel h2 { font-size: 1.1rem; margin-top: 0; margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; }
         .info-panel i { color: var(--primary); }
+        .info-panel h3 { font-size: 1rem; margin: 1.6rem 0 .6rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+        .info-panel .info-p { font-size: .9rem; color: var(--text-muted); line-height: 1.55; margin: 0; }
+        .note { margin-top: 1.2rem; padding: 1rem; background: #f8fafc; border-radius: .8rem; border-left: 4px solid var(--primary); font-size: .85rem; line-height: 1.5; color: var(--text-muted); }
+        .refs { font-size: .84rem; color: var(--text-muted); line-height: 1.55; }
+        .refs p { font-size: .84rem; margin: .5rem 0; }
+        .refs a { color: var(--primary); }
 
         /* Footer de navegación */
         .nav-footer { margin-top: 4rem; text-align: center; padding: 2rem; border-top: 1px solid var(--border); }
@@ -132,7 +138,7 @@
         }
     </style>
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"AD Switch: cambio de antidepresivos, switch y cross-tapering","alternateName":"AD Switch","description":"Guía interactiva de conmutación y rotación de antidepresivos basada en las Guías Maudsley 15ª Edición.","url":"https://psqaldia.com/adswitch","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":"es","isAccessibleForFree":true,"audience":{"@type":"MedicalAudience","audienceType":"Profesionales sanitarios"},"author":{"@type":"Person","name":"Jesús Ibáñez Vizoso"},"publisher":{"@type":"Organization","name":"psq al día","url":"https://psqaldia.com/","logo":"https://psqaldia.com/og-psq.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://psqaldia.com/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://psqaldia.com/herramientas"},{"@type":"ListItem","position":3,"name":"AD Switch","item":"https://psqaldia.com/adswitch"}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"AD Switch: cambio de antidepresivos, switch y cross-tapering","alternateName":"AD Switch","description":"Pautas día a día para cambiar de antidepresivo: cambio directo, lavado o cross-tapering, con avisos de interacciones. Basado en Maudsley 15.ª ed. y SPS (NHS).","url":"https://psqaldia.com/adswitch","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":["es","en"],"isAccessibleForFree":true,"audience":{"@type":"MedicalAudience","audienceType":"Profesionales sanitarios"},"author":{"@type":"Person","name":"Jesús Ibáñez Vizoso"},"publisher":{"@type":"Organization","name":"psq al día","url":"https://psqaldia.com/","logo":"https://psqaldia.com/og-psq.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://psqaldia.com/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://psqaldia.com/herramientas"},{"@type":"ListItem","position":3,"name":"AD Switch","item":"https://psqaldia.com/adswitch"}]}]}</script>
     <link rel="stylesheet" href="/css/psq.css">
     <script src="/js/tema.js"></script>
     <script src="/js/qr.js" defer></script>
@@ -146,7 +152,7 @@
 
     <header class="hero psq-glow">
         <h1>AD Switch</h1>
-        <p>Motor dinámico de conmutación de antidepresivos con pautas de reducción y escalada progresiva.</p>
+        <p data-i18n="hero_p">Pautas de cambio entre antidepresivos: cambio directo, cambio con lavado o solapamiento cruzado, con reducción y escalada progresivas.</p>
     </header>
 
     <main class="main-content">
@@ -154,39 +160,45 @@
         <section class="features-grid">
             <div class="feature-card">
                 <div class="feature-icon"><i class="fas fa-random"></i></div>
-                <h3>Pautas Personalizadas</h3>
-                <p>Genera estrategias dinámicas de solapamiento (cross-tapering) o cambio directo ajustadas a las dosis de origen y destino.</p>
+                <h3 data-i18n="c1_t">Pautas personalizadas</h3>
+                <p data-i18n="c1_p">Genera una pauta día a día de cambio directo, con lavado o con solapamiento cruzado (cross-tapering), ajustada a la dosis actual y a la dosis objetivo.</p>
             </div>
             
             <div class="feature-card">
                 <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
-                <h3>Seguridad Clínica</h3>
-                <p>Calcula pasos progresivos para minimizar el riesgo de síndrome de discontinuación y toxicidad serotoninérgica durante el cambio.</p>
+                <h3 data-i18n="c2_t">Seguridad clínica</h3>
+                <p data-i18n="c2_p">El origen nunca sube y el destino nunca supera la dosis objetivo. Avisa de los lavados necesarios, las interacciones por CYP y el riesgo serotoninérgico de cada cambio.</p>
             </div>
             
             <div class="feature-card">
                 <div class="feature-icon"><i class="fas fa-book-medical"></i></div>
-                <h3>Evidencia Actualizada</h3>
-                <p>Motor de cálculo basado estrictamente en los protocolos de la <b>Maudsley Prescribing Guidelines (15ª Ed.)</b> y práctica clínica.</p>
+                <h3 data-i18n="c3_t">Evidencia actualizada</h3>
+                <p data-i18n="c3_p">Estrategias basadas en la <b>Maudsley Prescribing Guidelines (15.ª ed.)</b> y en las guías de cambio de antidepresivos del <b>SPS (NHS)</b>, revisadas en noviembre de 2026.</p>
             </div>
         </section>
 
         <div id="modalData" class="psq-light-island">
             <div style="padding:5rem; text-align:center;">
                 <i class="fas fa-spinner fa-spin fa-2x" style="color:var(--primary);"></i>
-                <p style="margin-top:1rem; font-weight:700; color:var(--text-muted);">Cargando motor de estrategias...</p>
+                <p style="margin-top:1rem; font-weight:700; color:var(--text-muted);" data-i18n="loading">Cargando motor de estrategias…</p>
             </div>
         </div>
 
         <section class="info-panel">
-            <h2><i class="fas fa-info-circle"></i> Base Científica y Uso</h2>
-            <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">
-                El motor analiza las dosis de origen y objetivo para calcular el método de <i>cross-tapering</i> (solapamiento) más seguro. Esta herramienta es un asistente a la decisión clínica y no sustituye el juicio del profesional sanitario. Verifique siempre las interacciones potenciales y la situación clínica del paciente antes de iniciar un cambio.
-            </p>
+            <h2><i class="fas fa-info-circle"></i> <span data-i18n="info_h">Cómo se construye la pauta</span></h2>
+            <p class="info-p" data-i18n="info_p">Cada pareja de fármacos tiene asignada una estrategia: <b>cambio directo</b> (se suspende el origen y se inicia el destino al día siguiente), <b>cambio con lavado</b> (se deja un intervalo sin tratamiento, como al salir de fluoxetina) o <b>solapamiento cruzado</b> (se reduce uno mientras se introduce el otro, habitualmente en 2–4 semanas). Las dosis intermedias salen de los escalones de comprimidos disponibles para cada fármaco.</p>
+            <div class="note" data-i18n="info_note">Es un asistente a la decisión clínica y no sustituye el juicio del profesional. Revisa las interacciones con el resto del tratamiento, la edad, la función hepática y renal y los antecedentes de síntomas de discontinuación, y enlentece la pauta si aparecen.</div>
+
+            <h3><i class="fas fa-book-medical"></i> <span data-i18n="src_h">Fuentes</span></h3>
+            <div class="refs">
+                <p>Taylor DM, Barnes TRE, Young AH. <i>The Maudsley Prescribing Guidelines in Psychiatry</i>. 15th ed. Chichester: Wiley-Blackwell; 2025.</p>
+                <p>NHS Specialist Pharmacy Service. Antidepressant switching in adults: SSRIs, SNRIs, tricyclics, mirtazapine, trazodone and vortioxetine to other antidepressants. Updated 25 November 2026. <a href="https://sps.nhs.uk/home/guidance/switching/" target="_blank" rel="noopener noreferrer">sps.nhs.uk</a></p>
+                <p>AEMPS. Centro de Información online de Medicamentos (CIMA): fichas técnicas, secciones 4.2, 4.5 y 5.2. <a href="https://cima.aemps.es/" target="_blank" rel="noopener noreferrer">cima.aemps.es</a></p>
+            </div>
         </section>
 
         <footer class="nav-footer">
-        <a href="/herramientas" class="link-back"><i class="fas fa-arrow-left"></i> VOLVER A HERRAMIENTAS</a>
+        <a href="/herramientas" class="link-back"><i class="fas fa-arrow-left"></i> <span data-i18n="back">VOLVER A HERRAMIENTAS</span></a>
     </footer>
     </main>
 
@@ -197,9 +209,6 @@
 
     <script src="/ADswitch.js"></script>
     <script>
-        // Configuración de URL del Worker para PSQALDÍA
-        window.WORKER_URL = "https://psqaldia.com/"; 
-
         document.addEventListener('DOMContentLoaded', async () => {
             if (typeof window.iniciarADSwitch === 'function') {
                 await window.iniciarADSwitch();
