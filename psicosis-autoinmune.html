@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Psicosis autoinmune: criterios de sospecha y algoritmo diagnóstico | psq al día</title>
-    <meta name="description" content="Herramienta clínica basada en los criterios de Pollak et al. para el diagnóstico de psicosis de etiología autoinmune y encefalitis.">
+    <title>Psicosis autoinmune: criterios de Pollak y red flags | psq al día</title>
+    <meta name="description" content="Psicosis autoinmune posible, probable o definitiva según Pollak et al. (2020): red flags, estudio recomendado (EEG, RM, LCR, anticuerpos) y manejo.">
     <link rel="canonical" href="https://psqaldia.com/psicosis-autoinmune">
     <link rel="icon" type="image/png" href="/Logo.png">
     
@@ -78,14 +78,12 @@
         .feature-card p { font-size: 0.95rem; color: var(--text-muted); margin: 0; line-height: 1.5; }
 
         /* Contenedor de la herramienta */
-        #modal { display: flex !important; position: relative !important; width: 100% !important; z-index: 1 !important; margin-bottom: 3rem; }
         #modalData { 
-            width: 100%; max-width: 800px; margin: auto;
+            width: 100%; max-width: 800px; margin: 0 auto 3rem;
             background: var(--card-bg);
             border-radius: var(--radius);
             border: 1px solid var(--border);
             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
-            overflow: hidden;
         }
 
         /* Paneles de Información */
@@ -102,7 +100,8 @@
 
         /* Guía de interpretación visual */
         .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; margin-top: 1rem; }
-        .guide-item { padding: 1rem; border-radius: 12px; font-size: 0.85rem; font-weight: 700; border-left: 4px solid; }
+        .guide-item { padding: 1rem; border-radius: 12px; font-size: 0.85rem; font-weight: 700; border-left: 4px solid; line-height: 1.4; }
+        .info-panel a { color: var(--primary); }
 
         /* Navegación y Footer Final */
         .nav-footer { margin-top: 4rem; text-align: center; padding: 2rem; border-top: 1px solid var(--border); }
@@ -128,11 +127,10 @@
             .hero h1 { font-size: 2.2rem; }
             .nav-header { padding: 1rem; }
             .features-grid { gap: 1rem; }
-            .calc-ui { padding: 1.2rem !important; }
         }
     </style>
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Psicosis autoinmune: criterios de sospecha y algoritmo diagnóstico","alternateName":"Psicosis Autoinmune","description":"Herramienta clínica basada en los criterios de Pollak et al. para el diagnóstico de psicosis de etiología autoinmune y encefalitis.","url":"https://psqaldia.com/psicosis-autoinmune","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":"es","isAccessibleForFree":true,"audience":{"@type":"MedicalAudience","audienceType":"Profesionales sanitarios"},"author":{"@type":"Person","name":"Jesús Ibáñez Vizoso"},"publisher":{"@type":"Organization","name":"psq al día","url":"https://psqaldia.com/","logo":"https://psqaldia.com/og-psq.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://psqaldia.com/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://psqaldia.com/herramientas"},{"@type":"ListItem","position":3,"name":"Psicosis Autoinmune","item":"https://psqaldia.com/psicosis-autoinmune"}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Psicosis autoinmune: criterios de Pollak y red flags","alternateName":"Psicosis Autoinmune","description":"Psicosis autoinmune posible, probable o definitiva según Pollak et al. (2020): red flags, estudio recomendado (EEG, RM, LCR, anticuerpos) y manejo.","url":"https://psqaldia.com/psicosis-autoinmune","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":["es","en"],"isAccessibleForFree":true,"audience":{"@type":"MedicalAudience","audienceType":"Profesionales sanitarios"},"author":{"@type":"Person","name":"Jesús Ibáñez Vizoso"},"publisher":{"@type":"Organization","name":"psq al día","url":"https://psqaldia.com/","logo":"https://psqaldia.com/og-psq.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://psqaldia.com/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://psqaldia.com/herramientas"},{"@type":"ListItem","position":3,"name":"Psicosis Autoinmune","item":"https://psqaldia.com/psicosis-autoinmune"}]}]}</script>
     <link rel="stylesheet" href="/css/psq.css">
     <script src="/js/tema.js"></script>
     <script src="/js/qr.js" defer></script>
@@ -145,8 +143,8 @@
     </nav>
 
     <header class="hero psq-glow">
-        <h1>Psicosis Autoinmune</h1>
-        <p>Algoritmo de sospecha clínica y criterios diagnósticos internacionales de consenso.</p>
+        <h1 id="ui-main-title">Psicosis autoinmune</h1>
+        <p id="ui-main-subtitle">Criterios de consenso internacional para la psicosis de sospecha autoinmune: posible, probable o definitiva.</p>
     </header>
 
     <main class="main-content">
@@ -154,48 +152,47 @@
         <section class="features-grid">
             <div class="feature-card">
                 <div class="feature-icon"><i class="fas fa-file-medical-alt"></i></div>
-                <h3>Criterios de Pollak</h3>
-                <p>Implementación del algoritmo de consenso internacional (Lancet 2020) para la identificación de psicosis autoinmune.</p>
+                <h3 id="ui-c1-t">Criterios de Pollak</h3>
+                <p id="ui-c1-p">Consenso internacional publicado en Lancet Psychiatry (2020) para identificar la psicosis de origen autoinmune.</p>
             </div>
             
             <div class="feature-card">
                 <div class="feature-icon"><i class="fas fa-layer-group"></i></div>
-                <h3>Niveles de Evidencia</h3>
-                <p>Clasificación automática en tres categorías (Posible, Probable o Definitiva) según hallazgos clínicos y paraclícnicos.</p>
+                <h3 id="ui-c2-t">Tres niveles</h3>
+                <p id="ui-c2-p">Posible, probable o definitiva, con el estudio y el manejo que recomienda el consenso en cada nivel.</p>
             </div>
             
             <div class="feature-card">
                 <div class="feature-icon"><i class="fas fa-flag"></i></div>
-                <h3>Red Flags</h3>
-                <p>Detección proactiva de banderas rojas clínicas que obligan a descartar una encefalitis autoinmune subyacente.</p>
+                <h3 id="ui-c3-t">Red flags</h3>
+                <p id="ui-c3-p">Las señales de alarma que obligan a estudiar una encefalitis autoinmune en un paciente con psicosis.</p>
             </div>
         </section>
 
-        <div id="modal">
-            <div id="modalData" class="psq-light-island">
-                <div style="padding:5rem; text-align:center;">
-                    <i class="fas fa-sync fa-spin fa-2x" style="color:var(--primary);"></i>
-                    <p style="margin-top:1rem; font-weight:700; color:var(--text-muted);">Cargando criterios diagnósticos...</p>
-                </div>
+        <div id="modalData" class="psq-light-island">
+            <div style="padding:5rem; text-align:center;">
+                <i class="fas fa-sync fa-spin fa-2x" style="color:var(--primary);"></i>
+                <p id="ui-loading" style="margin-top:1rem; font-weight:700; color:var(--text-muted);">Cargando criterios…</p>
             </div>
         </div>
 
         <section class="info-panel">
-            <h2><i class="fas fa-info-circle"></i> Guía de interpretación</h2>
-            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">
-                Este algoritmo permite clasificar la sospecha de psicosis autoinmune en tres niveles de certidumbre. El inicio agudo (menos de 3 meses) es el criterio base necesario para considerar la etiología autoinmune.
-            </p>
+            <h2><i class="fas fa-info-circle"></i> <span id="ui-g-title">Guía de interpretación</span></h2>
+            <p id="ui-g-intro" style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">Todos los niveles parten de síntomas psicóticos de inicio abrupto (menos de 3 meses). Los cuadros más crónicos, sin red flags o con pruebas normales pueden comentarse con neurología.</p>
             <div class="guide-grid">
-                <div class="guide-item" style="color: #ca8a04; background: #fefce8; border-color: #fef08a;">POSIBLE: Inicio abrupto + 1 criterio clínico.</div>
-                <div class="guide-item" style="color: #ea580c; background: #fff7ed; border-color: #fed7aa;">PROBABLE: Posible + alteraciones en LCR, RM o EEG.</div>
-                <div class="guide-item" style="color: #e11d48; background: #fff1f2; border-color: #fda4af;">DEFINITIVA: Probable + Anticuerpos positivos en LCR.</div>
+                <div id="ui-g1" class="guide-item" style="color: #a16207; background: #fefce8; border-color: #facc15;">POSIBLE: inicio abrupto + al menos 1 criterio clínico.</div>
+                <div id="ui-g2" class="guide-item" style="color: #c2410c; background: #fff7ed; border-color: #fb923c;">PROBABLE: posible + pleocitosis o RM típica (o 2 de: EEG, bandas/índice IgG, anticuerpo en suero), con otras causas excluidas.</div>
+                <div id="ui-g3" class="guide-item" style="color: #be123c; background: #fff1f2; border-color: #f43f5e;">DEFINITIVA: probable + IgG antineuronal en LCR.</div>
             </div>
         </section>
 
         <section class="info-panel" style="margin-top: 2rem;">
-            <h2><i class="fas fa-book"></i> Referencia bibliográfica</h2>
-            <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0; line-height: 1.5;">
-                Pollak TA, et al. <em>Autoimmune psychosis: an international consensus on an approach to the diagnosis and management of psychosis of suspected autoimmune origin</em>. The Lancet Psychiatry. 2020;7(1):93-108.
+            <h2><i class="fas fa-book"></i> <span id="ui-b-title">Fuentes</span></h2>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0 0 0.8rem; line-height: 1.5;">
+                Pollak TA, Lennox BR, Müller S, et al. <em>Autoimmune psychosis: an international consensus on an approach to the diagnosis and management of psychosis of suspected autoimmune origin</em>. Lancet Psychiatry. 2020;7(1):93-108. <a href="https://doi.org/10.1016/S2215-0366(19)30290-1" target="_blank" rel="noopener noreferrer">doi:10.1016/S2215-0366(19)30290-1</a>
+            </p>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">
+                <span id="ui-rel">Herramienta relacionada:</span> <a href="/enceph-match" id="ui-rel-link">encefalitis autoinmune o infecciosa</a>
             </p>
         </section>
 
@@ -210,15 +207,5 @@
     </footer>
 
     <script src="/autoinmune.js"></script>
-    <script>
-        window.WORKER_URL = "https://psqaldia.com/"; 
-        
-        document.addEventListener('DOMContentLoaded', () => {
-            if (typeof openAutoimmuneUI === 'function') {
-                openAutoimmuneUI();
-                setTimeout(() => { document.body.style.overflow = 'auto'; }, 500);
-            }
-        });
-    </script>
 </body>
 </html>
