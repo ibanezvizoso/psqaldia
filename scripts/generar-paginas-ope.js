@@ -41,9 +41,8 @@ const deNombre = e => (e.id === 'comun' ? 'la Parte Común' : e.nombre);
 
 function pagina({ e, slug: s, url }) {
     const años = listaAños(e);
-    const titulo = e.id === 'comun'
-        ? `OPE SERGAS Parte Común: examen con respuestas (${años.join(' y ')})`
-        : `OPE SERGAS ${e.nombre}: examen con respuestas (${años.join(' y ')})`;
+    // Título corto para que Google no lo recorte: «OPE SERGAS Psiquiatría: exámenes 2022 y 2020»
+    const titulo = `OPE SERGAS ${e.nombre}: ${años.length > 1 ? 'exámenes' : 'examen'} ${unirY(años)}`;
     const descripcion = `Examen oficial de ${deNombre(e)} de la OPE del SERGAS (${unirY(años)}) con la plantilla definitiva: hazlo online con corrección automática o lee las preguntas.`;
     const h1 = e.id === 'comun' ? 'OPE SERGAS: Parte Común' : `OPE SERGAS de ${e.nombre}`;
     const ld = {
@@ -97,14 +96,21 @@ function pagina({ e, slug: s, url }) {
     <meta property="og:title" content="${esc(titulo)}">
     <meta property="og:description" content="${esc(descripcion)}">
     <meta property="og:url" content="${url}">
-    <meta property="og:image" content="${SITE}/og-psq.png">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="${SITE}/og-portada.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="psq al día · Psiquiatría clínica, al día">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
     <link rel="stylesheet" href="/css/all.min.css">
     <link rel="stylesheet" href="/css/psq.css">
     <link rel="stylesheet" href="/css/ope.css">
     <script src="/js/tema.js"></script>
+    <script src="/js/qr.js" defer></script>
     <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
 <body>

@@ -22,15 +22,16 @@
     
     <link rel="canonical" href="https://psqaldia.com/">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="PSQALDÍA">
+    <meta property="og:site_name" content="psq al día">
     <meta property="og:title" content="psq al día · Herramientas y recursos de psiquiatría clínica">
     <meta property="og:description" content="Plataforma con recursos actualizados para la psiquiatría clínica. Recopilación de materiales y creación de herramientas útiles para el día a día.">
     <meta property="og:url" content="https://psqaldia.com/">
-    <meta property="og:image" content="https://psqaldia.com/og-psq.png">
-    <meta property="og:image:width" content="512">
-    <meta property="og:image:height" content="512">
-    <meta property="og:image:alt" content="Logo de PSQ AL DÍA">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://psqaldia.com/og-portada.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="psq al día · Psiquiatría clínica, al día">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -38,7 +39,7 @@
     
     
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"psq al día","alternateName":["PSQ al día","PSQALDÍA"],"url":"https://psqaldia.com/","inLanguage":"es","description":"Plataforma con recursos actualizados para la psiquiatría clínica. Recopilación de materiales y creación de herramientas útiles para el día a día.","publisher":{"@type":"Organization","name":"psq al día","url":"https://psqaldia.com/","logo":"https://psqaldia.com/og-psq.png"}},{"@type":"Organization","name":"psq al día","url":"https://psqaldia.com/","logo":"https://psqaldia.com/og-psq.png"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"psq al día","alternateName":["PSQ al día","PSQALDÍA"],"url":"https://psqaldia.com/","inLanguage":"es","description":"Plataforma con recursos actualizados para la psiquiatría clínica. Recopilación de materiales y creación de herramientas útiles para el día a día.","publisher":{"@type":"Organization","name":"psq al día","url":"https://psqaldia.com/","logo":"https://psqaldia.com/og-psq.png"}},{"@type":"Organization","name":"psq al día","url":"https://psqaldia.com/","logo":"https://psqaldia.com/og-psq.png","founder":{"@type":"Person","name":"Jesús Ibáñez Vizoso","url":"https://psqaldia.com/about","sameAs":["https://orcid.org/0000-0001-9769-6769"]}}]}</script>
     <link rel="stylesheet" href="/css/psq.css">
     <script src="/js/tema.js"></script>
     <script src="/js/qr.js" defer></script>
@@ -277,7 +278,7 @@ header.hide {
         <button type="button" class="menu-link" onclick="recomendarWeb()"><span class="menu-ico"><i class="fas fa-user-plus"></i></span> Recomendar a un compañero</button>
         <button type="button" class="menu-link" data-psq-qr="/" onclick="toggleMenu(false)"><span class="menu-ico"><i class="fas fa-qrcode"></i></span> Código QR de la web</button>
         <button type="button" class="menu-link" onclick="openSettings()"><span class="menu-ico"><i class="fas fa-cog"></i></span> Ajustes</button>
-        <button type="button" class="menu-link" onclick="openAbout()"><span class="menu-ico"><i class="fas fa-info-circle"></i></span> Sobre el proyecto</button>
+        <a href="/about" class="menu-link"><span class="menu-ico"><i class="fas fa-info-circle"></i></span> Sobre el proyecto</a>
     </nav>
     <div class="menu-footer">
         <button type="button" id="menuInstall" class="psq-btn menu-install" hidden><i class="fas fa-download"></i> Instalar la app</button>
@@ -300,13 +301,14 @@ header.hide {
 </div>
 <footer>
     <div style="margin-bottom: 1rem; font-weight: 800; opacity: 0.6; font-size: 0.85rem;">psq al día © 2026</div>
+    <a href="/about" style="color: var(--text-muted); font-size: 0.7rem; text-decoration: underline;">Sobre el proyecto y el autor</a> ·
     <a href="#" onclick="openLegal(); return false;" style="color: var(--text-muted); font-size: 0.7rem; text-decoration: underline;">Ver Aviso Legal y Responsabilidad</a>
 </footer>
 <button id="installBtn"><i class="fas fa-download"></i> INSTALAR APP</button>
 <div id="iosAlert">
     <div style="font-size: 1.5rem;">📲</div>
     <div style="font-size: 0.85rem; line-height: 1.3;"><b>¡Instala PSQALDÍA!</b> Pulsa compartir <i class="fa-solid fa-arrow-up-from-bracket"></i> y luego selecciona <b>"Añadir a la pantalla de inicio"</b>.</div>
-    <button onclick="document.getElementById('iosAlert').style.display='none'" style="background:none; border:none; color:var(--text-muted); font-weight:bold;">X</button>
+    <button onclick="cerrarAvisoIOS()" aria-label="Cerrar aviso" style="background:none; border:none; color:var(--text-muted); font-weight:bold;">X</button>
 </div>
 <div id="modal" class="modal" onclick="closeModal()">
     <div class="modal-content" onclick="event.stopPropagation()">
@@ -455,18 +457,6 @@ async function compartirRecurso(e, id) {
         else window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(data.text + ': ' + data.url)}`, '_blank');
     }
 
-    async function openAbout() {
-       history.pushState({ modal: 'panel' }, '', location.pathname);
-        toggleMenu(false);
-        const modalData = document.getElementById('modalData');
-        modalData.innerHTML = '<div style="padding:2.5rem;">Cargando...</div>';
-        document.getElementById('modal').style.display = 'flex';
-        try {
-            const response = await fetch('/about.html');
-            modalData.innerHTML = response.ok ? await response.text() : '<div style="padding:2.5rem;">Error.</div>';
-        } catch (e) { modalData.innerHTML = '<div style="padding:2.5rem;">Error de conexión.</div>'; }
-    }
-
     async function openLegal() {
        history.pushState({ modal: 'panel' }, '', location.pathname);
         const modalData = document.getElementById('modalData');
@@ -582,7 +572,7 @@ async function compartirRecurso(e, id) {
                 <div class="res">${limpiarResumen(item.resumen)}</div>
                 <div class="card-date"><i class="far fa-calendar-alt"></i> ${esc(item.fecha) || 'Reciente'}</div>
                 <div class="card-actions">
-                    <button class="btn btn-primary">${textoBoton}</button> 
+                    <span class="btn btn-primary" aria-hidden="true">${textoBoton}</span>
                     <button class="btn btn-share" aria-label="Compartir" onclick="compartirRecurso(event, '${item.id}')">
                         <i class="fa-solid fa-share-nodes"></i>
                     </button>
@@ -753,7 +743,16 @@ document.addEventListener('keydown', (e) => {
 }
     }
 
-    window.addEventListener('load', () => { if (/iphone|ipad|ipod/.test(navigator.userAgent.toLowerCase()) && !navigator.standalone) document.getElementById('iosAlert').style.display = 'flex'; });
+    // Aviso de instalación en iPhone: una vez cerrado, no vuelve a salir solo (sí desde «Instalar la app»)
+    function cerrarAvisoIOS() {
+        document.getElementById('iosAlert').style.display = 'none';
+        try { localStorage.setItem('psq_ios_aviso', '1'); } catch (e) {}
+    }
+    window.addEventListener('load', () => {
+        let cerrado = false;
+        try { cerrado = localStorage.getItem('psq_ios_aviso') === '1'; } catch (e) {}
+        if (/iphone|ipad|ipod/.test(navigator.userAgent.toLowerCase()) && !navigator.standalone && !cerrado) document.getElementById('iosAlert').style.display = 'flex';
+    });
     // Instalar la app: botón en el menú (Android y escritorio) o instrucciones (iPhone)
     const esApp = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
     const esIOS = /iphone|ipad|ipod/.test(navigator.userAgent.toLowerCase());

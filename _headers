@@ -7,11 +7,7 @@
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 
-# Fragmentos que se abren dentro de la portada: fuera de Google
-/about.html
-  X-Robots-Tag: noindex
-/about
-  X-Robots-Tag: noindex
+# Aviso legal: fragmento que se abre dentro de la portada, fuera de Google
 /legal.html
   X-Robots-Tag: noindex
 /legal

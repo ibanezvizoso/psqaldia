@@ -67,6 +67,26 @@
         });
     }
 
+    // Botón de tema en la barra superior (.psq-topbar): alterna claro / oscuro.
+    // «Automático» se recupera en la portada, Menú → Ajustes.
+    document.addEventListener('DOMContentLoaded', function () {
+        var bar = document.querySelector('.psq-topbar');
+        if (!bar || raiz.classList.contains('psq-light-only') || bar.querySelector('.psq-tema-btn')) return;
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'psq-tema-btn';
+        function pintar() {
+            var oscuro = esOscuro(leer());
+            var txt = oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+            b.innerHTML = '<i class="fas fa-' + (oscuro ? 'sun' : 'moon') + '" aria-hidden="true"></i>';
+            b.title = txt; b.setAttribute('aria-label', txt);
+        }
+        b.onclick = function () { window.psqTema.cambiar(esOscuro(leer()) ? 'claro' : 'oscuro'); };
+        document.addEventListener('psq:tema', pintar);
+        pintar();
+        var antes = bar.querySelector('.psq-qr-btn') || bar.querySelector('.psq-nav-link');
+        if (antes) bar.insertBefore(b, antes); else bar.appendChild(b);
+    });
+
     // Las etiquetas meta del final del <head> aún no existen al cargar este script: se ajustan al terminar
     document.addEventListener('DOMContentLoaded', function () { aplicar(leer()); });
 
