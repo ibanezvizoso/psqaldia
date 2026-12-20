@@ -22,15 +22,16 @@
     
     <link rel="canonical" href="https://psqaldia.com/">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="PSQALDÍA">
+    <meta property="og:site_name" content="psq al día">
     <meta property="og:title" content="psq al día · Herramientas y recursos de psiquiatría clínica">
     <meta property="og:description" content="Plataforma con recursos actualizados para la psiquiatría clínica. Recopilación de materiales y creación de herramientas útiles para el día a día.">
     <meta property="og:url" content="https://psqaldia.com/">
-    <meta property="og:image" content="https://psqaldia.com/og-psq.png">
-    <meta property="og:image:width" content="512">
-    <meta property="og:image:height" content="512">
-    <meta property="og:image:alt" content="Logo de PSQ AL DÍA">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://psqaldia.com/og-portada.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="psq al día · Psiquiatría clínica, al día">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -38,7 +39,7 @@
     
     
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"psq al día","alternateName":["PSQ al día","PSQALDÍA"],"url":"https://psqaldia.com/","inLanguage":"es","description":"Plataforma con recursos actualizados para la psiquiatría clínica. Recopilación de materiales y creación de herramientas útiles para el día a día.","publisher":{"@type":"Organization","name":"psq al día","url":"https://psqaldia.com/","logo":"https://psqaldia.com/og-psq.png"}},{"@type":"Organization","name":"psq al día","url":"https://psqaldia.com/","logo":"https://psqaldia.com/og-psq.png"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"psq al día","alternateName":["PSQ al día","PSQALDÍA"],"url":"https://psqaldia.com/","inLanguage":"es","description":"Plataforma con recursos actualizados para la psiquiatría clínica. Recopilación de materiales y creación de herramientas útiles para el día a día.","publisher":{"@type":"Organization","name":"psq al día","url":"https://psqaldia.com/","logo":"https://psqaldia.com/og-psq.png"}},{"@type":"Organization","name":"psq al día","url":"https://psqaldia.com/","logo":"https://psqaldia.com/og-psq.png","founder":{"@type":"Person","name":"Jesús Ibáñez Vizoso","url":"https://psqaldia.com/about","sameAs":["https://orcid.org/0000-0001-9769-6769"]}}]}</script>
     <link rel="stylesheet" href="/css/psq.css">
     <script src="/js/tema.js"></script>
     <script src="/js/qr.js" defer></script>
@@ -277,7 +278,7 @@ header.hide {
         <button type="button" class="menu-link" onclick="recomendarWeb()"><span class="menu-ico"><i class="fas fa-user-plus"></i></span> Recomendar a un compañero</button>
         <button type="button" class="menu-link" data-psq-qr="/" onclick="toggleMenu(false)"><span class="menu-ico"><i class="fas fa-qrcode"></i></span> Código QR de la web</button>
         <button type="button" class="menu-link" onclick="openSettings()"><span class="menu-ico"><i class="fas fa-cog"></i></span> Ajustes</button>
-        <button type="button" class="menu-link" onclick="openAbout()"><span class="menu-ico"><i class="fas fa-info-circle"></i></span> Sobre el proyecto</button>
+        <a href="/about" class="menu-link"><span class="menu-ico"><i class="fas fa-info-circle"></i></span> Sobre el proyecto</a>
     </nav>
     <div class="menu-footer">
         <button type="button" id="menuInstall" class="psq-btn menu-install" hidden><i class="fas fa-download"></i> Instalar la app</button>
@@ -300,13 +301,14 @@ header.hide {
 </div>
 <footer>
     <div style="margin-bottom: 1rem; font-weight: 800; opacity: 0.6; font-size: 0.85rem;">psq al día © 2026</div>
+    <a href="/about" style="color: var(--text-muted); font-size: 0.7rem; text-decoration: underline;">Sobre el proyecto y el autor</a> ·
     <a href="#" onclick="openLegal(); return false;" style="color: var(--text-muted); font-size: 0.7rem; text-decoration: underline;">Ver Aviso Legal y Responsabilidad</a>
 </footer>
 <button id="installBtn"><i class="fas fa-download"></i> INSTALAR APP</button>
 <div id="iosAlert">
     <div style="font-size: 1.5rem;">📲</div>
     <div style="font-size: 0.85rem; line-height: 1.3;"><b>¡Instala PSQALDÍA!</b> Pulsa compartir <i class="fa-solid fa-arrow-up-from-bracket"></i> y luego selecciona <b>"Añadir a la pantalla de inicio"</b>.</div>
-    <button onclick="document.getElementById('iosAlert').style.display='none'" style="background:none; border:none; color:var(--text-muted); font-weight:bold;">X</button>
+    <button onclick="cerrarAvisoIOS()" aria-label="Cerrar aviso" style="background:none; border:none; color:var(--text-muted); font-weight:bold;">X</button>
 </div>
 <div id="modal" class="modal" onclick="closeModal()">
     <div class="modal-content" onclick="event.stopPropagation()">
@@ -327,6 +329,47 @@ header.hide {
   const TITULO_PORTADA = document.title;
   const PLACEHOLDER_IMG = '/placeholder.svg?v=3';
 
+  // Favoritos en localStorage: si el navegador lo bloquea o el JSON está dañado, se sigue sin favoritos
+  function leerFavoritos() {
+      try { const f = JSON.parse(localStorage.getItem('psq_favs') || '[]'); return Array.isArray(f) ? f : []; }
+      catch (e) { return []; }
+  }
+  function guardarFavoritos() {
+      try { localStorage.setItem('psq_favs', JSON.stringify(favorites)); } catch (e) { /* sin almacenamiento: solo dura la visita */ }
+  }
+
+  // Texto plano de la hoja dentro de innerHTML
+  function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  // Direcciones de la hoja (enlace o imagen): nunca javascript: ni data:
+  function escUrl(u) {
+      const v = String(u == null ? '' : u).trim();
+      return /^\s*(javascript|data|vbscript):/i.test(v) ? '#' : esc(v);
+  }
+  // El resumen admite HTML sencillo de la hoja (<a>, <i>, <b>…): se conserva eso y se descarta lo demás
+  const RESUMEN_ETIQUETAS = new Set(['A', 'I', 'B', 'EM', 'STRONG', 'U', 'BR', 'SUP', 'SUB', 'SPAN', 'SMALL', 'P']);
+  const RESUMEN_FUERA = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'TEMPLATE', 'SVG', 'MATH', 'NOSCRIPT']);
+  function limpiarResumen(html) {
+      const t = document.createElement('template');
+      t.innerHTML = String(html == null ? '' : html);
+      (function limpiar(nodo) {
+          [...nodo.childNodes].forEach(n => {
+              if (n.nodeType === 8) { n.remove(); return; }
+              if (n.nodeType !== 1) return;
+              if (RESUMEN_FUERA.has(n.tagName)) { n.remove(); return; }
+              limpiar(n);
+              if (!RESUMEN_ETIQUETAS.has(n.tagName)) { n.replaceWith(...n.childNodes); return; }
+              [...n.attributes].forEach(a => {
+                  const ok = n.tagName === 'A' && ['href', 'target', 'rel', 'title'].includes(a.name);
+                  if (!ok || (a.name === 'href' && /^\s*(javascript|data|vbscript):/i.test(a.value))) n.removeAttribute(a.name);
+              });
+              if (n.tagName === 'A' && n.getAttribute('target') === '_blank') n.setAttribute('rel', 'noopener noreferrer');
+          });
+      })(t.content);
+      return t.innerHTML;
+  }
+
   function slugify(text) {
       return text.toString().toLowerCase().trim()
           .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -336,7 +379,7 @@ header.hide {
   }
 
     let db = [], 
-        favorites = JSON.parse(localStorage.getItem('psq_favs') || '[]'), 
+        favorites = leerFavoritos(), 
         currentCategory = 'TODOS', 
         lastScrollY = window.scrollY, 
         deferredPrompt;
@@ -414,18 +457,6 @@ async function compartirRecurso(e, id) {
         else window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(data.text + ': ' + data.url)}`, '_blank');
     }
 
-    async function openAbout() {
-       history.pushState({ modal: 'panel' }, '', location.pathname);
-        toggleMenu(false);
-        const modalData = document.getElementById('modalData');
-        modalData.innerHTML = '<div style="padding:2.5rem;">Cargando...</div>';
-        document.getElementById('modal').style.display = 'flex';
-        try {
-            const response = await fetch('/about.html');
-            modalData.innerHTML = response.ok ? await response.text() : '<div style="padding:2.5rem;">Error.</div>';
-        } catch (e) { modalData.innerHTML = '<div style="padding:2.5rem;">Error de conexión.</div>'; }
-    }
-
     async function openLegal() {
        history.pushState({ modal: 'panel' }, '', location.pathname);
         const modalData = document.getElementById('modalData');
@@ -469,7 +500,7 @@ async function compartirRecurso(e, id) {
     // Al cambiar de tema se repintan las tarjetas (los colores de categoría dependen del tema)
     document.addEventListener('psq:tema', () => { if (db.length) filter(); });
 
-    function clearFavs() { if (confirm("¿Borrar todos tus favoritos?")) { favorites = []; localStorage.setItem('psq_favs', '[]'); filter(); closeModal(); } }
+    function clearFavs() { if (confirm("¿Borrar todos tus favoritos?")) { favorites = []; guardarFavoritos(); filter(); closeModal(); } }
 
     window.addEventListener('scroll', () => {
         const header = document.getElementById('mainHeader');
@@ -519,7 +550,7 @@ async function compartirRecurso(e, id) {
         }
     }
 
-    function createCard(item) {
+    function createCard(item, prioridad = 'lazy') {
         const isFav = favorites.includes(item.id);
         const card = document.createElement('div'); 
         card.className = 'card'; 
@@ -533,15 +564,15 @@ async function compartirRecurso(e, id) {
         
         card.innerHTML = `<button class="fav-btn ${isFav?'is-fav':''}" aria-label="${isFav?'Quitar de favoritos':'Añadir a favoritos'}" aria-pressed="${isFav}" onclick="toggleFavorite(event,'${item.id}')"><i class="fa${isFav?'s':'r'} fa-star"></i></button>
             <div class="card-media">
-                <img src="${item.imagen || PLACEHOLDER_IMG}" class="card-img" loading="lazy" alt="" onerror="this.onerror=null; this.src=PLACEHOLDER_IMG;">
-                <span class="tag" style="${getPasteColor(item.categoria, 0.88)}">${item.categoria}</span>
+                <img src="${escUrl(item.imagen) || PLACEHOLDER_IMG}" class="card-img" ${prioridad === 'alta' ? 'loading="eager" fetchpriority="high"' : prioridad === 'eager' ? 'loading="eager"' : 'loading="lazy"'} alt="" onerror="this.onerror=null; this.src=PLACEHOLDER_IMG;">
+                <span class="tag" style="${getPasteColor(item.categoria, 0.88)}">${esc(item.categoria)}</span>
             </div>
             <div class="card-content">
-                <a class="tit card-link" href="/${item.id}" onclick="return clickEntrada(event, '${item.id}')">${item.titulo}</a>
-                <div class="res">${item.resumen}</div>
-                <div class="card-date"><i class="far fa-calendar-alt"></i> ${item.fecha || 'Reciente'}</div>
+                <a class="tit card-link" href="/${item.id}" onclick="return clickEntrada(event, '${item.id}')">${esc(item.titulo)}</a>
+                <div class="res">${limpiarResumen(item.resumen)}</div>
+                <div class="card-date"><i class="far fa-calendar-alt"></i> ${esc(item.fecha) || 'Reciente'}</div>
                 <div class="card-actions">
-                    <button class="btn btn-primary">${textoBoton}</button> 
+                    <span class="btn btn-primary" aria-hidden="true">${textoBoton}</span>
                     <button class="btn btn-share" aria-label="Compartir" onclick="compartirRecurso(event, '${item.id}')">
                         <i class="fa-solid fa-share-nodes"></i>
                     </button>
@@ -556,17 +587,17 @@ async function compartirRecurso(e, id) {
     document.querySelector('#modal .modal-content').classList.remove('psq-light-island');
     document.title = `${item.titulo} | psq al día`;
     
-    let accessBtn = `<a href="${item.link}" target="_blank" class="btn btn-primary">ACCEDER</a>`;
+    let accessBtn = `<a href="${escUrl(item.link)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">ACCEDER</a>`;
     if (item.accion && item.accion !== '') {
         accessBtn = `<button class="btn btn-primary" onclick="ejecutarAccion('${item.id}')">ACCEDER</button>`;
     }
 
     document.getElementById('modalData').innerHTML = `
-        <img src="${item.imagen || PLACEHOLDER_IMG}" alt="" onerror="this.onerror=null; this.src=PLACEHOLDER_IMG;" style="width:100%; height:250px; object-fit:cover;">
+        <img src="${escUrl(item.imagen) || PLACEHOLDER_IMG}" alt="" onerror="this.onerror=null; this.src=PLACEHOLDER_IMG;" style="width:100%; height:250px; object-fit:cover;">
         <div style="padding:2rem;">
-            <span class="tag" style="${getPasteColor(item.categoria)}">${item.categoria}</span>
-            <h2 style="margin:1rem 0;">${item.titulo}</h2>
-            <p style="color:var(--text-main); line-height:1.6;">${item.resumen}</p>
+            <span class="tag" style="${getPasteColor(item.categoria)}">${esc(item.categoria)}</span>
+            <h2 style="margin:1rem 0;">${esc(item.titulo)}</h2>
+            <p style="color:var(--text-main); line-height:1.6;">${limpiarResumen(item.resumen)}</p>
             <div class="card-actions" style="margin-top:20px;">
                 ${accessBtn}
                 <button class="btn btn-share" aria-label="Compartir" style="flex: 0 0 60px;" onclick="compartirRecurso(event, '${item.id}')">
@@ -642,7 +673,7 @@ document.addEventListener('keydown', (e) => {
     function toggleFavorite(e, id) { 
         e.stopPropagation(); 
         favorites = favorites.includes(id) ? favorites.filter(f => f !== id) : [...favorites, id]; 
-        localStorage.setItem('psq_favs', JSON.stringify(favorites)); 
+        guardarFavoritos(); 
         filter(); 
     }
 
@@ -664,19 +695,25 @@ document.addEventListener('keydown', (e) => {
 
     function renderAll(dataToRender = db) {
         const favsApp = document.getElementById('favs-app'), app = document.getElementById('app');
-        const favsList = dataToRender.filter(i => favorites.includes(i.id)), othersList = dataToRender.filter(i => !favorites.includes(i.id));
+        // Los favoritos van en su bloque solo en «TODOS»; al filtrar por categoría se muestran con el resto
+        const favsList = dataToRender.filter(i => favorites.includes(i.id));
+        const conBloqueFavs = favsList.length > 0 && currentCategory === 'TODOS';
+        const othersList = conBloqueFavs ? dataToRender.filter(i => !favorites.includes(i.id)) : dataToRender;
+        // Las primeras imágenes (encima del pliegue) se cargan ya; la primera, con prioridad alta (LCP)
+        let pintadas = 0;
+        const prioridad = () => { const p = pintadas === 0 ? 'alta' : pintadas < 3 ? 'eager' : 'lazy'; pintadas++; return p; };
         favsApp.innerHTML = ''; app.innerHTML = '';
-        if (favsList.length > 0 && currentCategory === 'TODOS') { 
+        if (conBloqueFavs) { 
             document.getElementById('favs-title').style.display = 'block'; 
-            favsList.forEach(i => favsApp.appendChild(createCard(i))); 
+            favsList.forEach(i => favsApp.appendChild(createCard(i, prioridad()))); 
         } else { document.getElementById('favs-title').style.display = 'none'; }
-        document.getElementById('main-title').style.display = (favsList.length > 0 && currentCategory === 'TODOS') ? 'block' : 'none';
+        document.getElementById('main-title').style.display = conBloqueFavs ? 'block' : 'none';
         if (!dataToRender.length && db.length) {
             app.innerHTML = `<div class="list-state"><i class="fas fa-search"></i><p>No hay entradas que coincidan con tu búsqueda.</p><button class="btn" onclick="limpiarBusqueda()">Ver todas</button></div>`;
             return;
         }
         othersList.forEach((i, idx) => {
-            const card = createCard(i);
+            const card = createCard(i, prioridad());
             // La entrada más reciente se destaca (solo si hay suficientes para que luzca)
             if (idx === 0 && othersList.length >= 3) card.classList.add('featured');
             app.appendChild(card);
@@ -706,7 +743,16 @@ document.addEventListener('keydown', (e) => {
 }
     }
 
-    window.addEventListener('load', () => { if (/iphone|ipad|ipod/.test(navigator.userAgent.toLowerCase()) && !navigator.standalone) document.getElementById('iosAlert').style.display = 'flex'; });
+    // Aviso de instalación en iPhone: una vez cerrado, no vuelve a salir solo (sí desde «Instalar la app»)
+    function cerrarAvisoIOS() {
+        document.getElementById('iosAlert').style.display = 'none';
+        try { localStorage.setItem('psq_ios_aviso', '1'); } catch (e) {}
+    }
+    window.addEventListener('load', () => {
+        let cerrado = false;
+        try { cerrado = localStorage.getItem('psq_ios_aviso') === '1'; } catch (e) {}
+        if (/iphone|ipad|ipod/.test(navigator.userAgent.toLowerCase()) && !navigator.standalone && !cerrado) document.getElementById('iosAlert').style.display = 'flex';
+    });
     // Instalar la app: botón en el menú (Android y escritorio) o instrucciones (iPhone)
     const esApp = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
     const esIOS = /iphone|ipad|ipod/.test(navigator.userAgent.toLowerCase());

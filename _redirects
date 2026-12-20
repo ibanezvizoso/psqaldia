@@ -1,0 +1,6 @@
+# Archivos de trabajo del repositorio que no deben servirse en psqaldia.com.
+# En Cloudflare Pages las redirecciones mandan aunque el archivo exista.
+/CLAUDE.md / 301
+/README.md / 301
+/scripts / 301
+/scripts/* / 301
