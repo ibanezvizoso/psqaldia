@@ -15,8 +15,10 @@
     <meta property="og:locale" content="es_ES">
     <meta name="twitter:card" content="summary">
     
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="stylesheet" href="/css/all.min.css">
-    <script src="/js/vendor/chart.umd.min.js"></script>
+    <script src="/js/vendor/chart.umd.min.js" defer></script>
 
     <style>
     :root {
@@ -121,7 +123,7 @@
     <script src="/js/tema.js"></script>
     <script src="/js/qr.js" defer></script>
 </head>
-<body>
+<body class="psq-tool">
 
 <nav class="psq-topbar">
     <a href="/" class="psq-brand"><img src="/icon-192.png" alt="" width="34" height="34"><span>psq <b>al día</b></span></a>
@@ -164,11 +166,11 @@
     <footer class="nav-footer">
         <a href="/herramientas" class="link-back"><i class="fas fa-arrow-left"></i> <span data-depre-i18n="back">VOLVER A HERRAMIENTAS</span></a>
     </footer>
-    <footer class="site-bottom-info">
-        <img src="/favicon-48.png" alt="PSQ AL DÍA">
-        <span>&copy; 2026 PSQ AL DÍA · Herramientas clínicas</span>
-    </footer>
 </div>
+<footer class="site-bottom-info">
+    <img src="/favicon-48.png" alt="PSQ AL DÍA">
+    <span>&copy; 2026 PSQ AL DÍA · Herramientas clínicas</span>
+</footer>
 
 <script src="/deprescripcion.js"></script>
 <script>document.addEventListener('DOMContentLoaded', () => window.iniciarDeprescripcion());</script>

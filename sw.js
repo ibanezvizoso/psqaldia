@@ -1,5 +1,5 @@
 // Cambia este nombre cada vez que quieras forzar la renovación de la caché en los móviles
-const CACHE_NAME = 'psq-v49';
+const CACHE_NAME = 'psq-v50';
 
 // Páginas y recursos que se guardan al instalar la app.
 // IMPORTANTE: usar las URLs "limpias" (sin .html), que son las que se enlazan en la web.
@@ -7,6 +7,8 @@ const ASSETS = [
   '/',
   '/herramientas',
   '/opesergas',
+  '/ope_portal.js',
+  '/js/ope-pagina.js',
   '/recursos',
   '/equivalencias',
   '/farmacocinetica',
@@ -53,6 +55,16 @@ const ASSETS = [
   '/placeholder.svg',
   '/icon-192.png'
 ];
+
+// Tope de la caché dinámica (páginas y archivos que se van visitando), aparte de ASSETS
+const MAX_DINAMICAS = 120;
+const PRECACHE = new Set(ASSETS.map(u => new URL(u, self.location.origin).href));
+async function recortarCache(cache) {
+  const keys = await cache.keys();
+  const extra = keys.filter(r => !PRECACHE.has(r.url));
+  // cache.keys() devuelve por orden de inserción: se borran las más antiguas
+  for (let i = 0; i < extra.length - MAX_DINAMICAS; i++) await cache.delete(extra[i]);
+}
 
 // Instalación: se guarda cada recurso por separado, para que un fallo puntual
 // (un archivo renombrado, un 404...) no impida instalar el service worker entero.
@@ -105,13 +117,15 @@ self.addEventListener('fetch', event => {
         // Solo guardamos respuestas correctas: nunca errores 404/500 ni redirecciones
         if (networkResponse.ok && networkResponse.type === 'basic' && !networkResponse.redirected) {
           const copy = networkResponse.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy).then(() => recortarCache(cache)));
         }
         return networkResponse;
       })
       .catch(async () => {
         // Sin internet: buscamos en la caché local
-        const cached = await caches.match(event.request, { ignoreSearch: event.request.mode === 'navigate' });
+        // Páginas e imágenes ignoran la ?query (p. ej. /placeholder.svg?v=3 usa la copia de /placeholder.svg)
+        const ignorar = event.request.mode === 'navigate' || event.request.destination === 'image';
+        const cached = await caches.match(event.request, { ignoreSearch: ignorar });
         if (cached) return cached;
 
         // Las entradas compartidas (/nombre-entrada) se sirven con la portada
