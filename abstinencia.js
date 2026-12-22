@@ -26,7 +26,7 @@
     // Dosis diaria como fracción de la del día 1
     const DESCENSOS = {
         5: [80, 60, 40, 20, 10].map(x => x / 80),                                // Maudsley 15, tabla 4.5
-        7: [32, 24, 16, 12, 6, 4, 2].map(x => x / 32),                           // Guía británica 2026, tabla 5 (diazepam)
+        7: [32, 24, 16, 12, 6, 4, 2].map(x => x / 32),                           // Guía británica (GOV.UK), cap. 10, tabla 5 (diazepam)
         10: [160, 160, 120, 100, 80, 60, 40, 30, 20, 10].map(x => x / 160)       // Maudsley 15, tabla 4.6 (sin el rescate del día 1)
     };
 
@@ -38,6 +38,7 @@
             medidas: { cerveza: ['caña', 'tercio', 'litro'], vino: ['copa', 'botella', 'litro'], licor: ['copa', 'botella', 'litro'], mix: ['medio litro', 'litro'] },
             notaGrad: 'Graduación media orientativa; corrígela si conoces la de la bebida.',
             uk: 'unidades/día', ukSub: 'unidades británicas (8 g), las que usa Maudsley', g: 'g de alcohol puro', ube: 'UBE españolas (10 g)',
+            raro: 'Más de 100 unidades al día: revisa la cantidad y si son ml o L.',
             vacio: 'Indica la cantidad diaria para calcular las unidades y la pauta.',
             s2: 'Situación clínica',
             checks: {
@@ -49,7 +50,7 @@
             },
             s3: 'Pauta de benzodiacepina', farmaco: 'Fármaco', regimen: 'Régimen', duracion: 'Duración', inicio: 'Primer día',
             farmacos: { clorazepato: 'Clorazepato', diazepam: 'Diazepam' }, marcas: { clorazepato: 'Tranxilium', diazepam: 'Valium y genéricos' },
-            regimenes: { fija: 'Dosis fija', sintomas: 'Según síntomas', carga: 'Carga' },
+            regimenes: { fija: 'Dosis fija', sintomas: 'Según síntomas' },
             dias: 'días', dia: 'Día', tomas: ['Desayuno', 'Comida', 'Tarde', 'Noche'], total: 'Total',
             nivel: {
                 bajo: ['Es posible que no necesite benzodiacepinas', 'Con 15 unidades/día o menos y sin abstinencia significativa previa, suele bastar con dosis muy pequeñas o con tratamiento de soporte. Vigila la aparición de síntomas.'],
@@ -62,29 +63,19 @@
             hepTxt: '<b>No se genera pauta.</b> Clorazepato y diazepam están contraindicados en la insuficiencia hepática grave (ficha técnica). Maudsley plantea una benzodiacepina de vida media corta, como lorazepam u oxazepam; precisa manejo hospitalario y dosis individualizada.',
             calc: (cdx, d) => `Dosis inicial equivalente a <b>${cdx} mg de clordiazepóxido 4 veces al día</b> aproximadamente (${d} mg/día).`,
             tope: 'Se aplica el tope de 40 mg de clordiazepóxido por toma, el máximo de las pautas de Maudsley. Por encima de 40 unidades/día no se extrapola: ajusta según la respuesta, con el paciente ingresado.',
-            mitadTxt: 'Reducción del 50 % aplicada. Vigila especialmente la sedación por acumulación.',
+            mitadTxt: 'Reducción del 50 % aplicada, la orientación de la ficha técnica de Tranxilium. Vigila la sedación por acumulación.',
             rescate: r => `<b>Rescate:</b> si reaparecen síntomas el día 1, una toma extra de ${r}. Si se necesita, revisa la pauta de los días siguientes.`,
             sobresed: '<b>Antes de cada dosis:</b> valora sedación y respiración; omite o reduce la toma si hay sedación excesiva.',
-            ftDzp: 'El día 1 supera la dosis de la ficha técnica en la deprivación alcohólica (10 mg, 3 o 4 veces en las primeras 24 horas). La guía de Socidrogalcohol orienta entre 30 y 80 mg en ese periodo.',
-            ftClz: 'La desintoxicación etílica figura en la ficha técnica de Tranxilium 50 mg comprimidos y del inyectable, no en la de las cápsulas de 5, 10 y 15 mg (dosis habitual de 5 a 30 mg/día).',
-            lunes: 'Si es ambulatoria, conviene empezar en lunes para poder revisar al paciente a diario los primeros días.',
+            ftDzp: 'El día 1 supera los 30–40 mg que indica la ficha técnica del diazepam en la deprivación alcohólica: uso con supervisión estrecha.',
+            ftClz: 'La indicación de desintoxicación etílica figura en Tranxilium 50 mg y en el inyectable, no en las cápsulas de 5, 10 y 15 mg. La tabla es una conversión por equivalencia: no hay una pauta específica de clorazepato en las guías consultadas.',
             totalCiclo: 'Total del ciclo', copiar: 'Copiar pauta para la historia', copiado: '¡Copiada!', noCopia: 'No se pudo copiar',
             redondeo: { clorazepato: 'Dosis redondeadas a 5 mg (cápsulas de 5, 10 y 15 mg; comprimidos de 50 mg).', diazepam: 'Dosis redondeadas a 2,5 o 5 mg (comprimidos de 2,5, 5 y 10 mg).' },
             sintomas: {
                 clorazepato: 'Clorazepato <b>15 mg</b> por vía oral a demanda',
                 diazepam: 'Diazepam <b>10 mg</b> por vía oral a demanda',
-                li: ['Solo cuando haya síntomas objetivados con una escala validada, como máximo una dosis cada hora. Equivale a los 20–30 mg de clordiazepóxido de Maudsley (redondeado).',
-                    'Reservado a unidades de hospitalización con personal entrenado y, en general, a pacientes sin complicaciones previas.',
-                    'Controla pulso, tensión arterial, temperatura y nivel de conciencia.',
-                    'Suele durar 24–48 horas; después se pasa a una pauta fija descendente individualizada. La dosis total diaria debería bajar desde el día 2.',
-                    'Suele requerir menos dosis total que la pauta fija.']
-            },
-            carga: {
-                t: 'Diazepam <b>20 mg</b> por vía oral cada hora, hasta <b>80 mg en 24 horas</b>',
-                li: ['Se administra hasta lograr sedación ligera y no se repite hasta el día siguiente. Es el ejemplo de la guía australiana que recoge la guía británica de 2026; en algunos casos puede ser necesario superar los 80 mg.',
-                    'Uso infrecuente: reservado a la abstinencia grave, en medio hospitalario, con personal entrenado y monitorización respiratoria.',
-                    'Evítalo si hay riesgo de acumulación: edad avanzada o hepatopatía.'],
-                noClz: 'Las guías consultadas no recogen una pauta de carga con clorazepato; se muestra la de diazepam.'
+                li: ['Solo si hay síntomas objetivados con una escala validada; como máximo, una dosis cada hora. Equivale a los 20–30 mg de clordiazepóxido de Maudsley.',
+                    'Reservada a hospitalización con personal entrenado y pacientes sin complicaciones previas. Controla pulso, tensión arterial, temperatura y nivel de conciencia.',
+                    'Suele durar 24–48 horas; después se pasa a una pauta fija descendente individualizada.']
             },
             mitadAviso: 'Has marcado edad avanzada o insuficiencia de órgano: este régimen no lleva ajuste automático. Usa dosis menores y más espaciadas.',
             seg: ['<b>No iniciar</b> con el paciente intoxicado ni con alcoholemia muy alta o en ascenso.',
@@ -101,10 +92,10 @@
             tiam: [
                 ['Riesgo bajo', 'Buena nutrición, sin complicaciones neuropsiquiátricas', '<b>300 mg/día v.o.</b> durante la desintoxicación y mientras siga bebiendo.'],
                 ['Riesgo alto, ambulatorio', 'Pérdida de peso, dieta pobre, IMC < 18 u otros signos de malnutrición', '<b>200–300 mg i.m. una vez al día, al menos 3 días</b>; después, vía oral.'],
-                ['Riesgo alto, hospital', 'Lo anterior, hepatopatía descompensada o enfermedad aguda', '<b>200–300 mg i.m. o i.v. una vez al día, 3–5 días</b>, con revisión diaria; después, vía oral.'],
-                ['Sospecha de Wernicke', 'Basta un signo: ataxia, hipotermia, hipotensión, confusión, oftalmoplejía o nistagmo, alteración de la memoria, coma', '<b>Urgencia hospitalaria.</b> 300–500 mg i.v. 3 veces al día, 3–5 días; si persisten los síntomas, 300–500 mg/día otros 3–5 días (guía británica, 2026).']
+                ['Riesgo alto, hospital', 'Lo anterior o hepatopatía descompensada, con atención urgente o ingreso por enfermedad aguda', '<b>200–300 mg i.m. o i.v. una vez al día, 3–5 días</b>, con revisión diaria; después, vía oral.'],
+                ['Sospecha de Wernicke', 'Basta un signo: ataxia, hipotermia, hipotensión, confusión, oftalmoplejía o nistagmo, alteración de la memoria, coma', '<b>Urgencia hospitalaria.</b> 300–500 mg i.v. 3 veces al día, 3–5 días; si persisten los síntomas, 300–500 mg/día otros 3–5 días (guía británica).']
             ],
-            tiamNotas: ['Administra la tiamina antes de aportar glucosa: una sobrecarga de glucosa puede precipitar un Wernicke.', 'La tríada clásica (oftalmoplejía, ataxia y confusión) rara vez está completa. Sin tratamiento, puede evolucionar a síndrome de Korsakoff.', 'En España: Benerva 300 mg comprimidos y Benerva 100 mg/ml, ampollas de 1 ml (i.m. o i.v. lenta). Las pautas parenterales de la tabla superan la posología habitual de la ficha técnica (hasta 200 mg/día, y hasta 1.000 mg en las primeras 12 horas en urgencias). El comprimido no está previsto para más de 2 semanas seguidas.'],
+            tiamNotas: ['Administra la tiamina antes de aportar glucosa: una sobrecarga de glucosa puede precipitar un Wernicke.', 'La tríada clásica (oftalmoplejía, ataxia y confusión) rara vez está completa. Sin tratamiento, puede evolucionar a síndrome de Korsakoff.', 'En España: Benerva 300 mg comprimidos y ampollas de 100 mg (i.m. o i.v. lenta). Estas dosis parenterales pueden superar las de su ficha técnica. Ten medios para tratar una anafilaxia, aunque es muy rara.'],
             som: [
                 ['Deshidratación', 'Asegurar la ingesta de líquidos y el equilibrio electrolítico. Puede precipitar arritmias graves.'],
                 ['Dolor', 'Paracetamol. En alcoholismo crónico, máximo 2 g/día (ficha técnica).'],
@@ -112,8 +103,8 @@
                 ['Diarrea', 'Loperamida.'],
                 ['Prurito', 'Antihistamínicos orales. Es frecuente, también sin hepatopatía. Si son sedantes, suman sedación a la benzodiacepina.']
             ],
-            fuentes: 'Fuentes', aviso: 'Herramienta de apoyo para profesionales. La dosis calculada es un punto de partida: ajústala a diario según los síntomas, la sedación y el contexto clínico.',
-            copia: { tit: 'PAUTA DE DESINTOXICACIÓN ALCOHÓLICA', cons: 'Consumo', tiam: 'Tiamina: 300 mg/día v.o. si el riesgo de Wernicke es bajo; 200–300 mg/día i.m. o i.v. (3–5 días) si es alto.', resc: 'Rescate día 1' }
+            fuentes: 'Fuentes', aviso: 'Herramienta de apoyo para profesionales, para pacientes adultos. La dosis calculada es un punto de partida: ajústala a diario según los síntomas, la sedación y el contexto clínico.',
+            copia: { tit: 'PAUTA DE DESINTOXICACIÓN ALCOHÓLICA', cons: 'Consumo diario', ube: 'UBE de 10 g', uk: 'unidades británicas de 8 g', tiam: 'Tiamina: 300 mg/día v.o. si el riesgo de Wernicke es bajo; 200–300 mg/día i.m. o i.v. (3–5 días) si es alto.', resc: 'Rescate día 1' }
         },
         en: {
             titulo: 'Alcohol withdrawal',
@@ -122,6 +113,7 @@
             medidas: { cerveza: ['small glass', 'bottle', 'litre'], vino: ['glass', 'bottle', 'litre'], licor: ['measure', 'bottle', 'litre'], mix: ['half litre', 'litre'] },
             notaGrad: 'Approximate average strength; correct it if you know the actual one.',
             uk: 'units/day', ukSub: 'UK units (8 g), as used by Maudsley', g: 'g of pure alcohol', ube: 'Spanish standard drinks (10 g)',
+            raro: 'More than 100 units a day: check the amount and whether it is ml or L.',
             vacio: 'Enter the daily amount to calculate the units and the regimen.',
             s2: 'Clinical situation',
             checks: {
@@ -133,7 +125,7 @@
             },
             s3: 'Benzodiazepine regimen', farmaco: 'Drug', regimen: 'Regimen', duracion: 'Duration', inicio: 'First day',
             farmacos: { clorazepato: 'Clorazepate', diazepam: 'Diazepam' }, marcas: { clorazepato: 'Tranxilium', diazepam: 'Valium and generics' },
-            regimenes: { fija: 'Fixed dose', sintomas: 'Symptom-triggered', carga: 'Front-loading' },
+            regimenes: { fija: 'Fixed dose', sintomas: 'Symptom-triggered' },
             dias: 'days', dia: 'Day', tomas: ['Morning', 'Midday', 'Evening', 'Night'], total: 'Total',
             nivel: {
                 bajo: ['Benzodiazepines may not be needed', 'At 15 units/day or less and without previous significant withdrawal, very small doses or supportive care are usually enough. Watch for emerging symptoms.'],
@@ -146,29 +138,19 @@
             hepTxt: '<b>No regimen is generated.</b> Clorazepate and diazepam are contraindicated in severe hepatic impairment (Spanish SmPC). Maudsley suggests a short-acting benzodiazepine such as lorazepam or oxazepam; this needs hospital care and individualised dosing.',
             calc: (cdx, d) => `Starting dose equivalent to about <b>${cdx} mg of chlordiazepoxide four times a day</b> (${d} mg/day).`,
             tope: 'Capped at 40 mg of chlordiazepoxide per dose, the highest in the Maudsley regimens. Above 40 units/day the dose is not extrapolated: adjust to response, as an in-patient.',
-            mitadTxt: '50% reduction applied. Watch closely for sedation due to accumulation.',
+            mitadTxt: '50% reduction applied, as suggested in the Tranxilium SmPC. Watch for sedation due to accumulation.',
             rescate: r => `<b>Rescue:</b> if symptoms break through on day 1, one extra dose of ${r}. If it is needed, review the regimen for the following days.`,
             sobresed: '<b>Before each dose:</b> check sedation and breathing; omit or reduce the dose if the patient is over-sedated.',
-            ftDzp: 'Day 1 exceeds the Spanish SmPC dose for alcohol withdrawal (10 mg, 3 or 4 times in the first 24 hours). The Socidrogalcohol guideline suggests 30 to 80 mg over that period.',
-            ftClz: 'In Spain, alcohol detoxification is a licensed indication of Tranxilium 50 mg tablets and of the injection, not of the 5, 10 and 15 mg capsules (usual dose 5 to 30 mg/day).',
-            lunes: 'For community detoxification, a Monday start makes daily review easier over the first days.',
+            ftDzp: 'Day 1 exceeds the 30–40 mg given in the Spanish diazepam SmPC for alcohol withdrawal: use under close supervision.',
+            ftClz: 'In Spain, alcohol detoxification is a licensed indication of Tranxilium 50 mg and of the injection, not of the 5, 10 and 15 mg capsules. The table is an equivalence-based conversion: the guidelines consulted give no specific clorazepate regimen.',
             totalCiclo: 'Course total', copiar: 'Copy regimen for the notes', copiado: 'Copied!', noCopia: 'Could not copy',
             redondeo: { clorazepato: 'Doses rounded to 5 mg (5, 10 and 15 mg capsules; 50 mg tablets).', diazepam: 'Doses rounded to 2.5 or 5 mg (2.5, 5 and 10 mg tablets).' },
             sintomas: {
                 clorazepato: 'Clorazepate <b>15 mg</b> orally as needed',
                 diazepam: 'Diazepam <b>10 mg</b> orally as needed',
-                li: ['Only when symptoms are confirmed with a validated scale, at most one dose per hour. Equivalent to the 20–30 mg of chlordiazepoxide in Maudsley (rounded).',
-                    'Reserved for in-patient units with trained staff and, in general, for patients without previous complications.',
-                    'Monitor pulse, blood pressure, temperature and level of consciousness.',
-                    'Usually lasts 24–48 hours, followed by an individualised fixed-dose reducing schedule. The total daily dose should fall from day 2.',
-                    'Usually requires a lower total dose than the fixed regimen.']
-            },
-            carga: {
-                t: 'Diazepam <b>20 mg</b> orally every hour, up to <b>80 mg in 24 hours</b>',
-                li: ['Given until light sedation is achieved and not repeated until the next day. This is the Australian guideline example quoted in the 2026 UK guideline; some cases may need more than 80 mg.',
-                    'Infrequently used: reserved for severe withdrawal, in hospital, with trained staff and respiratory monitoring.',
-                    'Avoid if there is a risk of accumulation: older age or liver disease.'],
-                noClz: 'The guidelines consulted give no front-loading regimen for clorazepate; the diazepam one is shown.'
+                li: ['Only if symptoms are confirmed with a validated scale; at most one dose per hour. Equivalent to the 20–30 mg of chlordiazepoxide in Maudsley.',
+                    'Reserved for in-patient units with trained staff and patients without previous complications. Monitor pulse, blood pressure, temperature and level of consciousness.',
+                    'Usually lasts 24–48 hours, followed by an individualised fixed-dose reducing schedule.']
             },
             mitadAviso: 'You ticked older age or organ impairment: this regimen is not adjusted automatically. Use lower, more widely spaced doses.',
             seg: ['<b>Do not start</b> if the patient is intoxicated or the blood alcohol level is very high or still rising.',
@@ -185,10 +167,10 @@
             tiam: [
                 ['Low risk', 'Well nourished, no neuropsychiatric complications', '<b>300 mg/day orally</b> during detoxification and while drinking continues.'],
                 ['High risk, community', 'Weight loss, poor diet, BMI < 18 or other signs of malnutrition', '<b>200–300 mg IM once daily for at least 3 days</b>, then oral.'],
-                ['High risk, hospital', 'As above, decompensated liver disease or acute illness', '<b>200–300 mg IM or IV once daily for 3–5 days</b> with daily review, then oral.'],
-                ['Suspected Wernicke’s', 'One sign is enough: ataxia, hypothermia, hypotension, confusion, ophthalmoplegia or nystagmus, memory disturbance, coma', '<b>Hospital emergency.</b> 300–500 mg IV 3 times a day for 3–5 days; if symptoms persist, 300–500 mg/day for a further 3–5 days (UK guideline, 2026).']
+                ['High risk, hospital', 'As above or decompensated liver disease, with emergency attendance or admission for acute illness', '<b>200–300 mg IM or IV once daily for 3–5 days</b> with daily review, then oral.'],
+                ['Suspected Wernicke’s', 'One sign is enough: ataxia, hypothermia, hypotension, confusion, ophthalmoplegia or nystagmus, memory disturbance, coma', '<b>Hospital emergency.</b> 300–500 mg IV 3 times a day for 3–5 days; if symptoms persist, 300–500 mg/day for a further 3–5 days (UK guideline).']
             ],
-            tiamNotas: ['Give thiamine before glucose: a glucose load can precipitate Wernicke’s encephalopathy.', 'The classic triad (ophthalmoplegia, ataxia and confusion) is rarely complete. Untreated, it may progress to Korsakoff’s syndrome.', 'In Spain: Benerva 300 mg tablets and Benerva 100 mg/ml, 1 ml ampoules (IM or slow IV). The parenteral regimens in the table exceed the usual SmPC dose (up to 200 mg/day, and up to 1,000 mg in the first 12 hours in emergencies). The tablet is not intended for more than 2 weeks of continuous use.'],
+            tiamNotas: ['Give thiamine before glucose: a glucose load can precipitate Wernicke’s encephalopathy.', 'The classic triad (ophthalmoplegia, ataxia and confusion) is rarely complete. Untreated, it may progress to Korsakoff’s syndrome.', 'In Spain: Benerva 300 mg tablets and 100 mg ampoules (IM or slow IV). These parenteral doses may exceed those in its SmPC. Have the means to treat anaphylaxis, although it is very rare.'],
             som: [
                 ['Dehydration', 'Ensure adequate fluid intake and electrolyte balance. It can precipitate life-threatening arrhythmia.'],
                 ['Pain', 'Paracetamol. In chronic alcohol use, maximum 2 g/day (Spanish SmPC).'],
@@ -196,8 +178,8 @@
                 ['Diarrhoea', 'Loperamide.'],
                 ['Itching', 'Oral antihistamines. Common, even without liver disease. Sedating ones add to benzodiazepine sedation.']
             ],
-            fuentes: 'Sources', aviso: 'Support tool for professionals. The calculated dose is a starting point: adjust it daily to symptoms, sedation and clinical context.',
-            copia: { tit: 'ALCOHOL DETOXIFICATION REGIMEN', cons: 'Intake', tiam: 'Thiamine: 300 mg/day orally if the risk of Wernicke’s is low; 200–300 mg/day IM or IV (3–5 days) if high.', resc: 'Day 1 rescue' }
+            fuentes: 'Sources', aviso: 'Support tool for professionals, for adult patients. The calculated dose is a starting point: adjust it daily to symptoms, sedation and clinical context.',
+            copia: { tit: 'ALCOHOL DETOXIFICATION REGIMEN', cons: 'Daily intake', ube: 'Spanish 10 g drinks', uk: 'UK 8 g units', tiam: 'Thiamine: 300 mg/day orally if the risk of Wernicke’s is low; 200–300 mg/day IM or IV (3–5 days) if high.', resc: 'Day 1 rescue' }
         }
     };
 
@@ -330,6 +312,8 @@ body.psq-tool .aa-main #modalData { border: none; box-shadow: none; background: 
     :root:not([data-theme="light"]) .aa-msg.alto { background: #451a1d; color: #fecaca; }
     :root:not([data-theme="light"]) .aa-msg.medio { background: #43300f; color: #fde3b3; }
 }
+:root .psq-light-island #modalData .aa-msg.alto { background: #fdecec; color: #7f1d1d; }
+:root .psq-light-island #modalData .aa-msg.medio { background: #fff4e0; color: #7a3e06; }
 @media (max-width: 600px) {
     .aa-card { padding: 1.1rem; }
     .aa-fila { grid-template-columns: 1fr 96px 32px; }
@@ -363,7 +347,7 @@ body.psq-tool .aa-main #modalData { border: none; box-shadow: none; background: 
         const t = T();
         if (!r.u) return `<span class="s">${t.vacio}</span>`;
         return `<div><div class="n">${fmt(r.u)} <small>${t.uk}</small></div><div class="s">${t.ukSub}</div></div>
-            <div class="o"><b>${fmt(r.g, 0)}</b> ${t.g}<br><b>${fmt(r.g / 10)}</b> ${t.ube}</div>`;
+            <div class="o"><b>${fmt(r.g, 0)}</b> ${t.g}<br><b>${fmt(r.g / 10)}</b> ${t.ube}</div>${r.u > 100 ? `<div class="s" style="flex-basis:100%"><b>${t.raro}</b></div>` : ''}`;
     }
 
     function htmlPauta(r) {
@@ -388,7 +372,6 @@ body.psq-tool .aa-main #modalData { border: none; box-shadow: none; background: 
             notas.push(t.rescate(mg(max)), t.sobresed);
             if (st.farmaco === 'diazepam' && dias[0].total > 40) notas.push(t.ftDzp);
             if (st.farmaco === 'clorazepato') notas.push(t.ftClz);
-            if (r.nivel !== 'alto') notas.push(t.lunes);
             const celda = x => x ? `${fmt(x)}<span class="u"> mg</span>` : '—';
             h += `<p class="aa-nota" style="margin:0">${t.calc(fmt(r.cdx, 0), fmt(r.cdx * 4, 0))}</p>
             <table class="aa-t"><thead><tr><th>mg</th>${t.tomas.map(x => `<th>${x}</th>`).join('')}<th>${t.total}</th></tr></thead><tbody>
@@ -398,8 +381,7 @@ body.psq-tool .aa-main #modalData { border: none; box-shadow: none; background: 
             <button type="button" class="aa-btn" data-copiar="1">${t.copiar}</button>
             <ul class="aa-ul">${notas.map(n => `<li>${n}</li>`).join('')}</ul>`;
         } else {
-            const x = st.regimen === 'carga' ? [t.carga.t, [...t.carga.li, ...(st.farmaco === 'clorazepato' ? [t.carga.noClz] : [])]] : [t.sintomas[st.farmaco], t.sintomas.li];
-            h += `<p class="aa-dosis">${x[0]}</p><ul class="aa-ul">${(c.mitad ? [`<b>${t.mitadAviso}</b>`] : []).concat(x[1]).map(n => `<li>${n}</li>`).join('')}</ul>`;
+            h += `<p class="aa-dosis">${t.sintomas[st.farmaco]}</p><ul class="aa-ul">${(c.mitad ? [`<b>${t.mitadAviso}</b>`] : []).concat(t.sintomas.li).map(n => `<li>${n}</li>`).join('')}</ul>`;
         }
         return h + `<ul class="aa-ul" style="border-top:1px solid var(--border);padding-top:1rem">${t.seg.map(n => `<li>${n}</li>`).join('')}</ul>`;
     }
@@ -416,9 +398,8 @@ body.psq-tool .aa-main #modalData { border: none; box-shadow: none; background: 
     const htmlFuentes = () => {
         const es = lang === 'es';
         return `<p>Taylor DM, Barnes TRE, Young AH. <i>The Maudsley Prescribing Guidelines in Psychiatry</i>. 15th ed. Wiley-Blackwell; 2025. ${es ? 'Capítulo 4, «Alcohol dependence»' : 'Chapter 4, “Alcohol dependence”'} (pp. 479-489).</p>
-        <p>Department of Health and Social Care. <i>Clinical guidelines for alcohol treatment</i> (UK). ${es ? 'Capítulos' : 'Chapters'} ${enlace('https://www.gov.uk/guidance/clinical-guidelines-for-alcohol-treatment/10-pharmacological-interventions', '10')} ${es ? 'y' : 'and'} ${enlace('https://www.gov.uk/guidance/clinical-guidelines-for-alcohol-treatment/16-alcohol-care-in-acute-hospitals', '16')}.</p>
+        <p>Department of Health and Social Care. <i>UK clinical guidelines for alcohol treatment</i>. 2025 (${es ? 'actualizada en diciembre de 2026' : 'updated December 2026'}). ${es ? 'Capítulos' : 'Chapters'} ${enlace('https://www.gov.uk/guidance/clinical-guidelines-for-alcohol-treatment/10-pharmacological-interventions', '10')} ${es ? 'y' : 'and'} ${enlace('https://www.gov.uk/guidance/clinical-guidelines-for-alcohol-treatment/16-alcohol-care-in-acute-hospitals', '16')}.</p>
         <p>${es ? 'Equivalencias' : 'Equivalences'}: Ashton CH. <i>Benzodiazepines: How They Work and How to Withdraw</i>, 2002 (25 mg ${es ? 'de clordiazepóxido ≈ 10 mg de diazepam ≈ 15 mg de clorazepato' : 'chlordiazepoxide ≈ 10 mg diazepam ≈ 15 mg clorazepate'}); ${enlace('https://www.rcpsych.ac.uk/improving-care/guidance-on-psychiatric-medication/switching-from-chlordiazepoxide-for-the-management-of-alcohol-withdrawal-syndrome', 'Royal College of Psychiatrists, 2026')} (${es ? 'clordiazepóxido y diazepam' : 'chlordiazepoxide and diazepam'}).</p>
-        <p>Socidrogalcohol. ${enlace('https://pnsd.sanidad.gob.es/ca/profesionales/publicaciones/catalogo/bibliotecaDigital/publicaciones/pdf/3_Sociguialcohol2007.pdf', '<i>Guía clínica de alcoholismo</i>')}. 2007.</p>
         <p>AEMPS, ${es ? 'fichas técnicas' : 'Spanish SmPCs'}: ${ft(48985, 'Tranxilium 5, 10, 15 mg')}, ${ft(55689, 'Tranxilium 50 mg')}, ${ft(51378, 'Tranxilium 20 mg i.v./i.m.')}, ${ft(85969, 'Diazepam Normon')}, ${ft(34041, 'Benerva 300 mg')}, ${ft(17464, 'Benerva 100 mg/ml')}, ${ft(75665, 'Metoclopramida Accord')}, ${ft(85780, 'paracetamol (Antidol 1 g)')}. ${es ? 'Consultadas en diciembre de 2026.' : 'Accessed December 2026.'}</p>`;
     };
 
@@ -464,6 +445,10 @@ body.psq-tool .aa-main #modalData { border: none; box-shadow: none; background: 
         const el = e.target, d = el.dataset;
         if (d.k) {
             const f = st.filas[+d.f];
+            if (d.k === 'u' && f.cant !== '' && f.u !== el.value) {   // 1000 ml pasa a ser 1 L, no 1000 L
+                f.cant = Math.round(num(f.cant) * (el.value === 'l' ? 0.001 : 1000) * 1000) / 1000;
+                $(`aa-cant-${d.f}`).value = f.cant;
+            }
             f[d.k] = el.value;
             if (d.k === 'tipo') { f.abv = BEBIDAS[f.tipo].abv; pintarFilas(); $(`aa-tipo-${d.f}`).focus(); }
         } else if (d.check) {
@@ -509,7 +494,7 @@ body.psq-tool .aa-main #modalData { border: none; box-shadow: none; background: 
     function textoPauta() {
         const t = T(), r = calcular(), dias = pauta(r);
         return [`${t.copia.tit} · ${t.farmacos[st.farmaco]}, ${r.dias} ${t.dias}`,
-            `${t.copia.cons}: ${fmt(r.u)} ${t.uk} (${t.ukSub}); ${fmt(r.g, 0)} ${t.g}; ${fmt(r.g / 10)} ${t.ube}`,
+            `${t.copia.cons}: ${fmt(r.g, 0)} ${t.g} (${fmt(r.g / 10)} ${t.copia.ube}; ${fmt(r.u)} ${t.copia.uk})`,
             ...(st.checks.mitad ? [t.mitadTxt] : []), '',
             ...dias.map((d, i) => `${t.dia} ${i + 1} (${fmtFecha(fecha(i))}): ${d.tomas.map((x, j) => x ? `${t.tomas[j].toLowerCase()} ${mg(x)}` : '').filter(Boolean).join(' · ')} · ${t.total.toLowerCase()} ${mg(d.total)}`), '',
             `${t.copia.resc}: ${mg(Math.max(...dias[0].tomas))}.`, t.sobresed.replace(/<[^>]+>/g, ''), t.copia.tiam].join('\n');
