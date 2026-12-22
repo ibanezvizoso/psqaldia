@@ -91,7 +91,7 @@
                 'Contraindicaciones de ambos fármacos: miastenia gravis, insuficiencia respiratoria grave, apnea del sueño e insuficiencia hepática grave. Precaución con opioides y otros depresores.',
                 'No prolongar la benzodiacepina más allá de la abstinencia aguda.',
                 'Alternativa si hay alergia o antecedentes de abuso de benzodiacepinas: carbamazepina.'],
-            tabs: { sint: 'Síntomas y complicaciones', tiam: 'Tiamina', som: 'Síntomas somáticos' },
+            tabs: { sint: 'Abstinencia', tiam: 'Tiamina', som: 'Síntomas somáticos' },
             sint: [
                 ['Abstinencia leve', '3–12 h', 'Pico a las 24–48 h. Hasta 14 días.', 'Ansiedad, irritabilidad, agitación, temblor de manos, lengua y párpados, sudoración, náuseas, vómitos, diarrea, fiebre, taquicardia, hipertensión sistólica y malestar general.', 'Puede empezar antes de que la alcoholemia llegue a cero. Puede ser autolimitada; se alivia con benzodiacepinas y soporte. Vigila las constantes.'],
                 ['Convulsiones generalizadas', '12–18 h', 'Pueden aparecer con alcoholemia aún positiva.', 'Una primera crisis obliga a descartar patología orgánica o epilepsia.', 'Las benzodiacepinas de acción prolongada son la profilaxis recomendada si hay antecedentes. La fenitoína no las previene. No hay evidencia para añadir anticonvulsivantes de forma profiláctica.'],
@@ -175,7 +175,7 @@
                 'Contraindications for both drugs: myasthenia gravis, severe respiratory failure, sleep apnoea and severe hepatic impairment. Caution with opioids and other depressants.',
                 'Do not continue the benzodiazepine beyond acute withdrawal.',
                 'Alternative in case of allergy to or previous misuse of benzodiazepines: carbamazepine.'],
-            tabs: { sint: 'Symptoms and complications', tiam: 'Thiamine', som: 'Somatic symptoms' },
+            tabs: { sint: 'Withdrawal', tiam: 'Thiamine', som: 'Somatic symptoms' },
             sint: [
                 ['Mild withdrawal', '3–12 h', 'Peaks at 24–48 h. Up to 14 days.', 'Anxiety, irritability, agitation, tremor of hands, tongue and eyelids, sweating, nausea, vomiting, diarrhoea, fever, tachycardia, systolic hypertension and general malaise.', 'May start before the blood alcohol level reaches zero. May be self-limiting; eased by benzodiazepines and supportive care. Monitor vital signs.'],
                 ['Generalised seizures', '12–18 h', 'May occur while blood alcohol is still positive.', 'A first seizure requires investigation to rule out organic disease or epilepsy.', 'Long-acting benzodiazepines are the recommended prophylaxis if there is a history of seizures. Phenytoin does not prevent them. There is no evidence for adding prophylactic anticonvulsants.'],
@@ -337,8 +337,9 @@ body.psq-tool .aa-main #modalData { border: none; box-shadow: none; background: 
     .aa-opts { grid-template-columns: 1fr; }
     .aa-t { font-size: .84rem; }
     .aa-t .u { display: none; }
-    .aa-t th { font-size: .7rem; padding-left: .2rem; padding-right: .2rem; }
-    .aa-t td { padding-left: .2rem; padding-right: .2rem; }
+    .aa-t th { font-size: .68rem; padding-left: .1rem; padding-right: .1rem; }
+    .aa-t td:first-child span { font-size: .75rem; }
+    .aa-t td { padding-left: .1rem; padding-right: .1rem; }
 }`;
 
     const seg = (grupo, ops, sel, etiqueta) => `<div class="aa-seg" role="group" aria-label="${etiqueta}">${ops.map(([v, h]) =>
