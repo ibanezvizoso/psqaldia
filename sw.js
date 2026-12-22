@@ -1,5 +1,5 @@
 // Cambia este nombre cada vez que quieras forzar la renovación de la caché en los móviles
-const CACHE_NAME = 'psq-v50';
+const CACHE_NAME = 'psq-v51';
 
 // Páginas y recursos que se guardan al instalar la app.
 // IMPORTANTE: usar las URLs "limpias" (sin .html), que son las que se enlazan en la web.
@@ -24,6 +24,8 @@ const ASSETS = [
   '/hipnoticosSwitch.js',
   '/benzodiacepinas',
   '/benzodiacepinas.js',
+  '/abstinencia-alcohol',
+  '/abstinencia.js',
   '/aes',
   '/aes.js',
   '/clozapina',
