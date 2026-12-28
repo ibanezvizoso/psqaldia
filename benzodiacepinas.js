@@ -34,7 +34,7 @@
                     '<b>Comprueba que la dosis resultante no supera la dosis máxima autorizada del fármaco nuevo</b> (ficha técnica), sobre todo con dosis altas o en personas mayores.'
                 ]
             },
-            titulo: 'Conversor de benzodiacepinas', grupoMetodo: 'Método', zDrug: ' (fármaco Z)',
+            titulo: 'Calculadora de equivalencia de benzodiacepinas', grupoMetodo: 'Método', zDrug: ' (fármaco Z)',
             actual: 'Fármaco actual', nuevo: 'Fármaco nuevo', dosis: 'Dosis actual (mg/día)', ej: 'Ej.: 10', swap: 'Intercambiar fármacos',
             cargando: 'Cargando datos…', escribe: 'Escribe la dosis diaria del fármaco actual.', distintos: 'Elige dos fármacos distintos.',
             de: 'de', mgDe: (d, o) => `mg de ${o} ≈ ${d} mg de diazepam.`, con: 'Con', errorCarga: 'No se pudieron cargar los datos. Recarga la página en unos segundos.',
@@ -60,7 +60,7 @@
                     '<b>Check that the resulting dose does not exceed the maximum licensed dose of the new drug</b> (SmPC), especially with high doses or in older people.'
                 ]
             },
-            titulo: 'Benzodiazepine converter', grupoMetodo: 'Method', zDrug: ' (Z-drug)',
+            titulo: 'Benzodiazepine equivalence calculator', grupoMetodo: 'Method', zDrug: ' (Z-drug)',
             actual: 'Current drug', nuevo: 'New drug', dosis: 'Current dose (mg/day)', ej: 'E.g. 10', swap: 'Swap drugs',
             cargando: 'Loading data…', escribe: 'Enter the daily dose of the current drug.', distintos: 'Choose two different drugs.',
             de: 'of', mgDe: (d, o) => `mg of ${o} ≈ ${d} mg of diazepam.`, con: 'With', errorCarga: 'The data could not be loaded. Reload the page in a few seconds.',
@@ -71,14 +71,14 @@
     // Textos fijos de la página /benzodiacepinas (id del elemento → texto)
     const PAGE = {
         es: {
-            'ui-nav': 'Herramientas', 'ui-main-title': 'Conversor de benzodiacepinas', 'ui-main-subtitle': 'Dosis equivalente al cambiar de una benzodiacepina o un fármaco Z a otro.',
+            'ui-nav': 'Herramientas', 'ui-main-title': 'Calculadora de equivalencia de benzodiacepinas', 'ui-main-subtitle': 'Dosis equivalente al cambiar de una benzodiacepina o un fármaco Z a otro.',
             'ui-c1-t': 'Tres fuentes en un clic', 'ui-c1-p': 'Calcula con el Manual de Ashton, la tabla de Inada e Inagaki o las DDD de la OMS, y compara al momento lo que da cada una.',
             'ui-c2-t': 'Ansiolíticos, hipnóticos y fármacos Z', 'ui-c2-p': 'Más de 40 fármacos, de diazepam y lorazepam a lormetazepam o zolpidem. Si la fuente da un rango, el resultado también.',
             'ui-c3-t': 'Ida y vuelta', 'ui-c3-p': 'Obtén la dosis del fármaco nuevo y, con un toque, la conversión inversa para revisar el cambio antes de pautarlo.',
             'ui-volver': 'VOLVER A HERRAMIENTAS'
         },
         en: {
-            'ui-nav': 'Tools', 'ui-main-title': 'Benzodiazepine converter', 'ui-main-subtitle': 'Equivalent dose when switching from one benzodiazepine or Z-drug to another.',
+            'ui-nav': 'Tools', 'ui-main-title': 'Benzodiazepine equivalence calculator', 'ui-main-subtitle': 'Equivalent dose when switching from one benzodiazepine or Z-drug to another.',
             'ui-c1-t': 'Three sources, one click', 'ui-c1-p': 'Calculate with the Ashton Manual, the Inada and Inagaki table or the WHO DDDs, and compare what each one gives at a glance.',
             'ui-c2-t': 'Anxiolytics, hypnotics and Z-drugs', 'ui-c2-p': 'Over 40 drugs, from diazepam and lorazepam to lormetazepam or zolpidem. If the source gives a range, so does the result.',
             'ui-c3-t': 'There and back', 'ui-c3-p': 'Get the dose of the new drug and, with one tap, the reverse conversion to check the switch before prescribing it.',
@@ -112,6 +112,52 @@
 
     // Equivalencia como rango [mín, máx]: dosis × destino / origen, combinando los extremos de ambos rangos
     const convertir = (dosis, o, d, m) => (F[o]?.[m] && F[d]?.[m]) ? [dosis * F[d][m][0] / F[o][m][1], dosis * F[d][m][1] / F[o][m][0]] : null;
+
+    // --- Tabla visible de la página (#bz-tabla) ---
+    // Marcas comercializadas en España, comprobadas en CIMA (AEMPS) en diciembre de 2026
+    const MARCAS = {
+        'Alprazolam': 'Trankimazin', 'Bromazepam': 'Lexatin', 'Clobazam': 'Noiafren', 'Clonazepam': 'Rivotril', 'Clorazepato': 'Tranxilium',
+        'Clordiazepóxido': 'Huberplex', 'Diazepam': 'Valium', 'Flurazepam': 'Dormodor', 'Ketazolam': 'Sedotime', 'Loprazolam': 'Somnovit',
+        'Lorazepam': 'Orfidal', 'Lormetazepam': 'Noctamid, Loramet', 'Triazolam': 'Halcion', 'Zolpidem': 'Stilnox', 'Zopiclona': 'Limovan'
+    };
+    const TABLA = {
+        es: {
+            h: 'Tabla de equivalencia de benzodiacepinas',
+            intro: 'Dosis oral diaria, en mg, aproximadamente equivalente a <b>10 mg de diazepam</b> según cada fuente. Entre paréntesis, una marca comercializada en España.',
+            farmaco: 'Fármaco', inada: 'Inada', ddd: 'DDD (OMS)',
+            nota: 'Inada e Inagaki dan sus valores frente a 5 mg de diazepam; aquí se muestra el doble. La DDD es una unidad para estudios de consumo, no una dosis de equivalencia terapéutica. «—»: la fuente no incluye el fármaco.',
+            resto: n => `Ver otros ${n} fármacos que no figuran en el Manual de Ashton`,
+            ej: 'Equivalencias frecuentes con diazepam', y: 'y', segun: (a, i) => `${a} mg de diazepam según Ashton y ${i} mg según Inada`,
+            aviso: 'Son valores orientativos: las fuentes difieren entre sí y la dosis se ajusta según la respuesta clínica.',
+            mas: 'Para cambiar o retirar un hipnótico, consulta el <a href="/hipnoticos">cambio de hipnóticos</a>. Para retirar una benzodiacepina de forma gradual, la <a href="/deprescripcion">deprescripción hiperbólica</a>.'
+        },
+        en: {
+            h: 'Benzodiazepine equivalence table',
+            intro: 'Daily oral dose, in mg, approximately equivalent to <b>10 mg of diazepam</b> according to each source. In brackets, a brand marketed in Spain.',
+            farmaco: 'Drug', inada: 'Inada', ddd: 'DDD (WHO)',
+            nota: 'Inada and Inagaki give their values against 5 mg of diazepam; twice that value is shown here. The DDD is a unit for drug utilisation studies, not a therapeutic equivalence dose. “—”: drug not included in the source.',
+            resto: n => `Show ${n} more drugs not listed in the Ashton Manual`,
+            ej: 'Common equivalences with diazepam', y: 'and', segun: (a, i) => `${a} mg of diazepam according to Ashton and ${i} mg according to Inada`,
+            aviso: 'These are approximate values: sources differ and the dose should be adjusted to clinical response.',
+            mas: 'To switch or stop a hypnotic, see <a href="/hipnoticos">hypnotic switching</a>. To taper a benzodiazepine gradually, see <a href="/deprescripcion">hyperbolic deprescribing</a>.'
+        }
+    };
+    // Devuelve el HTML de la tabla con los datos cargados. La usa también scripts/generar-tablas.js
+    function tablaHTML() {
+        const t = TABLA[lang], D = F.Diazepam;
+        const celda = (f, m) => f[m] && D[m] ? fmtR(f[m].map(x => x * 10 / D[m][0])) : '—';
+        const conMarca = n => esc(nombre(n)) + (MARCAS[n] ? ` <small>(${MARCAS[n]})</small>` : '');
+        const tabla = lista => `<div class="psq-tabla-caja"><table class="psq-tabla"><thead><tr><th scope="col">${t.farmaco}</th><th scope="col">Ashton</th><th scope="col">${t.inada}</th><th scope="col">${t.ddd}</th></tr></thead><tbody>${
+            lista.map(n => `<tr><th scope="row">${conMarca(n)}</th><td>${celda(F[n], 'ashton')}</td><td>${celda(F[n], 'inada')}</td><td>${celda(F[n], 'ddd')}</td></tr>`).join('')}</tbody></table></div>`;
+        const todos = Object.keys(F).sort((a, b) => nombre(a).localeCompare(nombre(b), lang));
+        const conAshton = todos.filter(n => F[n].ashton), resto = todos.filter(n => !F[n].ashton);
+        const ejemplos = [['Lorazepam', 1], ['Alprazolam', 0.5], ['Clorazepato', 15], ['Bromazepam', 3], ['Lormetazepam', 1]]
+            .filter(([n]) => F[n]?.ashton && F[n]?.inada)
+            .map(([n, d]) => `<li><b>${fmt(d)} mg ${t === TABLA.es ? 'de' : 'of'} ${esc(nombre(n).toLowerCase())}</b>${MARCAS[n] ? ` (${MARCAS[n]})` : ''} ≈ ${t.segun(fmtR(convertir(d, n, 'Diazepam', 'ashton')), fmtR(convertir(d, n, 'Diazepam', 'inada')))}.</li>`);
+        return `<h2>${t.h}</h2><p>${t.intro}</p>${tabla(conAshton)}${resto.length ? `<details><summary>${t.resto(resto.length)}</summary>${tabla(resto)}</details>` : ''}<p class="psq-tabla-nota">${t.nota}</p><h2>${t.ej}</h2><ul>${ejemplos.join('')}</ul><p>${t.aviso} ${t.mas}</p>`;
+    }
+    function pintarTabla() { const s = $('bz-tabla'); if (s && F.Diazepam) s.innerHTML = tablaHTML(); }
+    window.tablaBZ = filas => { cargar(filas); return tablaHTML(); };
 
     function rellenar(sel, elegido, otro) {
         const lista = Object.keys(F).filter(n => F[n][metodo]).sort((a, b) => nombre(a).localeCompare(nombre(b), lang));
@@ -247,6 +293,7 @@
             lang = nuevo;
             try { localStorage.setItem(LS_KEY, lang); } catch (e) { /* sin almacenamiento */ }
             aplicarIdiomaPagina();
+            pintarTabla();
             montar(actual);
         }));
         if (!F.Diazepam) return;
@@ -271,6 +318,7 @@
             const j = await r.json();
             cargar(j.values || []);
             if (!F.Diazepam) throw new Error('sin datos');
+            pintarTabla();
         } catch (e) {
             $('bz-res').innerHTML = `<div class="bz-vacio">${T().errorCarga}</div>`;
             return;

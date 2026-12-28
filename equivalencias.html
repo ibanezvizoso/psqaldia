@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Equivalencias y cambio de antipsicóticos | psq al día</title>
-    <meta name="description" content="Herramienta clínica para switch de antipsicóticos: dosis equivalentes, mínima eficaz, máxima en ficha técnica, y estrategias de switch detalladas.">
+    <title>Calculadora de equivalencia de antipsicóticos y switch | psq al día</title>
+    <meta name="description" content="Dosis equivalentes de antipsicóticos con calculadora y tabla: mínima eficaz, ED95, máxima de ficha técnica y pautas de switch según Maudsley e INTEGRATE.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="psq al día">
-    <meta property="og:title" content="Equivalencias de antipsicóticos y cambio entre ellos">
-    <meta property="og:description" content="Herramienta clínica para switch de antipsicóticos: dosis equivalentes, mínima eficaz, máxima en ficha técnica, y estrategias de switch detalladas.">
+    <meta property="og:title" content="Calculadora de equivalencia de antipsicóticos y switch">
+    <meta property="og:description" content="Dosis equivalentes de antipsicóticos con calculadora y tabla: mínima eficaz, ED95, máxima de ficha técnica y pautas de switch según Maudsley e INTEGRATE.">
     <meta property="og:url" content="https://psqaldia.com/equivalencias">
     <meta property="og:image" content="https://psqaldia.com/og-portada.jpg">
     <meta property="og:image:width" content="1200">
@@ -90,7 +90,7 @@
 
     .info-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
         gap: 1.5rem;
         margin-bottom: 3rem;
     }
@@ -158,7 +158,7 @@
     }
 </style>
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Equivalencias de antipsicóticos y cambio entre ellos","alternateName":"Equivalencias APS","description":"Herramienta clínica para switch de antipsicóticos: dosis equivalentes, mínima eficaz, máxima en ficha técnica, y estrategias de switch detalladas.","url":"https://psqaldia.com/equivalencias","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":"es","isAccessibleForFree":true,"audience":{"@type":"MedicalAudience","audienceType":"Profesionales sanitarios"},"author":{"@type":"Person","name":"Jesús Ibáñez Vizoso","url":"https://psqaldia.com/about","sameAs":["https://orcid.org/0000-0001-9769-6769"]},"publisher":{"@type":"Organization","name":"psq al día","url":"https://psqaldia.com/","logo":"https://psqaldia.com/og-psq.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://psqaldia.com/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://psqaldia.com/herramientas"},{"@type":"ListItem","position":3,"name":"Equivalencias APS","item":"https://psqaldia.com/equivalencias"}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Calculadora de equivalencia de antipsicóticos y switch","alternateName":"Equivalencias APS","description":"Dosis equivalentes de antipsicóticos con calculadora y tabla: mínima eficaz, ED95, máxima de ficha técnica y pautas de switch según Maudsley e INTEGRATE.","url":"https://psqaldia.com/equivalencias","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":"es","isAccessibleForFree":true,"audience":{"@type":"MedicalAudience","audienceType":"Profesionales sanitarios"},"author":{"@type":"Person","name":"Jesús Ibáñez Vizoso","url":"https://psqaldia.com/about","sameAs":["https://orcid.org/0000-0001-9769-6769"]},"publisher":{"@type":"Organization","name":"psq al día","url":"https://psqaldia.com/","logo":"https://psqaldia.com/og-psq.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://psqaldia.com/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://psqaldia.com/herramientas"},{"@type":"ListItem","position":3,"name":"Calculadora de equivalencia de antipsicóticos","item":"https://psqaldia.com/equivalencias"}]}]}</script>
     <link rel="stylesheet" href="/css/psq.css">
     <script src="/js/tema.js"></script>
     <script src="/js/qr.js" defer></script>
@@ -171,8 +171,8 @@
     </nav>
 
     <header class="hero psq-glow">
-        <h1>Equivalencias APS</h1>
-        <p>Herramienta clínica para el switch de antipsicóticos basada en evidencia actualizada.</p>
+        <h1>Calculadora de equivalencia de antipsicóticos</h1>
+        <p>Dosis equivalente y pauta de cambio (switch) entre antipsicóticos, con dosis mínima eficaz, ED95 y dosis máxima.</p>
     </header>
 
     <main class="main-content">
@@ -204,6 +204,13 @@
         </div>
 
         <div id="modalData" class="psq-light-island"></div>
+
+        <!-- Tabla generada con «node scripts/generar-tablas.js» a partir de Data_APS; calculadora.js la repinta con los datos actuales -->
+        <section id="aps-tabla" class="psq-tabla-sec"><!-- TABLA --><h2>Tabla de equivalencia de antipsicóticos</h2>
+<p>Dosis oral, en mg/día, equivalente a <b>10 mg de olanzapina</b> (Maudsley), con las dosis de referencia que usa la calculadora.</p>
+<div class="psq-tabla-caja"><table class="psq-tabla"><thead><tr><th scope="col">Fármaco</th><th scope="col">Dosis equivalente</th><th scope="col">Mínima eficaz</th><th scope="col">ED95</th><th scope="col">Máxima</th></tr></thead><tbody><tr><th scope="row">Haloperidol</th><td><b>4</b></td><td>2</td><td>6,3</td><td>20</td></tr><tr><th scope="row">Risperidona</th><td><b>4</b></td><td>2</td><td>6,3</td><td>16</td></tr><tr><th scope="row">Paliperidona</th><td><b>8</b></td><td>3</td><td>13,4</td><td>12</td></tr><tr><th scope="row">Olanzapina</th><td><b>10</b></td><td>5</td><td>15,2</td><td>20</td></tr><tr><th scope="row">Quetiapina</th><td><b>400</b></td><td>150</td><td>482</td><td>800</td></tr><tr><th scope="row">Aripiprazol</th><td><b>15</b></td><td>10</td><td>11,5</td><td>30</td></tr><tr><th scope="row">Brexpiprazol</th><td><b>2</b></td><td>2</td><td>3,36</td><td>4</td></tr><tr><th scope="row">Cariprazina</th><td><b>1,5</b></td><td>1,5</td><td>7,63</td><td>6</td></tr><tr><th scope="row">Lurasidona</th><td><b>74</b></td><td>37</td><td>147</td><td>148</td></tr><tr><th scope="row">Amisulprida</th><td><b>400</b></td><td>300</td><td>537</td><td>1200</td></tr><tr><th scope="row">Ziprasidona</th><td><b>80</b></td><td>40</td><td>186</td><td>160</td></tr></tbody></table></div>
+<p class="psq-tabla-nota">Mínima eficaz: primer episodio psicótico. ED95: dosis con la que se alcanza el 95 % de la respuesta máxima en el metaanálisis de Leucht et al. (2020). Máxima: ficha técnica. Las equivalencias son orientativas: ajusta la dosis según la respuesta y la tolerabilidad.</p>
+<p>Para cambiar de antidepresivo, consulta el <a href="/adswitch">switch de antidepresivos</a>; para iniciar clozapina, el <a href="/clozapina">calendario de titulación</a>.</p><!-- /TABLA --></section>
 
         <section style="background: var(--surface, #fff); padding: 2rem; border-radius: var(--radius); border: 1px solid var(--border); margin: 4rem auto 0; max-width: 800px;">
             <h2 style="font-size: 1.1rem; margin-top: 0; margin-bottom: 1rem;"><i class="fas fa-book-medical"></i> Bibliografía de Referencia</h2>

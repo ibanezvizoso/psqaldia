@@ -84,11 +84,13 @@ window.iniciarInterfazCalculadora = async function() {
         } catch (e) { console.error(e); }
     }
 
+    pintarTablaAPS();
     renderInterfaz();
 };
 
 window.setLanguage = function(lang) {
     window.currentLang = lang;
+    pintarTablaAPS();
     renderInterfaz();
     if (document.getElementById('res-box').style.display === 'block') {
         ejecutarCalculo(); // Refrescar cálculo con el nuevo idioma
@@ -394,3 +396,28 @@ window.copiarEstrategia = function() {
         }, 2000);
     });
 };
+
+// --- TABLA VISIBLE DE LA PÁGINA /equivalencias (#aps-tabla) ---
+// Recibe las filas de Data_APS y devuelve el HTML. La usa también scripts/generar-tablas.js
+window.tablaAPS = function(filas, lang) {
+    const en = lang === 'en';
+    const n = v => parseFloat(String(v ?? '').replace(',', '.')) || 0;
+    const fmt = x => x ? String(Math.round(x * 100) / 100).replace('.', en ? '.' : ',') : '—';
+    const farmacos = filas.filter(f => (f[0] || '').toString().trim() && n(f[1]));
+    const base = farmacos.find(f => f[0].toString().trim() === 'Olanzapina');
+    if (!base) return '';
+    const cab = en ? ['Drug', 'Equivalent dose', 'Minimum effective', 'ED95', 'Maximum'] : ['Fármaco', 'Dosis equivalente', 'Mínima eficaz', 'ED95', 'Máxima'];
+    return `<h2>${en ? 'Antipsychotic equivalence table' : 'Tabla de equivalencia de antipsicóticos'}</h2>
+<p>${en ? 'Oral dose, in mg/day, equivalent to <b>10 mg of olanzapine</b> (Maudsley), with the reference doses used by the calculator.' : 'Dosis oral, en mg/día, equivalente a <b>10 mg de olanzapina</b> (Maudsley), con las dosis de referencia que usa la calculadora.'}</p>
+<div class="psq-tabla-caja"><table class="psq-tabla"><thead><tr>${cab.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${
+        farmacos.map(f => `<tr><th scope="row">${f[0].toString().trim()}</th><td><b>${fmt(10 * n(f[1]) / n(base[1]))}</b></td><td>${fmt(n(f[4]))}</td><td>${fmt(n(f[2]))}</td><td>${fmt(n(f[3]))}</td></tr>`).join('')}</tbody></table></div>
+<p class="psq-tabla-nota">${en
+        ? 'Minimum effective: first-episode psychosis. ED95: dose producing 95% of the maximum response in the meta-analysis by Leucht et al. (2020). Maximum: Summary of Product Characteristics. Equivalences are approximate: adjust the dose to response and tolerability.'
+        : 'Mínima eficaz: primer episodio psicótico. ED95: dosis con la que se alcanza el 95 % de la respuesta máxima en el metaanálisis de Leucht et al. (2020). Máxima: ficha técnica. Las equivalencias son orientativas: ajusta la dosis según la respuesta y la tolerabilidad.'}</p>
+<p>${en ? 'To switch antidepressants, see <a href="/adswitch">antidepressant switching</a>; to start clozapine, the <a href="/clozapina">titration calendar</a>.' : 'Para cambiar de antidepresivo, consulta el <a href="/adswitch">switch de antidepresivos</a>; para iniciar clozapina, el <a href="/clozapina">calendario de titulación</a>.'}</p>`;
+};
+function pintarTablaAPS() {
+    const s = document.getElementById('aps-tabla');
+    const html = s && window.dbRaw ? window.tablaAPS(window.dbRaw, window.currentLang) : '';
+    if (html) s.innerHTML = html;
+}
