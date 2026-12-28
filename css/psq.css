@@ -432,3 +432,21 @@ body.psq-tool .site-bottom-info img {
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 38'%3E%3Cpath d='M6 28 C8 14 18 4 30 4 C36 4 40 9 39 16 L36 15 C35 11 32 10 29 11 C24 13 22 22 21 28 Z' fill='%23c0392b'/%3E%3Crect x='3' y='26' width='24' height='8' rx='4' fill='%23f8fafc'/%3E%3Ccircle cx='38' cy='18' r='5' fill='%23f8fafc'/%3E%3C/svg%3E") no-repeat center / contain;
     filter: drop-shadow(0 1px 1px rgba(15, 23, 42, .25));
 }
+
+/* ---------- Tablas de equivalencia visibles (/benzodiacepinas y /equivalencias) ---------- */
+.psq-tabla-sec { margin: 2.5rem auto 0; max-width: 800px; color: var(--text-main); line-height: 1.55; }
+.psq-tabla-sec h2 { font-size: 1.3rem; line-height: 1.25; letter-spacing: -.02em; margin: 2rem 0 .6rem; color: var(--text-main); }
+.psq-tabla-sec p { margin: 0 0 1rem; }
+.psq-tabla-sec a { color: var(--brand); }
+.psq-tabla-sec ul { padding-left: 1.2rem; }
+.psq-tabla-sec li { margin-bottom: .45rem; }
+.psq-tabla-sec summary { cursor: pointer; font-weight: 700; color: var(--brand); padding: .8rem 0; }
+.psq-tabla-sec .psq-tabla-nota { margin-top: .9rem; font-size: .84rem; color: var(--text-muted); }
+.psq-tabla-caja { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.psq-tabla { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.psq-tabla th, .psq-tabla td { padding: .6rem .8rem; text-align: right; border-top: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+.psq-tabla thead th { border-top: none; background: var(--surface-2); color: var(--text-muted); font-size: .78rem; line-height: 1.25; vertical-align: bottom; }
+.psq-tabla th:first-child { text-align: left; font-weight: 700; }
+.psq-tabla td { white-space: nowrap; }
+.psq-tabla small { color: var(--text-muted); font-weight: 400; }
+@media (max-width: 600px) { .psq-tabla { font-size: .88rem; } .psq-tabla th, .psq-tabla td { padding: .5rem .5rem; } .psq-tabla small { display: block; } .psq-tabla thead th { font-size: .7rem; } }

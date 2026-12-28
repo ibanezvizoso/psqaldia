@@ -57,6 +57,7 @@
             warnTitle: 'Precauciones para este cambio',
             disclaimer: 'Basado en The Maudsley Prescribing Guidelines (15.ª ed.), las guías de cambio de antidepresivos del SPS (NHS) y las fichas técnicas. Es una propuesta orientativa: ajusta el ritmo a la tolerancia y al perfil clínico del paciente.',
             page: {
+                hero_h: 'Switch de antidepresivos',
                 hero_p: 'Pautas de cambio entre antidepresivos: cambio directo, cambio con lavado o solapamiento cruzado, con reducción y escalada progresivas.',
                 c1_t: 'Pautas personalizadas',
                 c1_p: 'Genera una pauta día a día de cambio directo, con lavado o con solapamiento cruzado (cross-tapering), ajustada a la dosis actual y a la dosis objetivo.',
@@ -84,6 +85,7 @@
             warnTitle: 'Cautions for this switch',
             disclaimer: 'Based on The Maudsley Prescribing Guidelines (15th ed.), the NHS SPS antidepressant switching guidance and the summaries of product characteristics. This is a guide only: adjust the pace to the patient\'s tolerability and clinical profile.',
             page: {
+                hero_h: 'Antidepressant switching',
                 hero_p: 'Antidepressant switching schedules: direct switch, switch with washout or cross-tapering, with gradual tapering and titration.',
                 c1_t: 'Tailored schedules',
                 c1_p: 'Builds a day-by-day schedule for a direct switch, a switch with washout or a cross-taper, adjusted to the current and target doses.',
