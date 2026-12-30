@@ -266,6 +266,7 @@
             .pa-ui { padding: 1.4rem; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: var(--text-main); }
             .pa-sticky { position: sticky; top: 0; background: var(--card, #fff); z-index: 5; padding: 0.6rem 0 0.8rem; border-bottom: 1px solid var(--border); }
             .pa-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 0.9rem; }
+            #modal .pa-head { padding-right: 3rem; } /* hueco para la X de la ventana de la portada */
             .pa-head h2 { font-weight: 800; font-size: 1.1rem; margin: 0; }
             .lang-toggle { display: flex; background: var(--bg-alt, #f0f3f7); border-radius: 0.8rem; padding: 2px; }
             .lang-btn { padding: 4px 10px; border-radius: 0.6rem; border: none; cursor: pointer; font-size: 0.72rem; font-weight: 800; color: var(--text-muted); background: transparent; }
@@ -368,7 +369,7 @@
     function ajustarSticky() {
         const tb = document.querySelector('.psq-topbar');
         const sk = $('pa-sticky');
-        if (sk) sk.style.top = (tb && getComputedStyle(tb).position === 'sticky' ? tb.offsetHeight : 0) + 'px';
+        if (sk) sk.style.top = (tb && !$('modal') && getComputedStyle(tb).position === 'sticky' ? tb.offsetHeight : 0) + 'px';
     }
     window.addEventListener('resize', ajustarSticky);
 
@@ -424,6 +425,15 @@
         render();
     }
 
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
-    else iniciar();
+    // Desde la ventana de la portada: la llama ejecutarAccion() (columna G de «Hoja 1») y empieza en blanco
+    window.openAutoimmuneUI = function () {
+        st.marcados.clear();
+        return iniciar();
+    };
+
+    // En su página propia arranca sola (la portada se reconoce por su ventana #modal)
+    if (!$('modal')) {
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
+        else iniciar();
+    }
 })();
