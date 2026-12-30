@@ -160,6 +160,7 @@
         s.textContent = `
             .cloz-ui { padding: 1.4rem; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: var(--text-main); }
             .cloz-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 1.1rem; }
+            #modal .cloz-head { padding-right: 3rem; } /* hueco para la X de la ventana de la portada */
             .cloz-head h2 { font-weight: 800; font-size: 1.1rem; margin: 0; }
             .lang-toggle { display: flex; background: var(--bg-alt, #f0f3f7); border-radius: 0.8rem; padding: 2px; }
             .lang-btn { padding: 4px 10px; border-radius: 0.6rem; border: none; cursor: pointer; font-size: 0.72rem; font-weight: 800; color: var(--text-muted); background: transparent; }
@@ -326,6 +327,15 @@
         render();
     }
 
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
-    else iniciar();
+    // Desde la ventana de la portada: la llama ejecutarAccion() (columna G de «Hoja 1») y empieza en blanco
+    window.iniciarClozapina = function () {
+        st.generado = false;
+        return iniciar();
+    };
+
+    // En su página propia arranca sola (la portada se reconoce por su ventana #modal)
+    if (!$('modal')) {
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
+        else iniciar();
+    }
 })();
