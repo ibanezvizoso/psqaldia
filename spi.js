@@ -366,11 +366,13 @@ window.generarNarrativaSPI = async function() {
         });
         const data = await res.json();
         const texto = (data.response || '').replace(/\*\*|###|##|\*/g, '').trim();
+        if (!texto) throw new Error(data.error || 'Respuesta vacía');
         iaOutput.textContent = texto;
         iaOutput.className = 'spi-ia-output visible';
         iaFooter.className = 'spi-ia-footer visible';
     } catch (e) {
-        iaOutput.textContent = 'Error al conectar con la IA.';
+        console.error('IA síntomas básicos:', e);
+        iaOutput.textContent = window.ToolSPI.lang === 'en' ? 'The AI is not responding right now. Please try again later.' : 'La IA no responde en este momento. Vuelve a intentarlo más tarde.';
         iaOutput.className = 'spi-ia-output visible loading';
     }
 };
