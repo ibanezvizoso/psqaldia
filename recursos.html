@@ -50,7 +50,7 @@
         .rc-search:focus-within { border-color: var(--brand); }
         #searchInput { flex: 1; min-width: 0; border: none; background: transparent; padding: .55rem 0; font: inherit; font-size: 16px; color: var(--text-main); outline: none; }
         #areaSelect { flex: 0 0 auto; width: 6.2rem; padding: .5rem .6rem; border: 1px solid var(--border); border-radius: .8rem; background: var(--surface-2); color: var(--text-main); font: inherit; font-size: .85rem; font-weight: 600; }
-        .rc-help { flex: none; width: 2.4rem; border: 1px solid var(--border); border-radius: .8rem; background: var(--surface-2); color: var(--brand); cursor: pointer; font-size: .95rem; }
+        .rc-add { flex: none; display: inline-flex; align-items: center; gap: .4rem; padding: 0 .85rem; border: none; border-radius: .8rem; background: var(--btn-bg); color: var(--btn-text); cursor: pointer; font: inherit; font-size: .85rem; font-weight: 700; }
 
         .rc-cats { display: flex; align-items: center; border-bottom: 1px solid var(--border); }
         #category-filters { display: flex; gap: .4rem; overflow-x: auto; padding: .6rem .2rem; flex: 1; scrollbar-width: none; }
@@ -81,16 +81,50 @@
         .leaflet-popup-content b { display: block; font-size: .95rem; margin-bottom: .2rem; }
         .leaflet-popup-content p { margin: .2rem 0; font-size: .8rem; }
 
-        .modal-overlay { display: none; position: fixed; inset: 0; z-index: 3000; align-items: center; justify-content: center; background: rgba(15,23,42,.6); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-        .modal-content { position: relative; width: 90%; max-width: 460px; box-sizing: border-box; padding: 1.8rem; border-radius: 1.25rem; background: var(--surface); color: var(--text-main); box-shadow: var(--shadow-md); }
-        .modal-content h2 { margin: 0 0 .8rem; color: var(--brand); font-size: 1.15rem; }
-        .modal-content p { font-size: .93rem; line-height: 1.6; }
-        .close-modal { position: absolute; top: .8rem; right: .8rem; border: none; background: none; color: var(--text-muted); font-size: 1.2rem; cursor: pointer; }
-        .rc-cta { display: inline-block; margin-top: .6rem; padding: .75rem 1.4rem; border-radius: .9rem; background: var(--btn-bg); color: var(--btn-text); font-weight: 700; text-decoration: none; }
+        .rc-links button { border: none; background: none; padding: 0; font: inherit; color: var(--text-muted); cursor: pointer; }
+        .rc-links button:hover { text-decoration: underline; }
+        .rc-falta { text-align: center; padding: .6rem 0 1rem; font-size: .85rem; color: var(--text-muted); }
+        .rc-falta button { display: inline-flex; margin: .5rem auto 0; padding: .6rem 1rem; }
+
+        /* Panel para aportar o corregir un recurso: ocupa el sitio de la lista y deja el mapa a la vista */
+        [hidden] { display: none !important; }
+        #aportar { flex: 1; min-height: 0; overflow-y: auto; padding: 1rem; }
+        .ap-head { display: flex; align-items: center; gap: .6rem; margin-bottom: .8rem; }
+        .ap-head h2 { margin: 0; font-size: 1.1rem; font-weight: 800; }
+        .ap-volver { border: 1px solid var(--border); border-radius: .7rem; background: var(--surface-2); color: var(--text-main); width: 2.3rem; height: 2.3rem; cursor: pointer; }
+        .ap-campo { margin-bottom: .85rem; }
+        .ap-campo > label, .ap-campo legend { display: block; margin-bottom: .3rem; padding: 0; font-size: .82rem; font-weight: 700; }
+        .ap-campo small { font-weight: 400; color: var(--text-muted); }
+        fieldset.ap-campo { border: none; padding: 0; margin: 0 0 .85rem; min-width: 0; }
+        .ap-campo input[type=text], .ap-campo textarea { width: 100%; box-sizing: border-box; padding: .6rem .75rem; border: 1px solid var(--border); border-radius: .8rem; background: var(--surface-2); color: var(--text-main); font: inherit; font-size: 16px; }
+        .ap-campo input:focus, .ap-campo textarea:focus { outline: none; border-color: var(--brand); }
+        .ap-campo textarea { resize: vertical; min-height: 5.5rem; }
+        .ap-fila { display: flex; gap: .5rem; }
+        .ap-fila input { flex: 1; min-width: 0; }
+        .ap-fila button { flex: none; padding: 0 .9rem; border: 1px solid var(--border); border-radius: .8rem; background: var(--surface-2); color: var(--brand); font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+        .ap-nota { margin: .35rem 0 0; font-size: .78rem; color: var(--text-muted); }
+        .ap-nota.ok { color: var(--brand); font-weight: 700; }
+        .ap-sitios { list-style: none; margin: .4rem 0 0; padding: 0; }
+        .ap-sitios button { width: 100%; text-align: left; padding: .55rem .7rem; margin-bottom: .3rem; border: 1px solid var(--border); border-radius: .7rem; background: var(--surface); color: var(--text-main); font: inherit; font-size: .8rem; cursor: pointer; }
+        .ap-sitios button:hover { border-color: var(--brand); }
+        .ap-cats { display: flex; flex-wrap: wrap; gap: .4rem; }
+        .ap-cats input { position: absolute; opacity: 0; }
+        .ap-cats span { display: inline-block; padding: .35rem .75rem; border: 2px solid transparent; border-radius: 999px; font-size: .78rem; font-weight: 700; color: #1e293b; cursor: pointer; }
+        .ap-cats input:checked + span { border-color: var(--text-main); }
+        .ap-cats input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
+        .ap-miel { position: absolute; left: -9999px; }
+        .ap-enviar { width: 100%; justify-content: center; padding: .8rem; font-size: .95rem; }
+        .ap-enviar:disabled { opacity: .6; cursor: default; }
+        .ap-error { color: #dc2626; font-size: .85rem; font-weight: 700; }
+        .ap-gracias { text-align: center; padding: 1.5rem .5rem; }
+        .ap-gracias i { font-size: 2rem; color: var(--brand); }
+        .ap-gracias .rc-add { padding: .7rem 1.1rem; margin: .3rem; }
 
         @media (max-width: 768px) {
             #sidebar { top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 52%; border-radius: 1.25rem 1.25rem 0 0; }
             .rc-head p { display: none; }
+            .aportando #sidebar { height: 64%; }
+            .aportando .geo-btn, .aportando .leaflet-bottom { display: none; }
             .geo-btn { bottom: calc(52% + 118px); }
             .leaflet-bottom.leaflet-right { bottom: calc(52% + 4px); }
         }
@@ -104,6 +138,7 @@
 
     <div class="rc-app">
         <aside id="sidebar">
+            <div id="aportar" hidden></div>
             <div class="rc-head">
                 <h1>Recursos de salud mental</h1>
                 <p>Área sanitaria de Vigo. Mapa colaborativo con datos públicos.</p>
@@ -111,8 +146,8 @@
                     <label class="rc-search"><i class="fas fa-magnifying-glass" aria-hidden="true"></i>
                         <input type="search" id="searchInput" placeholder="Buscar recurso…" aria-label="Buscar recurso" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
                     </label>
-                    <select id="areaSelect" aria-label="Área"><option value="todas">Área</option></select>
-                    <button type="button" class="rc-help" onclick="toggleModal(true)" aria-label="Cómo añadir recursos" title="Cómo añadir recursos"><i class="fas fa-circle-plus"></i></button>
+                    <select id="areaSelect" aria-label="Área" hidden><option value="todas">Área</option></select>
+                    <button type="button" class="rc-add" onclick="abrirAportar()"><i class="fas fa-plus" aria-hidden="true"></i>Añadir</button>
                 </div>
             </div>
             <div class="rc-cats">
@@ -125,18 +160,6 @@
         </aside>
         <button type="button" class="geo-btn" onclick="geolocalizar()" aria-label="Mi ubicación" title="Mi ubicación"><i class="fas fa-location-crosshairs"></i></button>
         <div id="map" role="region" aria-label="Mapa de recursos"></div>
-    </div>
-
-    <div id="helpModal" class="modal-overlay" onclick="toggleModal(false)">
-        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="helpTitle" onclick="event.stopPropagation()">
-            <button type="button" class="close-modal" onclick="toggleModal(false)" aria-label="Cerrar"><i class="fas fa-xmark"></i></button>
-            <h2 id="helpTitle">¿Cómo añadir recursos?</h2>
-            <p>Este mapa de recursos de salud mental nace con un afán colaborativo.</p>
-            <p>Para añadir recursos de cualquier área, entra en el <b>Google Sheets colaborativo</b> y añade filas nuevas; se trasladarán periódicamente a la hoja conectada con el mapa. Solo se admiten datos públicos. Escribe las coordenadas en el mismo formato: se obtienen haciendo clic derecho sobre el punto en Google Maps; la primera línea del menú son las coordenadas, que puedes copiar y pegar.</p>
-            <div style="text-align:center;">
-                <a class="rc-cta" href="https://docs.google.com/spreadsheets/d/1-xNRrlzqAexXL3uwMi1kBqE4AyWR_CIuZKoLJL7yujA/edit?usp=sharing" target="_blank" rel="noopener">Abrir Google Sheets</a>
-            </div>
-        </div>
     </div>
 
 <script src="/js/vendor/leaflet/leaflet.js"></script>
@@ -159,17 +182,23 @@
     let todosLosRecursos = [];
     let categoriaActiva = 'todas';
 
-    function toggleModal(show) {
-        document.getElementById('helpModal').style.display = show ? 'flex' : 'none';
-    }
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleModal(false); });
-
     function geolocalizar() { map.locate({ setView: true, maxZoom: 15 }); }
     map.on('locationfound', e => {
         L.circle(e.latlng, e.accuracy).addTo(map);
         L.marker(e.latlng).addTo(map).bindPopup('Estás aquí').openPopup();
     });
-    map.on('locationerror', () => alert('No se pudo obtener tu ubicación.'));
+    map.on('locationerror', () => alert('No se pudo obtener tu ubicación. Comprueba que has dado permiso al navegador.'));
+
+    // Márgenes para que el panel (lateral en escritorio, inferior en móvil) no tape los puntos
+    function margenes() {
+        const panel = document.getElementById('sidebar');
+        return matchMedia('(max-width: 768px)').matches
+            ? { paddingTopLeft: [40, 40], paddingBottomRight: [40, panel.offsetHeight + 20] }
+            : { paddingTopLeft: [panel.offsetWidth + 50, 60], paddingBottomRight: [60, 60] };
+    }
+    function irA(lat, lon, zoom = 16) {
+        map.flyToBounds([[lat, lon], [lat, lon]], { ...margenes(), maxZoom: zoom, duration: 1.2 });
+    }
 
     // Color fijo por categoría (el mismo en cada visita), derivado del nombre
     function colorCategoria(cat) {
@@ -207,6 +236,7 @@
 
     function poblarSelectorArea() {
         const areas = [...new Set(todosLosRecursos.map(r => r.area))].sort();
+        areaSelect.hidden = areas.length < 2; // con una sola área no hay nada que elegir
         areaSelect.innerHTML = '<option value="todas">Área</option>' + areas.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join('');
     }
 
@@ -240,7 +270,7 @@
 
     function enlaces(r, mapsUrl) {
         return `${r.telefono ? `<a href="tel:${esc(r.telefono.replace(/\s/g, ''))}"><i class="fas fa-phone"></i>${esc(r.telefono)}</a>` : ''}
-                ${r.web ? `<a href="${esc(r.web)}" target="_blank" rel="noopener"><i class="fas fa-globe"></i>Web</a>` : ''}
+                ${/^https?:\/\//i.test(r.web) ? `<a href="${esc(r.web)}" target="_blank" rel="noopener"><i class="fas fa-globe"></i>Web</a>` : ''}
                 <a href="${mapsUrl}" target="_blank" rel="noopener"><i class="fas fa-route"></i>Cómo llegar</a>`;
     }
 
@@ -256,6 +286,7 @@
 
         if (!filtrados.length) {
             resourceList.innerHTML = '<p class="rc-msg">Sin resultados.</p>';
+            invitarAportar(searchInput.value.trim());
             return;
         }
         const bounds = [];
@@ -266,11 +297,11 @@
             const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;
             const icon = L.divIcon({ className: 'custom-div-icon', html: `<div class="custom-marker" style="background-color:${color}"></div>`, iconSize: [20, 20], iconAnchor: [10, 10] });
             const marker = L.marker([lat, lon], { icon, title: r.nombre }).addTo(markersLayer);
-            marker.bindPopup(`<div style="min-width:170px">
+            marker.bindPopup(() => `<div style="min-width:170px">
                 <span class="badge" style="background:${color}">${esc(r.categoria)}</span>
                 <b>${esc(r.nombre)}</b>
                 <p style="color:#64748b">${esc(r.direccion)}</p>
-                <div class="rc-links">${enlaces(r, mapsUrl)}</div></div>`);
+                <div class="rc-links">${enlaces(r, mapsUrl)}</div></div>`, { autoPan: false });
             bounds.push([lat, lon]);
 
             const item = document.createElement('article');
@@ -280,17 +311,222 @@
                 <h2>${esc(r.nombre)}</h2>
                 ${r.descripcion ? `<p class="rc-desc">${esc(r.descripcion)}</p>` : ''}
                 <p class="rc-dir"><i class="fas fa-location-dot"></i>${esc(r.direccion)}</p>
-                <div class="rc-links">${enlaces(r, mapsUrl)}</div>`;
+                <div class="rc-links">${enlaces(r, mapsUrl)}<button type="button"><i class="fas fa-pen" aria-hidden="true"></i>Corregir</button></div>`;
+            item.querySelector('button').onclick = () => abrirCorregir(r);
             const abrir = e => {
-                if (e.target.closest('a')) return;
-                map.flyTo([lat, lon], 16, { duration: 1.2 });
+                if (e.target.closest('a, button')) return;
+                irA(lat, lon);
                 marker.openPopup();
             };
             item.addEventListener('click', abrir);
             item.addEventListener('keydown', e => { if (e.key === 'Enter') abrir(e); });
             resourceList.appendChild(item);
         });
-        if (bounds.length) map.fitBounds(bounds, { padding: [60, 60], maxZoom: 15 });
+        invitarAportar();
+        if (bounds.length) map.fitBounds(bounds, { ...margenes(), maxZoom: 15 });
+    }
+
+    // ---------- Aportar o corregir un recurso ----------
+    // Dirección de la aplicación web de Google Apps Script que apunta las propuestas (scripts/recursos-propuestas.gs)
+    const ENVIO_URL = '';
+    const CATEGORIAS = ['Psiquiatría', 'Adicciones', 'Comunitaria', 'TEA/DI', 'Familias', 'Vulnerabilidad', 'Otros'];
+    const panelAportar = document.getElementById('aportar');
+    const $ = id => document.getElementById(id);
+    let punto = null, areaPunto = '';
+
+    function invitarAportar(nombre = '') {
+        const div = document.createElement('div');
+        div.className = 'rc-falta';
+        div.innerHTML = '¿Falta algún recurso? Con el nombre y el sitio basta.<br><button type="button" class="rc-add"><i class="fas fa-plus" aria-hidden="true"></i>Añadir recurso</button>';
+        div.querySelector('button').onclick = () => abrirAportar(nombre);
+        resourceList.appendChild(div);
+    }
+
+    function mostrarPanel(html) {
+        cerrarPunto();
+        map.closePopup();
+        panelAportar.innerHTML = html;
+        panelAportar.hidden = false;
+        panelAportar.scrollTop = 0;
+        document.querySelectorAll('.rc-head, .rc-cats, #resource-list, .rc-foot').forEach(e => e.hidden = true);
+        document.body.classList.add('aportando');
+        panelAportar.querySelectorAll('[data-volver]').forEach(b => b.onclick = cerrarAportar);
+    }
+    function cerrarAportar() {
+        cerrarPunto();
+        panelAportar.hidden = true;
+        panelAportar.innerHTML = '';
+        document.querySelectorAll('.rc-head, .rc-cats, #resource-list, .rc-foot').forEach(e => e.hidden = false);
+        document.body.classList.remove('aportando');
+    }
+    function cerrarPunto() { if (punto) punto.remove(); punto = null; areaPunto = ''; }
+    panelAportar.addEventListener('input', () => { if ($('apError')) $('apError').hidden = true; });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panelAportar.hidden) cerrarAportar(); });
+
+    const cabecera = t => `<div class="ap-head"><button type="button" class="ap-volver" data-volver aria-label="Volver a la lista"><i class="fas fa-arrow-left"></i></button><h2>${t}</h2></div>`;
+    const pie = `<input class="ap-miel" type="text" name="apellido2" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="ap-error" id="apError" role="alert" hidden></p>
+        <button type="submit" class="rc-add ap-enviar">Enviar</button>
+        <p class="ap-nota">Solo datos públicos del recurso, nunca de pacientes. Se revisa antes de publicarlo.</p>`;
+
+    function abrirAportar(nombre = '') {
+        mostrarPanel(cabecera('Añadir recurso') + `<form id="apForm" novalidate>
+            <div class="ap-campo"><label for="apNombre">Nombre</label>
+                <input type="text" id="apNombre" maxlength="120" autocomplete="off" value="${esc(nombre)}">
+                <p class="ap-nota" id="apDuplicado" role="status" hidden></p></div>
+            <div class="ap-campo"><label for="apSitio">¿Dónde está?</label>
+                <div class="ap-fila"><input type="text" id="apSitio" maxlength="200" autocomplete="off" placeholder="Calle y número, localidad"><button type="button" id="apBuscar">Buscar</button></div>
+                <ul class="ap-sitios" id="apSitios"></ul>
+                <p class="ap-nota" id="apEstado" role="status">También puedes tocar el punto exacto en el mapa.</p></div>
+            <fieldset class="ap-campo"><legend>Tipo <small>(opcional)</small></legend><div class="ap-cats">
+                ${CATEGORIAS.map(c => `<label><input type="radio" name="apCat" value="${esc(c)}"><span style="background:${colorCategoria(c)}">${esc(c)}</span></label>`).join('')}</div></fieldset>
+            <div class="ap-campo"><label for="apContacto">Teléfono o web <small>(opcional)</small></label>
+                <input type="text" id="apContacto" maxlength="300" autocomplete="off" autocapitalize="off"></div>
+            <div class="ap-campo"><label for="apDesc">Qué ofrece <small>(opcional)</small></label>
+                <input type="text" id="apDesc" maxlength="300" autocomplete="off"></div>
+            ${pie}</form>`);
+        $('apBuscar').onclick = buscarSitio;
+        $('apSitio').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); buscarSitio(); } };
+        $('apNombre').oninput = avisarDuplicado;
+        avisarDuplicado();
+        $('apForm').onsubmit = e => {
+            e.preventDefault();
+            const n = $('apNombre').value.trim(), sitio = $('apSitio').value.trim();
+            if (!n) return fallo('Falta el nombre.', $('apNombre'));
+            if (!sitio && !punto) return fallo('Falta indicar dónde está: una dirección o un punto en el mapa.', $('apSitio'));
+            const { telefono, web } = separarContacto($('apContacto').value);
+            const p = punto && punto.getLatLng();
+            enviar({ tipo: 'nuevo', nombre: n, area: areaPunto, direccion: sitio, telefono, web,
+                coords: p ? `${p.lat.toFixed(6)}, ${p.lng.toFixed(6)}` : '',
+                categoria: (document.querySelector('[name=apCat]:checked') || {}).value || '', descripcion: $('apDesc').value.trim() });
+        };
+        $('apNombre').focus({ preventScroll: true });
+    }
+
+    function abrirCorregir(r) {
+        mostrarPanel(cabecera('Corregir un dato') + `<form id="apForm" novalidate>
+            <p style="margin:0 0 .8rem"><b>${esc(r.nombre)}</b></p>
+            <div class="ap-campo"><label for="apTexto">¿Qué hay que cambiar?</label>
+                <textarea id="apTexto" maxlength="600" placeholder="Por ejemplo: el teléfono nuevo es…, se ha mudado a…, ya no existe"></textarea></div>
+            ${pie}</form>`);
+        $('apForm').onsubmit = e => {
+            e.preventDefault();
+            const t = $('apTexto').value.trim();
+            if (!t) return fallo('Escribe qué hay que cambiar.', $('apTexto'));
+            enviar({ tipo: 'corrección', nombre: r.nombre, area: r.area, comentario: t });
+        };
+        $('apTexto').focus({ preventScroll: true });
+    }
+
+    function avisarDuplicado() {
+        const q = norm($('apNombre').value.trim()), aviso = $('apDuplicado');
+        const ya = q.length > 3 && todosLosRecursos.find(r => norm(r.nombre).includes(q));
+        aviso.hidden = !ya;
+        aviso.textContent = ya ? `Ya está en el mapa: ${ya.nombre.trim()} (${ya.direccion})` : '';
+    }
+
+    // «986 123 456 www.centro.org» → teléfono y web por separado
+    function separarContacto(texto) {
+        let web = (texto.match(/(?:https?:\/\/|www\.)\S+|\b[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}(?:\/\S*)?/i) || [''])[0].replace(/[,;)]+$/, '');
+        const telefono = ((web ? texto.replace(web, ' ') : texto).match(/\+?\d[\d\s.-]{7,}\d/) || [''])[0].replace(/[^\d+]/g, '').replace(/^(\+34|0034)/, '');
+        if (web && !/^https?:\/\//i.test(web)) web = 'https://' + web;
+        return { telefono, web };
+    }
+
+    const pedir = url => fetch(url, { signal: AbortSignal.timeout(8000) }).then(r => r.ok ? r.json() : Promise.reject(new Error(r.status)));
+    const NOMINATIM = 'https://nominatim.openstreetmap.org/';
+    const municipio = a => a.city || a.town || a.municipality || a.village || a.county || '';
+
+    // Solo se consulta al pulsar «Buscar» (Nominatim no permite autocompletar). Nominatim conoce los centros por
+    // su nombre; CartoCiudad (IGN) tiene mejores números de portal.
+    async function buscarSitio() {
+        const q = $('apSitio').value.trim(), lista = $('apSitios'), estado = $('apEstado');
+        if (q.length < 3) return;
+        lista.innerHTML = ''; estado.className = 'ap-nota'; estado.textContent = 'Buscando…';
+        const [osm, ign] = await Promise.allSettled([
+            pedir(`${NOMINATIM}search?format=jsonv2&addressdetails=1&limit=4&countrycodes=es&accept-language=es&q=${encodeURIComponent(q)}`),
+            pedir(`https://www.cartociudad.es/geocoder/api/geocoder/candidates?limit=6&q=${encodeURIComponent(q)}`)]);
+        if (!$('apSitio') || lista !== $('apSitios')) return; // se cerró el formulario mientras buscaba
+        const sitios = [];
+        // CartoCiudad devuelve calles parecidas de otros municipios: solo valen las del municipio que se ha escrito
+        if (ign.status === 'fulfilled') (ign.value || []).filter(c => c.lat && c.type === 'portal' && norm(q).includes(norm(c.muni))).slice(0, 3)
+            .forEach(c => sitios.push({ texto: [c.address, c.postalCode, c.province].filter(Boolean).join(', '), lat: c.lat, lon: c.lng, area: c.muni }));
+        if (osm.status === 'fulfilled') osm.value.forEach(o => sitios.push({ texto: o.display_name.replace(/, España$/, ''), lat: +o.lat, lon: +o.lon, area: municipio(o.address || {}) }));
+        if (!sitios.length) {
+            estado.textContent = 'No lo encuentro. Toca el punto en el mapa o envíalo así: la dirección escrita también vale.';
+            return;
+        }
+        estado.textContent = 'Elige el sitio o toca el punto en el mapa.';
+        sitios.slice(0, 5).forEach(s => {
+            const li = document.createElement('li'), b = document.createElement('button');
+            b.type = 'button'; b.textContent = s.texto;
+            b.onclick = () => { $('apSitio').value = s.texto; situar(s.lat, s.lon, s.area); irA(s.lat, s.lon, 17); };
+            li.appendChild(b); lista.appendChild(li);
+        });
+    }
+
+    function situar(lat, lon, area) {
+        if (punto) punto.setLatLng([lat, lon]);
+        else {
+            punto = L.marker([lat, lon], { draggable: true, zIndexOffset: 1000, title: 'Arrastra para ajustar' }).addTo(map);
+            punto.on('dragend', () => { const p = punto.getLatLng(); areaPunto = areaDe(p.lat, p.lng, areaPunto); });
+        }
+        areaPunto = areaDe(lat, lon, area);
+        $('apSitios').innerHTML = '';
+        $('apEstado').className = 'ap-nota ok';
+        $('apEstado').textContent = 'Situado. Si no es exacto, arrastra el punto en el mapa.';
+    }
+
+    // Área: la del recurso más próximo si está a menos de 5 km; si no, el municipio. Se revisa antes de publicar.
+    function areaDe(lat, lon, municipio) {
+        let mejor = null, d = 5000;
+        todosLosRecursos.forEach(r => {
+            const [a, b] = r.coords.split(',').map(Number), m = map.distance([lat, lon], [a, b]);
+            if (m < d) { d = m; mejor = r.area; }
+        });
+        return mejor || municipio || '';
+    }
+
+    map.on('click', async e => {
+        if (!$('apSitio')) return;
+        const { lat, lng } = e.latlng;
+        situar(lat, lng, '');
+        const campo = $('apSitio'), marca = punto;
+        try {
+            const o = await pedir(`${NOMINATIM}reverse?format=jsonv2&accept-language=es&lat=${lat}&lon=${lng}`);
+            if (punto !== marca || !marca.getLatLng().equals(e.latlng)) return;
+            areaPunto = areaDe(lat, lng, municipio(o.address || {}));
+            if (!campo.value.trim() && o.display_name) campo.value = o.display_name.replace(/, España$/, '').slice(0, 200);
+        } catch { /* sin dirección no pasa nada: el punto ya está puesto */ }
+    });
+
+    function fallo(texto, campo) {
+        const e = $('apError');
+        e.textContent = texto; e.hidden = false;
+        if (campo) campo.focus();
+    }
+
+    async function enviar(datos) {
+        const form = $('apForm'), boton = form.querySelector('[type=submit]');
+        $('apError').hidden = true;
+        boton.disabled = true; boton.textContent = 'Enviando…';
+        try {
+            // text/plain evita la consulta previa (preflight), que Apps Script no responde
+            const res = await fetch(ENVIO_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ ...datos, trampa: form.apellido2.value }), signal: AbortSignal.timeout(20000) });
+            if (!(await res.json()).ok) throw new Error('rechazado');
+            if (form !== $('apForm')) return;
+            const nuevo = datos.tipo === 'nuevo';
+            mostrarPanel(`<div class="ap-gracias" role="status"><i class="fas fa-circle-check" aria-hidden="true"></i><h2>Recibido, gracias</h2>
+                <p>${nuevo ? 'Aparecerá en el mapa en cuanto se revise.' : 'Se revisará y se corregirá en el mapa.'}</p>
+                ${nuevo ? '<button type="button" class="rc-add" id="apOtro">Añadir otro</button>' : ''}
+                <button type="button" class="rc-add" data-volver>Volver al mapa</button></div>`);
+            if (nuevo) $('apOtro').onclick = () => abrirAportar();
+        } catch {
+            if (form !== $('apForm')) return;
+            boton.disabled = false; boton.textContent = 'Enviar';
+            fallo('No se ha podido enviar. Lo que has escrito sigue aquí: prueba otra vez en un momento.');
+        }
     }
 
     areaSelect.onchange = actualizarVista;
