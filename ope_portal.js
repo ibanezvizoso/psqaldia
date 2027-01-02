@@ -37,7 +37,7 @@ window.OPE = {
             .replace(/\^\{([^}]*)\}|\^(\S)/g, (_, a, b) => '<sup>' + (a || b) + '</sup>')
             .replace(/\s+/g, ' ').trim());
     },
-    // Algunas pestañas traen la letra dentro del texto («A) …»): se quita donde la página ya la escribe
+    // Algunas pestañas traen la letra dentro del texto («A) …»): se quita, porque la página la escribe siempre
     sinLetra(opciones) {
         const re = /^([A-D])[).]\s*/;
         const todas = opciones.every((o, i) => !o || (re.exec(o) || [])[1] === 'ABCD'[i]);
@@ -368,13 +368,14 @@ function opeBloque(p, i) {
     const reserva = opeReserva(i), convocatoria = !!opeBases();
     const meta = [reserva ? `Reserva ${reserva}` : (convocatoria ? '' : `${i + 1} de ${opeEstado.preguntas.length}`),
         cerrada ? `<span class="ope-sello">${{ acierto: 'Acierto', error: 'Error', anulada: 'Anulada', blanco: 'En blanco' }[res]}</span>` : ''].filter(Boolean).join(' ');
+    const textos = OPE.sinLetra(p.opciones);
     const opciones = ['A', 'B', 'C', 'D'].map((letra, k) => {
-        if (!p.opciones[k]) return '';
+        if (!textos[k]) return '';
         const ok = visto && !OPE.anulada(p) && letra === p.correcta, mia = cerrada && letra === r;
         const marca = ok ? (mia ? 'Tu respuesta, correcta' : 'Correcta') : (mia ? 'Tu respuesta' : '');
         return `<label class="ope-op${ok ? ' ok' : ''}${mia && !ok ? (res === 'anulada' ? ' mia' : ' mal') : ''}">
             <input type="radio" name="preg-${i}" value="${letra}"${r === letra ? ' checked' : ''}${cerrada ? ' disabled' : ''} onchange="opeResponder(${i}, '${letra}')">
-            <span>${p.opciones[k]}${marca ? `<small>${marca}</small>` : ''}</span></label>`;
+            <b>${letra})</b><span>${textos[k]}${marca ? `<small>${marca}</small>` : ''}</span></label>`;
     }).join('');
     return `<section class="ope-bloque ${res}" id="bloque-${i}">
         ${meta ? `<p class="ope-meta">${meta}</p>` : ''}
