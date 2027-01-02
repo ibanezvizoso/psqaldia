@@ -7,6 +7,12 @@
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 
+# Mapa de recursos: el botón «Mi ubicación» necesita permiso de geolocalización.
+# Primero se quita la cabecera general (!) porque, si no, Cloudflare juntaría las dos.
+/recursos
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(), geolocation=(self), payment=(), usb=()
+
 # Aviso legal: fragmento que se abre dentro de la portada, fuera de Google
 /legal.html
   X-Robots-Tag: noindex
