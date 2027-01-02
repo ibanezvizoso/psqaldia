@@ -108,29 +108,6 @@
             filter: grayscale(100%);
         }
 
-        /* === MODAL EXAMEN (Adaptado para ope_portal.js) === */
-        #modal { 
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
-            background: rgba(0,0,0,0.8); display: none; justify-content: center; align-items: center; z-index: 1000; 
-        }
-        
-        .modal-content { 
-            background: var(--white); width: 95%; max-width: 800px; max-height: 90vh; 
-            border-radius: 12px; display: flex; flex-direction: column; overflow-y: auto; position: relative;
-        }
-
-        /* Contenedor del cronómetro */
-        #cronometro-container {
-            display: none; background: var(--accent-color); color: white; font-family: monospace; 
-            font-size: 1.2rem; padding: 10px 20px; text-align: center; font-weight: bold;
-            position: sticky; top: 0; z-index: 1001; box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-        }
-
-        .btn-cerrar-modal {
-            position: absolute; top: 15px; right: 20px; background: none; border: none; 
-            font-size: 24px; color: #888; cursor: pointer; z-index: 1002;
-        }
-        .btn-cerrar-modal:hover { color: #333; }
         .back-link { 
             display: inline-block;
             margin-bottom: 1rem;
@@ -164,11 +141,6 @@
         }
         .feature-card h3 { margin: 0 0 .4rem; font-size: 1.05rem; font-weight: 800; color: var(--text-main); }
         .feature-card p { margin: 0; font-size: .92rem; color: var(--text-muted); line-height: 1.5; }
-        /* Botones del examen (los genera ope_portal.js) */
-        .btn-primary { background: var(--btn-bg); color: var(--btn-text); box-shadow: 0 8px 20px -10px rgba(37, 96, 149, .7); }
-        .btn-primary:hover { background: var(--brand-strong); }
-        #cronometro-container { background: var(--brand-grad); }
-        .btn-cerrar-modal { color: var(--text-muted); }
         @media (max-width: 600px) { .features { grid-template-columns: 1fr 1fr; } .feature-card { padding: 1.1rem; } }
         @media (max-width: 380px) { .features { grid-template-columns: 1fr; } }
     </style>
@@ -183,17 +155,16 @@
     <header class="psq-hero psq-glow">
         <h1>Simulador de Exámenes OPE SERGAS de medicina</h1>
         <p>Practica con el histórico de exámenes oficiales.</p>
-        <button class="psq-btn" onclick="abrirPortalExamenes()"> 
-            <i class="fas fa-play"></i> Seleccionar especialidad
-        </button>
+        <a class="psq-btn" href="#especialidades"><i class="fas fa-play" aria-hidden="true"></i> Elegir especialidad</a>
     </header>
 
     <div class="container">
+        <section class="ope-pendientes" hidden></section>
         <div class="features">
             <div class="feature-card">
                 <i class="fas fa-stopwatch"></i>
                 <h3>Control de Tiempo</h3>
-                <p>Cronómetro integrado para que entrenes tu ritmo de respuesta.</p>
+                <p>Cronómetro o cuenta atrás con el tiempo oficial del ejercicio.</p>
             </div>
             <div class="feature-card">
                 <i class="fas fa-lightbulb"></i>
@@ -203,40 +174,40 @@
             <div class="feature-card">
                 <i class="fas fa-chart-pie"></i>
                 <h3>Análisis de Fallos</h3>
-                <p>Recuento de aciertos al finalizar y opción de repetir solo las preguntas que has fallado.</p>
+                <p>Nota con la penalización del SERGAS y repaso de las preguntas falladas.</p>
             </div>
             <div class="feature-card">
                 <i class="fas fa-mobile-alt"></i>
                 <h3>Modo Móvil</h3>
-                <p>Interfaz optimizada para hacer test cómodamente desde cualquier lugar.</p>
+                <p>A pantalla completa y con guardado: sigue el examen donde lo dejaste.</p>
             </div>
         </div>
         <!-- OPE:ESPECIALIDADES -->
-        <section class="ope-indice">
+        <section class="ope-indice" id="especialidades">
             <h2>Exámenes por especialidad</h2>
             <ul>
-                <li class="ope-comun"><a href="/opesergas/parte-comun"><b>Parte Común</b><span>2022 · 2020</span></a></li>
-                <li><a href="/opesergas/anestesia"><b>Anestesia</b><span>2022 · 2020</span></a></li>
-                <li><a href="/opesergas/aparato-digestivo"><b>Aparato Digestivo</b><span>2022 · 2020</span></a></li>
-                <li><a href="/opesergas/cardiologia"><b>Cardiología</b><span>2022 · 2020</span></a></li>
-                <li><a href="/opesergas/cirugia-general"><b>Cirugía General</b><span>2022 · 2020</span></a></li>
-                <li><a href="/opesergas/endocrinologia"><b>Endocrinología</b><span>2022 · 2020</span></a></li>
-                <li><a href="/opesergas/geriatria"><b>Geriatría</b><span>2022</span></a></li>
-                <li><a href="/opesergas/ginecologia"><b>Ginecología</b><span>2020</span></a></li>
-                <li><a href="/opesergas/hematologia"><b>Hematología</b><span>2022 · 2020</span></a></li>
-                <li><a href="/opesergas/medicina-de-familia"><b>Medicina de Familia</b><span>2021-2023 · 2019</span></a></li>
-                <li><a href="/opesergas/medicina-intensiva"><b>Medicina Intensiva</b><span>2022 · 2020</span></a></li>
-                <li><a href="/opesergas/medicina-interna"><b>Medicina Interna</b><span>2022 · 2020</span></a></li>
-                <li><a href="/opesergas/neumologia"><b>Neumología</b><span>2022 · 2020</span></a></li>
-                <li><a href="/opesergas/neurofisiologia-clinica"><b>Neurofisiología Clínica</b><span>2020</span></a></li>
-                <li><a href="/opesergas/neurologia"><b>Neurología</b><span>2022 · 2020</span></a></li>
-                <li><a href="/opesergas/pediatria"><b>Pediatría</b><span>2022 · 2020</span></a></li>
-                <li><a href="/opesergas/psicologia-clinica"><b>Psicología Clínica</b><span>2022 · 2020</span></a></li>
-                <li><a href="/opesergas/psiquiatria"><b>Psiquiatría</b><span>2022 · 2020</span></a></li>
-                <li><a href="/opesergas/reumatologia"><b>Reumatología</b><span>2022 · 2020</span></a></li>
-                <li><a href="/opesergas/traumatologia"><b>Traumatología</b><span>2020</span></a></li>
-                <li><a href="/opesergas/urgencias-hospitalarias"><b>Urgencias Hospitalarias</b><span>2020</span></a></li>
-                <li><a href="/opesergas/urologia"><b>Urología</b><span>2022 · 2020</span></a></li>
+                <li class="ope-comun" style="--esp:#b45309"><a href="/opesergas/parte-comun"><i class="fas fa-gavel" aria-hidden="true"></i><span><b>Parte Común</b><small>2022 · 2020</small></span></a></li>
+                <li style="--esp:#0f766e"><a href="/opesergas/anestesia"><i class="fas fa-syringe" aria-hidden="true"></i><span><b>Anestesia</b><small>2022 · 2020</small></span></a></li>
+                <li style="--esp:#b45309"><a href="/opesergas/aparato-digestivo"><i class="fas fa-bacteria" aria-hidden="true"></i><span><b>Aparato Digestivo</b><small>2022 · 2020</small></span></a></li>
+                <li style="--esp:#b91c1c"><a href="/opesergas/cardiologia"><i class="fas fa-heart-pulse" aria-hidden="true"></i><span><b>Cardiología</b><small>2022 · 2020</small></span></a></li>
+                <li style="--esp:#475569"><a href="/opesergas/cirugia-general"><i class="fas fa-scissors" aria-hidden="true"></i><span><b>Cirugía General</b><small>2022 · 2020</small></span></a></li>
+                <li style="--esp:#8a6100"><a href="/opesergas/endocrinologia"><i class="fas fa-vial" aria-hidden="true"></i><span><b>Endocrinología</b><small>2022 · 2020</small></span></a></li>
+                <li style="--esp:#a16207"><a href="/opesergas/geriatria"><i class="fas fa-person-cane" aria-hidden="true"></i><span><b>Geriatría</b><small>2022</small></span></a></li>
+                <li style="--esp:#db2777"><a href="/opesergas/ginecologia"><i class="fas fa-female" aria-hidden="true"></i><span><b>Ginecología</b><small>2020</small></span></a></li>
+                <li style="--esp:#991b1b"><a href="/opesergas/hematologia"><i class="fas fa-droplet" aria-hidden="true"></i><span><b>Hematología</b><small>2022 · 2020</small></span></a></li>
+                <li style="--esp:#047857"><a href="/opesergas/medicina-de-familia"><i class="fas fa-user-doctor" aria-hidden="true"></i><span><b>Medicina de Familia</b><small>2021-2023 · 2019</small></span></a></li>
+                <li style="--esp:#be123c"><a href="/opesergas/medicina-intensiva"><i class="fas fa-bed-pulse" aria-hidden="true"></i><span><b>Medicina Intensiva</b><small>2022 · 2020</small></span></a></li>
+                <li style="--esp:#7c3aed"><a href="/opesergas/medicina-interna"><i class="fas fa-stethoscope" aria-hidden="true"></i><span><b>Medicina Interna</b><small>2022 · 2020</small></span></a></li>
+                <li style="--esp:#0e7490"><a href="/opesergas/neumologia"><i class="fas fa-lungs" aria-hidden="true"></i><span><b>Neumología</b><small>2022 · 2020</small></span></a></li>
+                <li style="--esp:#1d4ed8"><a href="/opesergas/neurofisiologia-clinica"><i class="fas fa-chart-line" aria-hidden="true"></i><span><b>Neurofisiología Clínica</b><small>2020</small></span></a></li>
+                <li style="--esp:#6d28d9"><a href="/opesergas/neurologia"><i class="fas fa-wave-square" aria-hidden="true"></i><span><b>Neurología</b><small>2022 · 2020</small></span></a></li>
+                <li style="--esp:#dc2626"><a href="/opesergas/pediatria"><i class="fas fa-baby" aria-hidden="true"></i><span><b>Pediatría</b><small>2022 · 2020</small></span></a></li>
+                <li style="--esp:#115e59"><a href="/opesergas/psicologia-clinica"><i class="fas fa-comments" aria-hidden="true"></i><span><b>Psicología Clínica</b><small>2022 · 2020</small></span></a></li>
+                <li style="--esp:#4338ca"><a href="/opesergas/psiquiatria"><i class="fas fa-brain" aria-hidden="true"></i><span><b>Psiquiatría</b><small>2022 · 2020</small></span></a></li>
+                <li style="--esp:#9333ea"><a href="/opesergas/reumatologia"><i class="fas fa-hand-dots" aria-hidden="true"></i><span><b>Reumatología</b><small>2022 · 2020</small></span></a></li>
+                <li style="--esp:#0369a1"><a href="/opesergas/traumatologia"><i class="fas fa-bone" aria-hidden="true"></i><span><b>Traumatología</b><small>2020</small></span></a></li>
+                <li style="--esp:#b81c1c"><a href="/opesergas/urgencias-hospitalarias"><i class="fas fa-ambulance" aria-hidden="true"></i><span><b>Urgencias Hospitalarias</b><small>2020</small></span></a></li>
+                <li style="--esp:#075985"><a href="/opesergas/urologia"><i class="fas fa-microscope" aria-hidden="true"></i><span><b>Urología</b><small>2022 · 2020</small></span></a></li>
             </ul>
         </section>
         <!-- /OPE:ESPECIALIDADES -->
@@ -246,18 +217,6 @@
         <a href="/"><i class="fas fa-home"></i> Volver al inicio</a>
         <div style="margin-top:1rem;"><img src="/icon-192.png" alt=""><span>&copy; 2026 PSQ AL DÍA · Portal OPE</span></div>
     </footer>
-
-    <div id="modal">
-        <div class="modal-content psq-light-island">
-            <button class="btn-cerrar-modal" onclick="cerrarPortal()">✕</button>
-            
-            <div id="cronometro-container">
-                <i class="fas fa-clock"></i> <span id="cronometro">00:00:00</span>
-            </div>
-            
-            <div id="modalData"></div>
-        </div>
-    </div>
 
     <script src="/ope_portal.js"></script>
     <script src="/js/ope-pagina.js"></script>

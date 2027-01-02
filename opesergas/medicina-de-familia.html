@@ -39,7 +39,7 @@
     <header class="psq-hero psq-glow">
         <p class="ope-miga"><a href="/opesergas">Portal OPE</a> › Medicina de Familia</p>
         <h1>OPE SERGAS de Medicina de Familia</h1>
-        <p>Exámenes oficiales de 2021-2023 y 2019 con la plantilla de respuestas definitiva. Haz el examen con corrección automática y repaso de fallos, o lee todas las preguntas con su respuesta más abajo.</p>
+        <p>Exámenes oficiales de 2021-2023 y 2019 con la plantilla de respuestas definitiva. Haz el examen con cronómetro, nota según las reglas del SERGAS y repaso de fallos, o lee todas las preguntas con su respuesta más abajo.</p>
         <div class="ope-botones">
             <button class="psq-btn" onclick="opeIniciar('mf','2021-2023')"><i class="fas fa-play"></i> Examen 2021-2023</button>
             <button class="psq-btn" onclick="opeIniciar('mf','2019')"><i class="fas fa-play"></i> Examen 2019</button>
@@ -48,6 +48,7 @@
     </header>
 
     <main class="container ope-main">
+        <section class="ope-pendientes" data-esp="mf" hidden></section>
         <section class="ope-conv" id="convocatoria-2021-2023">
             <div class="ope-conv-head">
                 <h2>Examen de Medicina de Familia · convocatoria 2021-2023</h2>
@@ -90,14 +91,6 @@
     <footer class="psq-footer">
         <a href="/opesergas"><i class="fas fa-arrow-left"></i> Volver al Portal OPE</a>
     </footer>
-
-    <div id="modal">
-        <div class="modal-content psq-light-island">
-            <button class="btn-cerrar-modal" onclick="cerrarPortal()" aria-label="Cerrar">✕</button>
-            <div id="cronometro-container"><i class="fas fa-clock"></i> <span id="cronometro">00:00:00</span></div>
-            <div id="modalData"></div>
-        </div>
-    </div>
 
     <script src="/ope_portal.js"></script>
     <script src="/js/ope-pagina.js"></script>
