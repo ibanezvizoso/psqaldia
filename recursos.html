@@ -83,6 +83,7 @@
 
         .rc-links button { border: none; background: none; padding: 0; font: inherit; color: var(--text-muted); cursor: pointer; }
         .rc-links button:hover { text-decoration: underline; }
+        .rc-gente { margin: .35rem 0 0; font-size: .75rem; color: var(--text-muted); }
         .rc-falta { text-align: center; padding: .6rem 0 1rem; font-size: .85rem; color: var(--text-muted); }
         .rc-falta button { display: inline-flex; margin: .5rem auto 0; padding: .6rem 1rem; }
 
@@ -207,10 +208,16 @@
         return `hsl(${h}, 75%, 86%)`;
     }
 
+    // La API se llama en pages.dev porque el Worker de psqaldia.com no deja pasar rutas que no conoce
+    const API_URL = (/(^|\.)psqaldia\.com$/.test(location.hostname) ? 'https://psqaldia.pages.dev' : '') + '/api/recursos';
+    const deLaGente = r => ({ ...r, id: 'g' + r.id, gente: r.id, coords: `${r.lat}, ${r.lon}` });
+
     async function cargarDatos() {
         try {
-            const res = await fetch('/?sheet=Recursos');
-            const data = await res.json();
+            // Los de la hoja y los que añade la gente; si estos fallan, el mapa funciona igual con los primeros
+            const [data, gente] = await Promise.all([
+                fetch('/?sheet=Recursos').then(r => r.json()),
+                fetch(API_URL, { signal: AbortSignal.timeout(6000) }).then(r => r.ok ? r.json() : null).catch(() => null)]);
             if (!data.values) throw new Error('sin datos');
             todosLosRecursos = data.values.map((row, index) => {
                 if (row[0] === 'Nombre' || !row[5]) return null;
@@ -225,7 +232,7 @@
                     categoria: row[6] || 'General',
                     descripcion: row[7] || ''
                 };
-            }).filter(Boolean);
+            }).filter(Boolean).concat((gente?.recursos || []).map(deLaGente));
             poblarSelectorArea();
             poblarFiltrosCategoria();
             actualizarVista();
@@ -301,8 +308,10 @@
                 <span class="badge" style="background:${color}">${esc(r.categoria)}</span>
                 <b>${esc(r.nombre)}</b>
                 <p style="color:#64748b">${esc(r.direccion)}</p>
+                ${r.gente ? '<p style="color:#64748b"><i>Añadido por un usuario, sin verificar</i></p>' : ''}
                 <div class="rc-links">${enlaces(r, mapsUrl)}</div></div>`, { autoPan: false });
-            bounds.push([lat, lon]);
+            // Sin filtros, el encuadre inicial es el de la hoja: un recurso lejano no aleja el mapa a todos
+            if (!r.gente || q || areaFiltro !== 'todas' || categoriaActiva !== 'todas') bounds.push([lat, lon]);
 
             const item = document.createElement('article');
             item.className = 'recurso-item';
@@ -311,8 +320,9 @@
                 <h2>${esc(r.nombre)}</h2>
                 ${r.descripcion ? `<p class="rc-desc">${esc(r.descripcion)}</p>` : ''}
                 <p class="rc-dir"><i class="fas fa-location-dot"></i>${esc(r.direccion)}</p>
-                <div class="rc-links">${enlaces(r, mapsUrl)}<button type="button"><i class="fas fa-pen" aria-hidden="true"></i>Corregir</button></div>`;
-            item.querySelector('button').onclick = () => abrirCorregir(r);
+                ${r.gente ? '<p class="rc-gente">Añadido por un usuario, sin verificar</p>' : ''}
+                <div class="rc-links">${enlaces(r, mapsUrl)}<button type="button"><i class="fas fa-pen" aria-hidden="true"></i>${r.gente ? 'Está mal' : 'Corregir'}</button></div>`;
+            item.querySelector('button').onclick = () => r.gente ? abrirAviso(r) : abrirCorregir(r);
             const abrir = e => {
                 if (e.target.closest('a, button')) return;
                 irA(lat, lon);
@@ -327,7 +337,9 @@
     }
 
     // ---------- Aportar o corregir un recurso ----------
-    // Las propuestas llegan al formulario de Google «Sugiere contenidos para PSQ al día», el mismo del menú.
+    // Un recurso nuevo se publica al momento (functions/api/recursos.js). Las correcciones de los de la hoja no se
+    // aplican solas, para que nadie pueda cambiar el teléfono de un centro: llegan al formulario de Google
+    // «Sugiere contenidos para PSQ al día», el mismo del menú.
     // Si cambian sus preguntas, hay que actualizar estos identificadores.
     const ENVIO_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeKclY9g2Y0IQLds8RleBovXur050mTUZm7olZgFpY0puyDkA/formResponse';
     const CAMPO_TEXTO = 'entry.1220097013', CAMPO_QUIEN = 'entry.61451523';
@@ -366,10 +378,10 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panelAportar.hidden) cerrarAportar(); });
 
     const cabecera = t => `<div class="ap-head"><button type="button" class="ap-volver" data-volver aria-label="Volver a la lista"><i class="fas fa-arrow-left"></i></button><h2>${t}</h2></div>`;
-    const pie = `<input class="ap-miel" type="text" name="apellido2" tabindex="-1" autocomplete="off" aria-hidden="true">
+    const pie = (boton, nota) => `<input class="ap-miel" type="text" name="apellido2" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="ap-error" id="apError" role="alert" hidden></p>
-        <button type="submit" class="rc-add ap-enviar">Enviar</button>
-        <p class="ap-nota">Solo datos públicos del recurso, nunca de pacientes. Se revisa antes de publicarlo.</p>`;
+        <button type="submit" class="rc-add ap-enviar">${boton}</button>
+        <p class="ap-nota">${nota}</p>`;
 
     function abrirAportar(nombre = '') {
         mostrarPanel(cabecera('Añadir recurso') + `<form id="apForm" novalidate>
@@ -386,7 +398,7 @@
                 <input type="text" id="apContacto" maxlength="300" autocomplete="off" autocapitalize="off"></div>
             <div class="ap-campo"><label for="apDesc">Qué ofrece <small>(opcional)</small></label>
                 <input type="text" id="apDesc" maxlength="300" autocomplete="off"></div>
-            ${pie}</form>`);
+            ${pie('Publicar en el mapa', 'Aparece al momento para todo el mundo. Solo datos públicos del recurso, nunca de pacientes.')}</form>`);
         $('apBuscar').onclick = buscarSitio;
         $('apSitio').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); buscarSitio(); } };
         $('apNombre').oninput = avisarDuplicado;
@@ -395,11 +407,14 @@
             e.preventDefault();
             const n = $('apNombre').value.trim(), sitio = $('apSitio').value.trim();
             if (!n) return fallo('Falta el nombre.', $('apNombre'));
-            if (!sitio && !punto) return fallo('Falta indicar dónde está: una dirección o un punto en el mapa.', $('apSitio'));
+            if (!punto) {
+                if (sitio) buscarSitio();
+                return fallo(sitio ? 'Elige el sitio en la lista o toca el punto en el mapa.' : 'Falta indicar dónde está.', $('apSitio'));
+            }
             const { telefono, web } = separarContacto($('apContacto').value);
-            const p = punto && punto.getLatLng();
+            const p = punto.getLatLng();
             enviar({ tipo: 'nuevo', nombre: n, area: areaPunto, direccion: sitio, telefono, web,
-                coords: p ? `${p.lat.toFixed(6)}, ${p.lng.toFixed(6)}` : '',
+                lat: +p.lat.toFixed(6), lon: +p.lng.toFixed(6),
                 categoria: (document.querySelector('[name=apCat]:checked') || {}).value || '', descripcion: $('apDesc').value.trim() });
         };
         $('apNombre').focus({ preventScroll: true });
@@ -410,7 +425,7 @@
             <p style="margin:0 0 .8rem"><b>${esc(r.nombre)}</b></p>
             <div class="ap-campo"><label for="apTexto">¿Qué hay que cambiar?</label>
                 <textarea id="apTexto" maxlength="600" placeholder="Por ejemplo: el teléfono nuevo es…, se ha mudado a…, ya no existe"></textarea></div>
-            ${pie}</form>`);
+            ${pie('Enviar', 'Se revisa antes de cambiarlo. Nunca datos de pacientes.')}</form>`);
         $('apForm').onsubmit = e => {
             e.preventDefault();
             const t = $('apTexto').value.trim();
@@ -418,6 +433,14 @@
             enviar({ tipo: 'corrección', nombre: r.nombre, area: r.area, comentario: t });
         };
         $('apTexto').focus({ preventScroll: true });
+    }
+
+    function abrirAviso(r) {
+        mostrarPanel(cabecera('Este recurso está mal') + `<form id="apForm" novalidate>
+            <p style="margin:0 0 .8rem"><b>${esc(r.nombre)}</b></p>
+            <p style="font-size:.9rem">Avisa si los datos son erróneos o el recurso ya no existe. Con el aviso de dos personas deja de mostrarse. Si tienes los datos buenos, puedes añadirlo después.</p>
+            ${pie('Avisar', '')}</form>`);
+        $('apForm').onsubmit = e => { e.preventDefault(); enviar({ tipo: 'aviso', id: r.gente }); };
     }
 
     function avisarDuplicado() {
@@ -455,7 +478,7 @@
             .forEach(c => sitios.push({ texto: [c.address, c.postalCode, c.province].filter(Boolean).join(', '), lat: c.lat, lon: c.lng, area: c.muni }));
         if (osm.status === 'fulfilled') osm.value.forEach(o => sitios.push({ texto: o.display_name.replace(/, España$/, ''), lat: +o.lat, lon: +o.lon, area: municipio(o.address || {}) }));
         if (!sitios.length) {
-            estado.textContent = 'No lo encuentro. Toca el punto en el mapa o envíalo así: la dirección escrita también vale.';
+            estado.textContent = 'No lo encuentro. Prueba con calle y localidad, o toca el punto en el mapa.';
             return;
         }
         estado.textContent = 'Elige el sitio o toca el punto en el mapa.';
@@ -508,35 +531,47 @@
         if (campo) campo.focus();
     }
 
-    function resumen(d) {
-        const lineas = d.tipo === 'nuevo'
-            ? [['Nombre', d.nombre], ['Área', d.area], ['Dirección', d.direccion], ['Teléfono', d.telefono], ['Web', d.web],
-                ['Coordenadas', d.coords], ['Categoría', d.categoria], ['Descripción', d.descripcion],
-                ['Ver en el mapa', d.coords && 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(d.coords)]]
-            : [['Recurso', d.nombre], ['Área', d.area], ['Qué hay que cambiar', d.comentario]];
-        return `MAPA DE RECURSOS · ${d.tipo === 'nuevo' ? 'RECURSO NUEVO' : 'CORRECCIÓN'}\n` + lineas.filter(l => l[1]).map(l => l.join(': ')).join('\n');
-    }
-
     async function enviar(datos) {
         const form = $('apForm'), boton = form.querySelector('[type=submit]');
         $('apError').hidden = true;
+        const texto = boton.textContent, trampa = form.apellido2.value;
         boton.disabled = true; boton.textContent = 'Enviando…';
         try {
-            // El campo oculto solo lo rellenan los robots: se les da las gracias sin enviar nada.
-            // no-cors: Google no deja leer la respuesta, así que solo se detectan los fallos de conexión.
-            if (!form.apellido2.value) await fetch(ENVIO_URL, { method: 'POST', mode: 'no-cors', signal: AbortSignal.timeout(20000),
-                body: new URLSearchParams({ [CAMPO_TEXTO]: resumen(datos), [CAMPO_QUIEN]: 'Mapa de recursos' }) });
+            let nuevo = null;
+            if (datos.tipo === 'corrección') {
+                // no-cors: Google no deja leer la respuesta, así que solo se detectan los fallos de conexión
+                if (!trampa) await fetch(ENVIO_URL, { method: 'POST', mode: 'no-cors', signal: AbortSignal.timeout(20000),
+                    body: new URLSearchParams({ [CAMPO_QUIEN]: 'Mapa de recursos',
+                        [CAMPO_TEXTO]: `MAPA DE RECURSOS · CORRECCIÓN\nRecurso: ${datos.nombre}\nÁrea: ${datos.area}\nQué hay que cambiar: ${datos.comentario}` }) });
+            } else {
+                // text/plain evita la consulta previa (preflight)
+                const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ ...datos, trampa }), signal: AbortSignal.timeout(20000) });
+                const o = await res.json();
+                if (!o.ok) { const e = new Error(o.error); e.delServidor = true; throw e; }
+                if (o.recurso) {
+                    nuevo = deLaGente(o.recurso);
+                    todosLosRecursos.push(nuevo);
+                    categoriaActiva = 'todas';
+                    poblarSelectorArea();
+                    poblarFiltrosCategoria();
+                }
+            }
             if (form !== $('apForm')) return;
-            const nuevo = datos.tipo === 'nuevo';
-            mostrarPanel(`<div class="ap-gracias" role="status"><i class="fas fa-circle-check" aria-hidden="true"></i><h2>Recibido, gracias</h2>
-                <p>${nuevo ? 'Aparecerá en el mapa en cuanto se revise.' : 'Se revisará y se corregirá en el mapa.'}</p>
+            mostrarPanel(`<div class="ap-gracias" role="status"><i class="fas fa-circle-check" aria-hidden="true"></i><h2>${nuevo ? 'Ya está en el mapa' : 'Recibido'}, gracias</h2>
+                ${datos.tipo === 'corrección' ? '<p>Se revisará y se corregirá en el mapa.</p>' : ''}
                 ${nuevo ? '<button type="button" class="rc-add" id="apOtro">Añadir otro</button>' : ''}
                 <button type="button" class="rc-add" data-volver>Volver al mapa</button></div>`);
-            if (nuevo) $('apOtro').onclick = () => abrirAportar();
-        } catch {
+            if (nuevo) {
+                searchInput.value = '';
+                actualizarVista();
+                $('apOtro').onclick = () => abrirAportar();
+                irA(nuevo.lat, nuevo.lon);
+            }
+        } catch (e) {
             if (form !== $('apForm')) return;
-            boton.disabled = false; boton.textContent = 'Enviar';
-            fallo('No se ha podido enviar. Lo que has escrito sigue aquí: prueba otra vez en un momento.');
+            boton.disabled = false; boton.textContent = texto;
+            fallo(e.delServidor && e.message || 'No se ha podido enviar. Lo que has escrito sigue aquí: prueba otra vez en un momento.');
         }
     }
 
