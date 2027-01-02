@@ -142,7 +142,7 @@ header.hide {
         .menu-header { padding: 1rem 1rem 1rem 1.15rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
         .menu-close { width: 40px; height: 40px; border-radius: 50%; border: none; background: var(--surface-2); color: var(--text-main); font-size: 1.05rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
         .menu-nav { display: flex; flex-direction: column; gap: 2px; padding: .65rem; }
-        .menu-link { display: flex; align-items: center; gap: .85rem; padding: .62rem .7rem; border-radius: 14px; text-decoration: none; color: var(--text-main); font-weight: 700; font-size: .98rem; transition: background .2s, color .2s; background: none; border: none; width: 100%; text-align: left; cursor: pointer; font-family: inherit; }
+        .menu-link { display: flex; align-items: center; gap: .85rem; padding: .62rem .7rem; border-radius: 14px; text-decoration: none; color: var(--text-main); font-weight: 700; font-size: .98rem; transition: background .2s, color .2s; background: none; border: none; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; font-family: inherit; }
         .menu-link:hover { background: var(--surface-2); }
         .menu-link.active { background: var(--brand-soft); color: var(--brand); }
         .menu-ico { flex: 0 0 38px; width: 38px; height: 38px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; background: var(--brand-soft); color: var(--brand); font-size: 1rem; }
@@ -166,6 +166,11 @@ header.hide {
         .seg button.on { background: var(--card); color: var(--brand); box-shadow: var(--shadow-sm); }
         .btn-danger-soft { width: 100%; background: rgba(239, 68, 68, .1); color: #dc2626; font-family: inherit; }
         .btn-danger-soft:disabled { opacity: .45; cursor: default; }
+
+        .aviso-404 { max-width: 600px; box-sizing: border-box; margin: 0 auto 2rem; padding: 1rem 1.25rem; text-align: center; background: var(--brand-soft); border: 1px solid var(--border); border-radius: 1rem; }
+        .aviso-404[hidden] { display: none; }
+        .aviso-404 p { margin: .35rem 0 0; font-size: .92rem; line-height: 1.5; color: var(--text-muted); }
+        .aviso-404 a { color: var(--brand); font-weight: 700; }
 
         /* ---------- Estados de la lista ---------- */
         .list-state { grid-column: 1 / -1; text-align: center; padding: 3rem 1rem; color: var(--text-muted); }
@@ -223,6 +228,9 @@ header.hide {
         footer { margin-top: 5rem; padding: 3rem 1rem; border-top: 1px solid var(--border); text-align: center; }
         #installBtn { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--icon-grad); color: white; padding: 12px 24px; border-radius: 50px; font-weight: 800; font-size: 0.9rem; border: none; cursor: pointer; box-shadow: 0 10px 15px rgba(0,0,0,0.2); z-index: 999; display: none; align-items: center; gap: 10px; }
         #iosAlert { position: fixed; bottom: 20px; left: 10px; right: 10px; background: var(--card); border: 1px solid var(--border); padding: 15px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); z-index: 1001; display: none; align-items: center; gap: 12px; animation: slideUp 0.5s ease-out; }
+        /* Con una ventana o el menú abiertos, los avisos de instalación no tapan nada */
+        body.psq-ventana #iosAlert, body.psq-ventana #installBtn { display: none !important; }
+        .ios-cerrar { flex: none; width: 44px; height: 44px; margin: -8px -8px -8px auto; background: none; border: none; color: var(--text-muted); font-size: 1.1rem; cursor: pointer; }
         @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
         .modal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 1rem; }
         @media (max-width: 600px) {
@@ -244,7 +252,12 @@ header.hide {
             .btn { padding: .75rem; }
         }
         .modal-content { background: var(--card); color: var(--text-main); width: 100%; max-width: 600px; border-radius: 2rem; position: relative; overflow-y: auto; max-height: 90vh; }
-        .close-modal { position: absolute; top: 1rem; right: 1rem; background: var(--card); border-radius: 50%; width: 2.5rem; height: 2.5rem; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 1px solid var(--border); z-index: 20; }
+        .modal-content:focus { outline: none; }
+        /* Cabeceras de herramienta que llegan al borde: hueco para que la X no tape sus botones ni el resultado fijo */
+        #modal .epp-header, #modal .pup-cab, #modal .spi-nav-ui, #modal .depre-top, #modal .ss-res, #modal .pa-sticky, #modal .pk-head { padding-right: 3.25rem; }
+        /* La X se queda fija arriba a la derecha aunque se baje en la ventana */
+        .close-wrap { position: sticky; top: 0; height: 0; z-index: 20; }
+        .close-modal { position: absolute; top: 1rem; right: 1rem; padding: 0; font-size: 1rem; color: var(--text-main); background: var(--card); border-radius: 50%; width: 2.5rem; height: 2.5rem; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 1px solid var(--border); z-index: 20; }
     </style>
 </head>
 <body class="psq-first-load">
@@ -294,6 +307,10 @@ header.hide {
         <input type="search" id="search" placeholder="Buscar entradas..." aria-label="Buscar entradas" autocomplete="off" oninput="filter()">
         <div id="filterContainer" class="filter-buttons"></div>
     </div>
+    <div id="aviso404" class="aviso-404" role="status" hidden>
+        <b>Página no encontrada</b>
+        <p>Esta dirección no existe o ha cambiado. Puedes buscar la entrada aquí arriba o ir a <a href="/herramientas">Herramientas</a>.</p>
+    </div>
     <div id="favs-title" class="section-title"><i class="fas fa-star"></i> Mis Favoritos</div>
     <div id="favs-app" class="psq-stagger"></div>
     <div id="main-title" class="section-title">Todos los Recursos</div>
@@ -308,11 +325,11 @@ header.hide {
 <div id="iosAlert">
     <div style="font-size: 1.5rem;">📲</div>
     <div style="font-size: 0.85rem; line-height: 1.3;"><b>¡Instala PSQALDÍA!</b> Pulsa compartir <i class="fa-solid fa-arrow-up-from-bracket"></i> y luego selecciona <b>"Añadir a la pantalla de inicio"</b>.</div>
-    <button onclick="cerrarAvisoIOS()" aria-label="Cerrar aviso" style="background:none; border:none; color:var(--text-muted); font-weight:bold;">X</button>
+    <button type="button" class="ios-cerrar" onclick="cerrarAvisoIOS()" aria-label="Cerrar aviso"><i class="fas fa-times" aria-hidden="true"></i></button>
 </div>
-<div id="modal" class="modal" onclick="closeModal()">
-    <div class="modal-content" onclick="event.stopPropagation()">
-        <div class="close-modal" onclick="closeModal()"><i class="fas fa-times"></i></div>
+<div id="modal" class="modal" onclick="clicFondo(event)">
+    <div class="modal-content" role="dialog" aria-modal="true" tabindex="-1">
+        <div class="close-wrap"><button type="button" class="close-modal" onclick="closeModal()" aria-label="Cerrar"><i class="fas fa-times" aria-hidden="true"></i></button></div>
         <div id="modalData"></div>
     </div>
 </div>
@@ -326,7 +343,8 @@ header.hide {
     });
   }
   
-  const TITULO_PORTADA = document.title;
+  // No se toma de document.title: al entrar por el enlace de una entrada, el Worker pone ahí el título de la entrada
+  const TITULO_PORTADA = 'psq al día · Herramientas y recursos de psiquiatría clínica';
   const PLACEHOLDER_IMG = '/placeholder.svg?v=3';
 
   // Favoritos en localStorage: si el navegador lo bloquea o el JSON está dañado, se sigue sin favoritos
@@ -421,6 +439,24 @@ async function compartirRecurso(e, id) {
         window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(waText)}`, '_blank');
     }
 }
+    // Con el menú o una ventana abiertos, lo de detrás no se desplaza ni recibe el foco del teclado
+    function fondoInactivo(si) {
+        document.querySelectorAll('#mainHeader, body > .container, body > footer').forEach(el => { el.inert = si; });
+        document.body.classList.toggle('psq-ventana', si);
+        document.body.style.overflow = si ? 'hidden' : '';
+    }
+
+    // Muestra la ventana y lleva el foco a ella; al cerrar, vuelve a donde estaba
+    let focoPrevio = null;
+    function mostrarModal() {
+        const modal = document.getElementById('modal'), caja = modal.querySelector('.modal-content');
+        if (modal.style.display !== 'flex') focoPrevio = document.activeElement;
+        modal.style.display = 'flex';
+        fondoInactivo(true);
+        caja.scrollTop = 0;
+        caja.focus({ preventScroll: true });
+    }
+
     // Abre (true), cierra (false) o alterna (sin argumento) el menú lateral
     function toggleMenu(force) {
         const menu = document.getElementById('sideMenu'), overlay = document.getElementById('menuOverlay');
@@ -431,7 +467,7 @@ async function compartirRecurso(e, id) {
         menu.setAttribute('aria-hidden', String(!open));
         opener.setAttribute('aria-expanded', String(open));
         overlay.style.display = open ? 'block' : 'none';
-        document.body.style.overflow = open ? 'hidden' : '';
+        fondoInactivo(open);
         if (open) menu.querySelector('.menu-close').focus({ preventScroll: true });
         else if (menu.contains(document.activeElement)) opener.focus({ preventScroll: true });
     }
@@ -461,7 +497,7 @@ async function compartirRecurso(e, id) {
        history.pushState({ modal: 'panel' }, '', location.pathname);
         const modalData = document.getElementById('modalData');
         modalData.innerHTML = '<div style="padding:2.5rem;">Cargando...</div>';
-        document.getElementById('modal').style.display = 'flex';
+        mostrarModal();
         try {
             const response = await fetch('/legal.html');
             modalData.innerHTML = response.ok ? await response.text() : '<div style="padding:2.5rem;">Error.</div>';
@@ -488,7 +524,7 @@ async function compartirRecurso(e, id) {
                 <button type="button" class="btn btn-danger-soft" onclick="clearFavs()" ${n ? '' : 'disabled'}><i class="fas fa-trash-alt"></i>&nbsp; Borrar favoritos</button>
             </div>
         </div>`;
-        document.getElementById('modal').style.display = 'flex';
+        mostrarModal();
     }
 
     function elegirTema(tema, btn) {
@@ -540,6 +576,7 @@ async function compartirRecurso(e, id) {
                     script: row[8]||'', id: slugify(row[1] || 'item') 
                 }));
             }
+            db.forEach(i => { i.busqueda = normalizar(i.titulo + ' ' + textoVisible(i.resumen) + ' ' + i.categoria); });
             db.sort((a, b) => parseDate(b.fecha) - parseDate(a.fecha));
             createFilterButtons(); renderAll(); checkSharedResource();
             // La animación de entrada solo se ve en la primera carga (no al buscar o filtrar)
@@ -585,6 +622,7 @@ async function compartirRecurso(e, id) {
     const item = db.find(i => i.id === id); 
     if (!item) return;
     document.querySelector('#modal .modal-content').classList.remove('psq-light-island');
+    herramientaAbierta = false;
     document.title = `${item.titulo} | psq al día`;
     
     let accessBtn = `<a href="${escUrl(item.link)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">ACCEDER</a>`;
@@ -597,7 +635,7 @@ async function compartirRecurso(e, id) {
         <div style="padding:2rem;">
             <span class="tag" style="${getPasteColor(item.categoria)}">${esc(item.categoria)}</span>
             <h2 style="margin:1rem 0;">${esc(item.titulo)}</h2>
-            <p style="color:var(--text-main); line-height:1.6;">${limpiarResumen(item.resumen)}</p>
+            <div style="color:var(--text-main); line-height:1.6; margin:1rem 0; white-space:pre-line;">${limpiarResumen(item.resumen.trim())}</div>
             <div class="card-actions" style="margin-top:20px;">
                 ${accessBtn}
                 <button class="btn btn-share" aria-label="Compartir" style="flex: 0 0 60px;" onclick="compartirRecurso(event, '${item.id}')">
@@ -606,13 +644,15 @@ async function compartirRecurso(e, id) {
             </div>
         </div>`;
         
-    document.getElementById('modal').style.display = 'flex';
-    document.body.style.overflow = 'hidden';
+    mostrarModal();
 }
 
     async function ejecutarAccion(id) {
         const item = db.find(i => i.id === id); if (!item) return;
-        document.querySelector('#modal .modal-content').classList.add('psq-light-island');
+        const caja = document.querySelector('#modal .modal-content');
+        caja.classList.add('psq-light-island');
+        caja.scrollTop = 0; caja.focus({ preventScroll: true });
+        herramientaAbierta = true;
         document.getElementById('modalData').innerHTML = '<div style="padding:4rem; text-align:center;"><i class="fas fa-sync fa-spin fa-2x"></i><p style="margin-top:1rem;">Iniciando...</p></div>';
         if (item.script && item.script !== "" && item.script !== "#") {
             try { await cargarScript(item.script); } catch (e) { alert("Error al cargar módulo."); openModal(id); return; }
@@ -629,10 +669,19 @@ function ocultarModal() {
     document.getElementById('modal').style.display = 'none';
     document.title = TITULO_PORTADA;
     document.querySelector('#modal .modal-content').classList.remove('psq-light-island');
-    document.body.style.overflow = 'auto';
+    herramientaAbierta = false;
+    fondoInactivo(false);
+    if (focoPrevio && focoPrevio.isConnected) focoPrevio.focus({ preventScroll: true });
+    focoPrevio = null;
 }
 
-// Cierre desde la X, el fondo o Escape
+// Clic fuera de la ventana: cierra las entradas y los ajustes, pero no una herramienta en uso (se perderían los datos)
+let herramientaAbierta = false;
+function clicFondo(e) {
+    if (e.target.id === 'modal' && !herramientaAbierta) closeModal();
+}
+
+// Cierre desde la X, el fondo (salvo en herramientas) o Escape
 function closeModal() {
     if (history.state && history.state.modal) {
         history.back(); // el evento popstate lo oculta
@@ -679,10 +728,17 @@ document.addEventListener('keydown', (e) => {
 
     const normalizar = t => (t || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
-    // Búsqueda sin distinguir tildes ni mayúsculas; busca también en la categoría
+    // Texto del resumen tal como se lee, sin etiquetas ni direcciones de enlaces
+    function textoVisible(html) {
+        const t = document.createElement('template');
+        t.innerHTML = limpiarResumen(html).replace(/<br\s*\/?>/gi, ' ');
+        return t.content.textContent;
+    }
+
+    // Búsqueda por palabras sueltas, en cualquier orden y sin distinguir tildes ni mayúsculas; incluye la categoría
     function filter() {
-        const q = normalizar(document.getElementById('search').value.trim());
-        const filtered = db.filter(i => (!q || normalizar(i.titulo + ' ' + i.resumen + ' ' + i.categoria).includes(q)) && (currentCategory === 'TODOS' || i.categoria === currentCategory));
+        const palabras = normalizar(document.getElementById('search').value).split(/\s+/).filter(Boolean);
+        const filtered = db.filter(i => palabras.every(p => i.busqueda.includes(p)) && (currentCategory === 'TODOS' || i.categoria === currentCategory));
         renderAll(filtered);
     }
 
@@ -721,7 +777,10 @@ document.addEventListener('keydown', (e) => {
     }
 
     function createFilterButtons() {
-        const container = document.getElementById('filterContainer'), cats = ['TODOS', ...new Set(db.map(i => i.categoria))];
+        const container = document.getElementById('filterContainer'), cuenta = {};
+        db.forEach(i => { cuenta[i.categoria] = (cuenta[i.categoria] || 0) + 1; });
+        // Una categoría con una sola entrada no necesita filtro (Mapa y Examen ya están en el menú)
+        const cats = ['TODOS', ...Object.keys(cuenta).filter(c => cuenta[c] > 1)];
         container.innerHTML = '';
         cats.forEach(cat => {
             const btn = document.createElement('button'); btn.className = `f-btn ${cat === currentCategory ? 'active' : ''}`; btn.textContent = cat;
@@ -736,6 +795,7 @@ document.addEventListener('keydown', (e) => {
         if (!sharedId) return;
         const cleanId = sharedId.replace('psq-', '');
         const item = db.find(i => i.id === cleanId);
+        if (!item) { document.getElementById('aviso404').hidden = false; return; }
         if (item) {
     history.replaceState(null, '', '/');
     history.pushState({ modal: item.id }, '', '/' + item.id);
