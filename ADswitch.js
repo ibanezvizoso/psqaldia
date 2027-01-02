@@ -127,7 +127,17 @@
             en: 'Potent CYP2D6 inhibition by the current drug may raise levels of the new drug during the switch.'
         },
         {
-            si: (o, d) => o === 'fluvoxamina' && ['clomipramina', 'duloxetina', 'mirtazapina'].includes(d),
+            si: (o, d) => [o, d].includes('fluvoxamina') && [o, d].includes('duloxetina'),
+            es: '<b>La combinación de duloxetina y fluvoxamina está contraindicada</b> (ficha técnica): la fluvoxamina, inhibidor potente de CYP1A2, multiplica por 6 el AUC de la duloxetina. No las solapes: inicia el fármaco nuevo solo cuando el anterior esté suspendido.',
+            en: '<b>Duloxetine is contraindicated in combination with fluvoxamine</b> (SmPC): fluvoxamine, a potent CYP1A2 inhibitor, increases duloxetine AUC 6-fold. Do not overlap them: start the new drug only once the current one has been stopped.'
+        },
+        {
+            si: (o, d) => ['paroxetina', 'fluvoxamina'].includes(o) && d === 'clomipramina',
+            es: 'El SPS admite dos opciones: iniciar la clomipramina a dosis bajas al día siguiente de suspender (la que usa la pauta) o dejar antes un lavado, orientativamente de unas 5 semividas del fármaco suspendido. Decide según el caso.',
+            en: 'The SPS accepts two options: start low-dose clomipramine the day after stopping (used in this schedule) or allow a washout first, as a guide around 5 half-lives of the drug being stopped. Decide case by case.'
+        },
+        {
+            si: (o, d) => o === 'fluvoxamina' && ['clomipramina', 'mirtazapina'].includes(d),
             es: 'La fluvoxamina es un inhibidor potente de CYP1A2 y puede elevar los niveles del fármaco de destino.',
             en: 'Fluvoxamine is a potent CYP1A2 inhibitor and may raise levels of the new drug.'
         },
@@ -328,8 +338,11 @@
         </div>`;
         actualizarDosis('orig', s.dAct);
         actualizarDosis('dest', s.dTar);
-        $('sw_orig').addEventListener('change', () => actualizarDosis('orig'));
-        $('sw_dest').addEventListener('change', () => actualizarDosis('dest'));
+        // Al cambiar un dato se retira la pauta anterior, que ya no corresponde a lo elegido
+        const ocultar = () => { st.ultimo = null; $('sw-res-box').style.display = 'none'; };
+        $('sw_orig').addEventListener('change', () => { actualizarDosis('orig'); ocultar(); });
+        $('sw_dest').addEventListener('change', () => { actualizarDosis('dest'); ocultar(); });
+        ['sw_d_orig', 'sw_d_target'].forEach(id => $(id).addEventListener('change', ocultar));
         $('sw_run').addEventListener('click', ejecutar);
         c.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => cambiarIdioma(b.getAttribute('data-lang'))));
     }
@@ -338,8 +351,10 @@
         const f = st.db.find(x => x.nombre === $(tipo === 'orig' ? 'sw_orig' : 'sw_dest').value);
         const selector = $(tipo === 'orig' ? 'sw_d_orig' : 'sw_d_target');
         if (!f || !selector) return;
-        // Por defecto: dosis actual = la más alta habitual del listado; objetivo = dosis inicial habitual si existe
-        const def = sel ?? (tipo === 'dest' && f.escalones.includes(f.med) ? f.med : f.escalones[0]);
+        // Por defecto: dosis actual = la más alta habitual del listado; objetivo = dosis inicial habitual o,
+        // si no está entre los escalones (clomipramina), el escalón inmediatamente inferior
+        const inicial = f.escalones.find(v => v <= f.med) ?? f.escalones[f.escalones.length - 1];
+        const def = sel ?? (tipo === 'dest' ? inicial : f.escalones[0]);
         selector.innerHTML = opcionesDosis(f, def);
     }
 
@@ -414,7 +429,7 @@
         document.querySelectorAll('#sw-res-pauta .pauta-step').forEach(s => {
             txt += `${s.querySelector('.step-idx').innerText}: [${s.querySelector('.tag-farm').innerText}] ${s.querySelector('.step-txt').innerText}\n`;
         });
-        if (avisos.length) txt += `\n${t.warnTitle}:\n` + avisos.map(a => `- ${a[st.lang]}`).join('\n') + '\n';
+        if (avisos.length) txt += `\n${t.warnTitle}:\n` + avisos.map(a => `- ${a[st.lang].replace(/<[^>]+>/g, '')}`).join('\n') + '\n';
         txt += `\n${t.disclaimer}`;
         const btn = $('sw_copy');
         const ok = () => { if (btn) { btn.textContent = t.copied; setTimeout(() => { btn.textContent = t.copy; }, 1800); } };
