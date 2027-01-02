@@ -122,12 +122,13 @@ function pagina({ e, slug: s, url }) {
     <header class="psq-hero psq-glow">
         <p class="ope-miga"><a href="/opesergas">Portal OPE</a> › ${esc(e.nombre)}</p>
         <h1>${esc(h1)}</h1>
-        <p>Exámenes oficiales de ${unirY(años)} con la plantilla de respuestas definitiva. Haz el examen con corrección automática y repaso de fallos, o lee todas las preguntas con su respuesta más abajo.</p>
+        <p>Exámenes oficiales de ${unirY(años)} con la plantilla de respuestas definitiva. Haz el examen con cronómetro, nota según las reglas del SERGAS y repaso de fallos, o lee todas las preguntas con su respuesta más abajo.</p>
         <div class="ope-botones">${botones}
         </div>
     </header>
 
-    <main class="container ope-main">${secciones}
+    <main class="container ope-main">
+        <section class="ope-pendientes" data-esp="${e.id}" hidden></section>${secciones}
 
         <nav class="ope-otras" aria-label="Otras especialidades">
             <h2>Otras especialidades</h2>
@@ -138,14 +139,6 @@ function pagina({ e, slug: s, url }) {
     <footer class="psq-footer">
         <a href="/opesergas"><i class="fas fa-arrow-left"></i> Volver al Portal OPE</a>
     </footer>
-
-    <div id="modal">
-        <div class="modal-content psq-light-island">
-            <button class="btn-cerrar-modal" onclick="cerrarPortal()" aria-label="Cerrar">✕</button>
-            <div id="cronometro-container"><i class="fas fa-clock"></i> <span id="cronometro">00:00:00</span></div>
-            <div id="modalData"></div>
-        </div>
-    </div>
 
     <script src="/ope_portal.js"></script>
     <script src="/js/ope-pagina.js"></script>
@@ -170,10 +163,10 @@ const portal = path.join(RAIZ, 'opesergas.html');
 let html = fs.readFileSync(portal, 'utf8');
 const ini = '<!-- OPE:ESPECIALIDADES -->', fin = '<!-- /OPE:ESPECIALIDADES -->';
 const bloque = `${ini}
-        <section class="ope-indice">
+        <section class="ope-indice" id="especialidades">
             <h2>Exámenes por especialidad</h2>
             <ul>${paginas.map(p => `
-                <li${p.e.id === 'comun' ? ' class="ope-comun"' : ''}><a href="/opesergas/${p.slug}"><b>${esc(p.e.nombre)}</b><span>${listaAños(p.e).join(' · ')}</span></a></li>`).join('')}
+                <li${p.e.id === 'comun' ? ' class="ope-comun"' : ''} style="--esp:${p.e.color}"><a href="/opesergas/${p.slug}"><i class="fas ${p.e.icono}" aria-hidden="true"></i><span><b>${esc(p.e.nombre)}</b><small>${listaAños(p.e).join(' · ')}</small></span></a></li>`).join('')}
             </ul>
         </section>
         ${fin}`;

@@ -1,19 +1,119 @@
-/* css/ope.css — Portal OPE: ventana del simulador, páginas de especialidad e índice. Va después de psq.css. */
+/* css/ope.css — Portal OPE: ventana del examen, páginas de especialidad e índice. Va después de psq.css. */
 
-/* Variables que usa ope_portal.js */
-:root { --primary: var(--brand, #2560a5); --card: var(--surface, #fff); }
+/* --- Ventana del examen (la crea ope_portal.js). --esp: color de la especialidad, de fondo con texto blanco --- */
+html.ope-abierta { overflow: hidden; }
+.ope-ventana, .ope-dialogo, .ope-indice li, .ope-pendientes li { --esp: #256095; --esp-txt: var(--esp); --ok: #15803d; --mal: #b91c1c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.ope-ventana, .ope-dialogo, .ope-indice li, .ope-pendientes li) { --esp-txt: color-mix(in srgb, var(--esp) 40%, #fff); --ok: #4ade80; --mal: #fca5a5; } }
+:root[data-theme="dark"] :is(.ope-ventana, .ope-dialogo, .ope-indice li, .ope-pendientes li) { --esp-txt: color-mix(in srgb, var(--esp) 40%, #fff); --ok: #4ade80; --mal: #fca5a5; }
 
-/* --- Ventana del simulador --- */
-#modal { position: fixed; inset: 0; background: rgba(0, 0, 0, .8); display: none; justify-content: center; align-items: center; z-index: 1000; }
-.modal-content { background: var(--surface, #fff); width: 95%; max-width: 800px; max-height: 90vh; border-radius: 12px; display: flex; flex-direction: column; overflow-y: auto; position: relative; }
-#cronometro-container { display: none; background: var(--brand-grad, #2560a5); color: #fff; font-family: monospace; font-size: 1.2rem; padding: 10px 20px; text-align: center; font-weight: bold; position: sticky; top: 0; z-index: 1001; box-shadow: 0 2px 5px rgba(0, 0, 0, .2); }
-.btn-cerrar-modal { position: absolute; top: 15px; right: 20px; background: none; border: none; font-size: 24px; color: var(--text-muted); cursor: pointer; z-index: 1002; }
+.ope-ventana { box-sizing: border-box; width: min(820px, 94vw); max-width: none; height: 92vh; max-height: none; margin: auto; padding: 0; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); color: var(--text-main); overflow: hidden; }
+.ope-ventana[open] { display: flex; flex-direction: column; }
+.ope-ventana::backdrop, .ope-dialogo::backdrop { background: rgba(8, 14, 26, .7); }
+.ope-ventana button, .ope-dialogo button { font: inherit; cursor: pointer; }
+.ope-ventana :focus-visible, .ope-dialogo :focus-visible { outline: 3px solid var(--esp-txt); outline-offset: 2px; }
+.ope-ventana [tabindex="-1"]:focus { outline: none; }
+
+.ope-barra { display: flex; align-items: center; gap: .5rem; padding: .5rem .75rem; }
+.ope-barra button { min-height: 44px; border: 1px solid transparent; border-radius: 12px; background: none; color: var(--text-main); }
+#ope-reloj, #ope-contador { display: flex; align-items: center; gap: .6rem; padding: .25rem .7rem; text-align: left; }
+#ope-reloj[disabled] { cursor: default; }
+.ope-barra button:not([disabled]):hover, #ope-contador[aria-expanded="true"] { background: var(--surface-2); }
+.ope-barra i { color: var(--esp-txt); }
+.ope-barra b { display: block; font-size: 1rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.ope-barra small { display: block; font-size: .72rem; color: var(--text-muted); }
+#ope-reloj.fuera b { color: var(--mal); }
+.ope-x { margin-left: auto; width: 44px; height: 44px; flex: none; font-size: 1.25rem !important; }
+.ope-x i { color: var(--text-main) !important; }
+.ope-progreso { height: 4px; background: var(--surface-2); flex: none; }
+.ope-progreso i { display: block; height: 100%; width: 0; background: var(--esp-txt); transition: width .25s; }
+
+#ope-indice-preg { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: .4rem; padding: .75rem; max-height: 45vh; overflow-y: auto; border-bottom: 1px solid var(--border); flex: none; }
+#ope-indice-preg[hidden] { display: none; }
+#ope-indice-preg button { height: 44px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text-main); font-size: .85rem; font-weight: 700; }
+#ope-indice-preg .contestada { background: var(--esp); border-color: var(--esp); color: #fff; }
+#ope-indice-preg .acierto { border: 2px solid var(--ok); color: var(--ok); }
+#ope-indice-preg .error { border: 2px solid var(--mal); color: var(--mal); background: rgba(239, 68, 68, .1); }
+#ope-indice-preg .blanco { border-style: dashed; color: var(--text-muted); }
+#ope-indice-preg .anulada { text-decoration: line-through; color: var(--text-muted); background: var(--surface-2); }
+
+.ope-cuerpo { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1.5rem clamp(1rem, 4vw, 2.25rem) 2rem; }
+.ope-cuerpo h2 { margin: 0; font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; color: var(--esp-txt); }
+.ope-sub { margin: .35rem 0 0; font-size: .9rem; color: var(--text-muted); }
+.ope-bloque { padding: 1.75rem 0; border-bottom: 1px solid var(--border); scroll-margin-top: 0; }
+.ope-bloque:last-child { border-bottom: 0; }
+.ope-meta { margin: 0 0 .5rem; font-size: .82rem; font-weight: 700; color: var(--text-muted); }
+.ope-sello { color: var(--text-muted); }
+.acierto .ope-sello { color: var(--ok); }
+.error .ope-sello { color: var(--mal); }
+.ope-enunciado { margin: 0 0 1rem; font-weight: 700; font-size: 1.05rem; line-height: 1.5; overflow-wrap: anywhere; }
+.ope-opciones { display: grid; gap: .55rem; }
+.ope-op { display: flex; align-items: flex-start; gap: .75rem; padding: .8rem .9rem; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); line-height: 1.45; cursor: pointer; overflow-wrap: anywhere; }
+.ope-op input { flex: none; width: 1.15rem; height: 1.15rem; margin: .12rem 0 0; accent-color: var(--esp-txt); }
+.ope-op small { display: block; margin-top: .2rem; font-weight: 700; font-size: .8rem; }
+.ope-op:has(input:focus-visible) { outline: 3px solid var(--esp-txt); outline-offset: 2px; }
+.ope-op:has(input:disabled) { cursor: default; }
+@media (hover: hover) { .ope-op:has(input:not(:disabled)):hover { border-color: var(--esp-txt); } }
+.ope-op:has(input:checked:not(:disabled)) { border-color: var(--esp-txt); box-shadow: inset 0 0 0 1px var(--esp-txt); background: color-mix(in srgb, var(--esp) 9%, var(--surface)); }
+.ope-op.ok { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); background: rgba(34, 197, 94, .09); }
+.ope-op.ok small { color: var(--ok); }
+.ope-op.mal { border-color: var(--mal); box-shadow: inset 0 0 0 1px var(--mal); background: rgba(239, 68, 68, .08); }
+.ope-op.mal small { color: var(--mal); }
+.ope-op.mia { border-color: var(--text-muted); }
+.ope-ver { min-height: 44px; margin-top: .5rem; padding: 0 .25rem; border: 0; background: none; color: var(--esp-txt); font-weight: 700 !important; font-size: .9rem !important; }
+.ope-explicacion { margin-top: .25rem; padding: 1rem 1.1rem; border-radius: 12px; background: var(--surface-2); font-size: .93rem; line-height: 1.6; overflow-wrap: anywhere; }
+.ope-explicacion strong { display: block; margin-bottom: .35rem; font-size: .85rem; color: var(--esp-txt); }
+
+.ope-pie { display: flex; gap: .6rem; flex: none; padding: .75rem clamp(1rem, 4vw, 2.25rem); padding-bottom: max(.75rem, env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: var(--surface); }
+.ope-pie .ope-boton { flex: 1; }
+.ope-boton { min-height: 50px; padding: .5rem 1rem; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text-main); font-weight: 700 !important; line-height: 1.2 !important; }
+.ope-boton.principal { background: var(--esp); border-color: var(--esp); color: #fff; }
+@media (hover: hover) { .ope-boton:hover { filter: brightness(1.08); } }
+
+.ope-panel { margin: 1.25rem 0 0; padding: 1.25rem; border-radius: 16px; background: var(--surface-2); }
+.ope-nota { margin: 0; color: var(--text-muted); }
+.ope-nota b { font-size: 2.4rem; line-height: 1.1; letter-spacing: -.03em; color: var(--text-main); }
+.ope-minimo { margin: .2rem 0 0; font-weight: 700; }
+.ope-datos { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: .75rem; margin: 1rem 0 0; }
+.ope-datos b { display: block; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.ope-datos .acierto b { color: var(--ok); }
+.ope-datos .error b { color: var(--mal); }
+.ope-datos span { font-size: .8rem; color: var(--text-muted); }
+.ope-notas { margin: 1rem 0 0; font-size: .85rem; line-height: 1.5; color: var(--text-muted); }
+.ope-notas a { color: var(--brand); }
+
+.ope-aviso { position: relative; margin: auto; padding: 2rem 1.5rem; text-align: center; width: 100%; box-sizing: border-box; }
+.ope-ventana > .ope-aviso { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; }
+.ope-aviso .ope-x { position: absolute; top: .5rem; right: .75rem; border: 0; background: none; }
+.ope-aviso > i { color: var(--esp-txt); }
+.ope-aviso p { margin: .25rem 0; }
+
+.ope-dialogo { box-sizing: border-box; width: min(420px, 90vw); padding: 1.5rem; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); color: var(--text-main); }
+.ope-dialogo h3 { margin: 0 0 .5rem; font-size: 1.2rem; }
+.ope-dialogo p { margin: 0 0 1.25rem; line-height: 1.5; color: var(--text-muted); }
+.ope-dialogo-botones { display: grid; gap: .6rem; }
+
+@media (max-width: 640px) {
+    .ope-ventana { width: 100vw; height: 100vh; height: 100dvh; margin: 0; border: 0; border-radius: 0; }
+    .ope-barra { padding-top: max(.5rem, env(safe-area-inset-top)); }
+    .ope-pie .ope-boton { font-size: .95rem; }
+}
+
+/* --- Exámenes a medias --- */
+.ope-pendientes { margin: 2rem 0; }
+.ope-pendientes[hidden] { display: none; }
+.ope-pendientes h2 { font-size: 1.15rem; margin: 0 0 .8rem; color: var(--text-main); }
+.ope-pendientes ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .6rem; }
+.ope-pendientes a { display: block; padding: .85rem 1rem; border: 1px solid var(--esp-txt); border-radius: 14px; background: var(--surface); color: var(--text-main); text-decoration: none; }
+.ope-pendientes a:hover { background: var(--surface-2); }
+.ope-pendientes b, .ope-pendientes span { display: block; }
+.ope-pendientes span { margin-top: .15rem; font-size: .85rem; color: var(--text-muted); }
 
 /* --- Cabecera de la página de especialidad --- */
 .ope-miga { font-size: .85rem; opacity: .85; margin: 0 0 .5rem; }
 .ope-miga a { color: inherit; }
 .ope-botones { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin-top: 1.5rem; }
 .ope-botones .psq-btn { margin: 0; }
+button.psq-btn { font-family: inherit; }
 .ope-btn-sec { background: transparent !important; color: var(--brand) !important; border: 2px solid var(--brand) !important; box-shadow: none !important; }
 
 /* --- Listado de preguntas --- */
@@ -50,8 +150,10 @@
 .ope-otras a.ope-comun { background: rgba(217, 119, 6, .08); border-color: rgba(217, 119, 6, .4); }
 .ope-indice li.ope-comun a { background: rgba(217, 119, 6, .08); border-color: rgba(217, 119, 6, .4); }
 
-.ope-indice { margin-top: 2.5rem; }
+.ope-indice { margin-top: 2.5rem; scroll-margin-top: 5rem; }
 .ope-indice ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .6rem; }
-.ope-indice a { display: flex; flex-direction: column; gap: .15rem; padding: .8rem 1rem; border: 1px solid var(--border); border-radius: 14px; background: var(--surface, #fff); text-decoration: none; color: var(--text-main); }
-.ope-indice a:hover { border-color: var(--brand); }
-.ope-indice a span { font-size: .8rem; color: var(--text-muted); }
+.ope-indice a { display: flex; align-items: center; gap: .85rem; height: 100%; box-sizing: border-box; padding: .75rem .9rem; border: 1px solid var(--border); border-radius: 14px; background: var(--surface, #fff); text-decoration: none; color: var(--text-main); }
+@media (hover: hover) { .ope-indice a:hover { border-color: var(--esp-txt); } }
+.ope-indice a > i { flex: none; width: 42px; height: 42px; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; color: var(--esp-txt); background: color-mix(in srgb, var(--esp) 12%, transparent); }
+.ope-indice a b, .ope-indice a small { display: block; }
+.ope-indice a small { margin-top: .1rem; font-size: .8rem; color: var(--text-muted); }
