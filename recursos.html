@@ -327,8 +327,10 @@
     }
 
     // ---------- Aportar o corregir un recurso ----------
-    // Dirección de la aplicación web de Google Apps Script que apunta las propuestas (scripts/recursos-propuestas.gs)
-    const ENVIO_URL = '';
+    // Las propuestas llegan al formulario de Google «Sugiere contenidos para PSQ al día», el mismo del menú.
+    // Si cambian sus preguntas, hay que actualizar estos identificadores.
+    const ENVIO_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeKclY9g2Y0IQLds8RleBovXur050mTUZm7olZgFpY0puyDkA/formResponse';
+    const CAMPO_TEXTO = 'entry.1220097013', CAMPO_QUIEN = 'entry.61451523';
     const CATEGORIAS = ['Psiquiatría', 'Adicciones', 'Comunitaria', 'TEA/DI', 'Familias', 'Vulnerabilidad', 'Otros'];
     const panelAportar = document.getElementById('aportar');
     const $ = id => document.getElementById(id);
@@ -506,15 +508,24 @@
         if (campo) campo.focus();
     }
 
+    function resumen(d) {
+        const lineas = d.tipo === 'nuevo'
+            ? [['Nombre', d.nombre], ['Área', d.area], ['Dirección', d.direccion], ['Teléfono', d.telefono], ['Web', d.web],
+                ['Coordenadas', d.coords], ['Categoría', d.categoria], ['Descripción', d.descripcion],
+                ['Ver en el mapa', d.coords && 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(d.coords)]]
+            : [['Recurso', d.nombre], ['Área', d.area], ['Qué hay que cambiar', d.comentario]];
+        return `MAPA DE RECURSOS · ${d.tipo === 'nuevo' ? 'RECURSO NUEVO' : 'CORRECCIÓN'}\n` + lineas.filter(l => l[1]).map(l => l.join(': ')).join('\n');
+    }
+
     async function enviar(datos) {
         const form = $('apForm'), boton = form.querySelector('[type=submit]');
         $('apError').hidden = true;
         boton.disabled = true; boton.textContent = 'Enviando…';
         try {
-            // text/plain evita la consulta previa (preflight), que Apps Script no responde
-            const res = await fetch(ENVIO_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify({ ...datos, trampa: form.apellido2.value }), signal: AbortSignal.timeout(20000) });
-            if (!(await res.json()).ok) throw new Error('rechazado');
+            // El campo oculto solo lo rellenan los robots: se les da las gracias sin enviar nada.
+            // no-cors: Google no deja leer la respuesta, así que solo se detectan los fallos de conexión.
+            if (!form.apellido2.value) await fetch(ENVIO_URL, { method: 'POST', mode: 'no-cors', signal: AbortSignal.timeout(20000),
+                body: new URLSearchParams({ [CAMPO_TEXTO]: resumen(datos), [CAMPO_QUIEN]: 'Mapa de recursos' }) });
             if (form !== $('apForm')) return;
             const nuevo = datos.tipo === 'nuevo';
             mostrarPanel(`<div class="ap-gracias" role="status"><i class="fas fa-circle-check" aria-hidden="true"></i><h2>Recibido, gracias</h2>
