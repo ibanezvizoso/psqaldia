@@ -690,12 +690,98 @@
     // ------------------------------------------------------------------
     // Arranque
     // ------------------------------------------------------------------
+    // Estilos del simulador: van aquí para que se vea igual en /farmacocinetica y al abrirlo desde la portada
+    const ESTILOS = `
+        .pk-ui { padding: 1.5rem; }
+        .pk-loader { padding: 4rem 1rem; text-align: center; color: var(--text-muted); }
+        .pk-loader i { color: var(--brand); }
+        .pk-loader p { margin-top: 1rem; font-weight: 700; }
+        .pk-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+        .pk-head h2 { font-size: 1.1rem; margin: 0; font-weight: 800; }
+        .pk-head h2 i { color: var(--brand); margin-right: 4px; }
+        .pk-lang { display: inline-flex; background: var(--surface-2); border-radius: .7rem; padding: 3px; }
+        .pk-lang button { border: 0; background: transparent; padding: 4px 10px; border-radius: .55rem; font-size: .72rem; font-weight: 800; color: var(--text-muted); cursor: pointer; }
+        .pk-lang button.on { background: #fff; color: var(--brand); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+
+        .pk-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: var(--surface-2); border-radius: .9rem; padding: 4px; }
+        .pk-modes button { border: 0; background: transparent; padding: .55rem .5rem; border-radius: .7rem; font-weight: 800; font-size: .85rem; color: var(--text-muted); cursor: pointer; }
+        .pk-modes button.on { background: var(--brand); color: #fff; box-shadow: 0 4px 10px -4px rgba(37,96,149,.6); }
+        .pk-help { font-size: .82rem; color: var(--text-muted); margin: .7rem .2rem 1rem; line-height: 1.45; }
+
+        .pk-cards { display: grid; gap: .8rem; }
+        .pk-cards.two { grid-template-columns: 1fr 1fr; }
+        .pk-card { background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--c); border-radius: .9rem; padding: .9rem 1rem; }
+        .pk-card-h { font-size: .72rem; font-weight: 900; text-transform: uppercase; letter-spacing: .04em; color: var(--c); margin-bottom: .5rem; }
+        .pk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+        .pk-grid1 { margin-top: .1rem; }
+        .pk-ui label { display: block; font-size: .66rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: .03em; margin: .35rem 0 2px; }
+        .pk-ui select, .pk-ui input { width: 100%; box-sizing: border-box; padding: .45rem .5rem; border: 1px solid var(--border); border-radius: .5rem; background: #fff; color: var(--text-main); font-size: .9rem; font-family: inherit; }
+        .pk-ui select:focus, .pk-ui input:focus { outline: 2px solid rgba(37,96,149,.35); border-color: var(--brand); }
+        .pk-chip { margin-top: .5rem; font-size: .75rem; color: var(--text-muted); background: #fff; border: 1px dashed var(--border); border-radius: .5rem; padding: .3rem .5rem; }
+        .pk-chip i { color: var(--c); margin-right: 3px; }
+        .pk-chip b { color: var(--text-main); font-weight: 700; }
+        .pk-steps { margin-top: .6rem; border-top: 1px dashed var(--border); padding-top: .4rem; }
+        .pk-steps-h { font-size: .7rem; font-weight: 800; text-transform: uppercase; color: var(--text-main); letter-spacing: .03em; }
+        .pk-steps-h span { text-transform: none; font-weight: 600; color: var(--text-muted); letter-spacing: 0; }
+        .pk-step { display: grid; grid-template-columns: 1fr 1fr 34px; gap: .5rem; align-items: end; }
+        .pk-del { height: 34px; border: 1px solid var(--border); background: #fff; color: var(--text-muted); border-radius: .5rem; cursor: pointer; }
+        .pk-del:hover { color: #dc2626; border-color: #dc2626; }
+        .pk-add { margin-top: .5rem; border: 0; background: transparent; color: var(--c); font-weight: 800; font-size: .78rem; cursor: pointer; padding: .2rem 0; }
+
+        .pk-chartbox { margin-top: 1rem; background: #fff; border: 1px solid var(--border); border-radius: .9rem; padding: .5rem .7rem .7rem; }
+        .pk-chartbar { display: flex; justify-content: flex-end; align-items: center; gap: .4rem; }
+        .pk-chartbar label { margin: 0; }
+        .pk-chartbar select { width: auto; padding: .2rem .4rem; font-size: .8rem; }
+        .pk-canvas { position: relative; height: 300px; }
+        .pk-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 1rem; color: var(--text-muted); font-size: .9rem; font-weight: 600; }
+
+        .pk-msgs { margin-top: .6rem; display: grid; gap: .4rem; }
+        .pk-msg { font-size: .8rem; line-height: 1.4; padding: .5rem .7rem; border-radius: .6rem; border-left: 3px solid; }
+        .pk-msg.err { background: #fef2f2; border-color: #dc2626; color: #7f1d1d; }
+        .pk-msg.warn { background: #fffbeb; border-color: #d97706; color: #78350f; }
+        .pk-msg.hint { background: var(--brand-soft); border-color: var(--brand); color: var(--text-main); }
+
+        .pk-summary { margin-top: .8rem; display: grid; gap: .5rem; }
+        .pk-sum-h { font-size: .72rem; font-weight: 900; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); }
+        .pk-sum { border-left: 4px solid var(--c); background: var(--bg); border-radius: .6rem; padding: .55rem .8rem; font-size: .84rem; }
+        .pk-sum b { color: var(--c); }
+        .pk-sum ul { margin: .25rem 0 0; padding-left: 1.1rem; }
+        .pk-sum li { margin: .1rem 0; line-height: 1.45; }
+
+        .pk-read { margin-top: .8rem; font-size: .82rem; color: var(--text-muted); }
+        .pk-read summary { cursor: pointer; font-weight: 800; color: var(--brand); }
+        .pk-read ul { padding-left: 1.1rem; margin: .4rem 0 0; }
+        .pk-read li { margin: .25rem 0; line-height: 1.45; }
+
+        @media (max-width: 700px) {
+            .pk-cards.two { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .pk-ui { padding: 1rem; }
+            .pk-canvas { height: 250px; }
+        }
+    `;
+    function ponerEstilos() {
+        if (document.getElementById('pk-estilos')) return;
+        const s = document.createElement('style');
+        s.id = 'pk-estilos'; s.textContent = ESTILOS;
+        document.head.appendChild(s);
+    }
+
     window.iniciarInterfazSSS = async function () {
         root = document.getElementById('modalData');
+        ponerEstilos();
         aplicarIdiomaPagina();
         root.innerHTML = `<div class="pk-loader"><i class="fas fa-circle-notch fa-spin fa-2x"></i><p>${T().loadingData}</p></div>`;
         try {
-            if (typeof Chart === 'undefined') throw new Error('Chart.js');
+            // En su página, Chart.js viene en el HTML; al abrir la herramienta desde la portada hay que cargarlo
+            if (typeof Chart === 'undefined') await new Promise((ok, mal) => {
+                const s = document.createElement('script');
+                s.src = '/js/vendor/chart.umd.min.js';
+                s.onload = ok;
+                s.onerror = () => mal(new Error('Chart.js'));
+                document.head.appendChild(s);
+            });
             const res = await fetch('/?sheet=Data_Farmacocinetica');
             const data = await res.json();
             if (data.error) throw new Error(data.details || data.error);

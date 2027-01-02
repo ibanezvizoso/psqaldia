@@ -335,7 +335,7 @@
             modalData.innerHTML = `
                 <div class="calc-ui" style="padding:1rem; display:flex; flex-direction:column; max-width:540px; margin:0 auto; width:100%; box-sizing:border-box;">
                     <div style="position:sticky; top:0; background:var(--card); z-index:10; padding-bottom:0.75rem; border-bottom:1px solid var(--border); margin-bottom:0.75rem;">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+                        <div class="pup-cab" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
                             <div>
                                 <h2 style="font-weight:800; font-size:1.1rem; margin:0; line-height:1.2; color:var(--text);">${t.title}</h2>
                                 <span style="font-size:0.62rem; color:var(--text-muted); font-weight:700; text-transform:uppercase;">${t.subtitle}</span>
