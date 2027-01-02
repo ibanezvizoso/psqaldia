@@ -295,6 +295,9 @@
             .aes-container { padding: 1.5rem; font-family: inherit; }
             .aes-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; padding-right: 45px; flex-wrap: wrap; }
             .aes-head h2 { font-weight: 900; margin: 0; font-size: 1.3rem; }
+            .aes-head .lang-toggle { display: flex; background: var(--surface-2, #f0f3f7); border-radius: .8rem; padding: 2px; }
+            .aes-head .lang-btn { padding: 4px 10px; border-radius: .6rem; border: none; cursor: pointer; font-family: inherit; font-size: .72rem; font-weight: 800; color: var(--text-muted, #475569); background: transparent; }
+            .aes-head .lang-btn.active { background: var(--surface, #fff); color: var(--brand, #256095); box-shadow: 0 2px 4px rgba(0,0,0,.06); }
             .aes-header-ui { background: var(--card, #fff); padding: 1.5rem; border-radius: 1.5rem; border: 1px solid var(--border, #e2e8f0); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05); margin-bottom: 2rem; }
             .aes-input-group { margin-bottom: 1.2rem; }
             .aes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
