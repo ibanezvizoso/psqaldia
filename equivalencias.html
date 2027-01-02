@@ -158,7 +158,7 @@
     }
 </style>
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Calculadora de equivalencia de antipsicóticos y switch","alternateName":"Equivalencias APS","description":"Dosis equivalentes de antipsicóticos con calculadora y tabla: mínima eficaz, ED95, máxima de ficha técnica y pautas de switch según Maudsley e INTEGRATE.","url":"https://psqaldia.com/equivalencias","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":"es","isAccessibleForFree":true,"audience":{"@type":"MedicalAudience","audienceType":"Profesionales sanitarios"},"author":{"@type":"Person","name":"Jesús Ibáñez Vizoso","url":"https://psqaldia.com/about","sameAs":["https://orcid.org/0000-0001-9769-6769"]},"publisher":{"@type":"Organization","name":"psq al día","url":"https://psqaldia.com/","logo":"https://psqaldia.com/og-psq.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://psqaldia.com/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://psqaldia.com/herramientas"},{"@type":"ListItem","position":3,"name":"Calculadora de equivalencia de antipsicóticos","item":"https://psqaldia.com/equivalencias"}]}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Calculadora de equivalencia de antipsicóticos y switch","alternateName":"Equivalencias APS","description":"Dosis equivalentes de antipsicóticos con calculadora y tabla: mínima eficaz, ED95, máxima de ficha técnica y pautas de switch según Maudsley e INTEGRATE.","url":"https://psqaldia.com/equivalencias","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":["es","en"],"isAccessibleForFree":true,"audience":{"@type":"MedicalAudience","audienceType":"Profesionales sanitarios"},"author":{"@type":"Person","name":"Jesús Ibáñez Vizoso","url":"https://psqaldia.com/about","sameAs":["https://orcid.org/0000-0001-9769-6769"]},"publisher":{"@type":"Organization","name":"psq al día","url":"https://psqaldia.com/","logo":"https://psqaldia.com/og-psq.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://psqaldia.com/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://psqaldia.com/herramientas"},{"@type":"ListItem","position":3,"name":"Calculadora de equivalencia de antipsicóticos","item":"https://psqaldia.com/equivalencias"}]}]}</script>
     <link rel="stylesheet" href="/css/psq.css">
     <script src="/js/tema.js"></script>
     <script src="/js/qr.js" defer></script>
@@ -167,39 +167,39 @@
 
     <nav class="nav-header psq-topbar">
         <a href="/" class="psq-brand"><img src="/icon-192.png" alt="" width="34" height="34"><span>psq <b>al día</b></span></a>
-        <a href="/herramientas" class="psq-nav-link"><i class="fas fa-toolbox"></i><span>Herramientas</span></a>
+        <a href="/herramientas" class="psq-nav-link"><i class="fas fa-toolbox"></i><span data-i18n-aps="nav">Herramientas</span></a>
     </nav>
 
     <header class="hero psq-glow">
-        <h1>Calculadora de equivalencia de antipsicóticos</h1>
-        <p>Dosis equivalente y pauta de cambio (switch) entre antipsicóticos, con dosis mínima eficaz, ED95 y dosis máxima.</p>
+        <h1 data-i18n-aps="h1">Calculadora de equivalencia de antipsicóticos</h1>
+        <p data-i18n-aps="sub">Dosis equivalente y pauta de cambio (switch) entre antipsicóticos, con dosis mínima eficaz, ED95 y dosis máxima.</p>
     </header>
 
     <main class="main-content">
         <div class="info-grid">
             <div class="card">
-                <h2><i class="fas fa-check-circle"></i> Métricas Incluidas</h2>
+                <h2><i class="fas fa-check-circle"></i> <span data-i18n-aps="m_h">Métricas Incluidas</span></h2>
                 <ul class="feature-list">
-                    <li><i class="fas fa-check"></i> <strong>Equivalencias:</strong> Equivalencias según Maudsley y rango terapéutico.</li>
-                    <li><i class="fas fa-check"></i> <strong>DMAX:</strong> Dosis máxima ficha técnica.</li>
-                    <li><i class="fas fa-check"></i> <strong>DmE:</strong> Dosis mínima eficaz en primer episodio psicótico.</li>
-                    <li><i class="fas fa-check"></i> <strong>ED95:</strong> Umbral de respuesta terapéutica óptima.</li>
+                    <li><i class="fas fa-check"></i> <span data-i18n-aps="m_1"><strong>Equivalencias:</strong> Equivalencias según Maudsley y rango terapéutico.</span></li>
+                    <li><i class="fas fa-check"></i> <span data-i18n-aps="m_2"><strong>DMAX:</strong> Dosis máxima ficha técnica.</span></li>
+                    <li><i class="fas fa-check"></i> <span data-i18n-aps="m_3"><strong>DmE:</strong> Dosis mínima eficaz en primer episodio psicótico.</span></li>
+                    <li><i class="fas fa-check"></i> <span data-i18n-aps="m_4"><strong>ED95:</strong> Umbral de respuesta terapéutica óptima.</span></li>
                 </ul>
             </div>
             
             <div class="card">
-                <h2><i class="fas fa-stethoscope"></i> Uso Clínico</h2>
+                <h2><i class="fas fa-stethoscope"></i> <span data-i18n-aps="u_h">Uso Clínico</span></h2>
                 <ul class="feature-list">
-                    <li><i class="fas fa-sync-alt"></i> <strong>Rotación:</strong> Estrategias de solapamiento (cross-tapering). Las pautas de cambio siguen la matriz del material suplementario de INTEGRATE, excepto alguna decisión puntual fundada en la experiencia clínica.</li>
-                    <li><i class="fas fa-shield-alt"></i> <strong>Seguridad:</strong> Alertas de infradosificación o exceso.</li>
-                    <li><i class="fas fa-chart-line"></i> <strong>Optimización:</strong> Ajuste basado en el rango terapéutico.</li>
+                    <li><i class="fas fa-sync-alt"></i> <span data-i18n-aps="u_1"><strong>Rotación:</strong> Estrategias de solapamiento (cross-tapering). Las pautas de cambio siguen la matriz del material suplementario de INTEGRATE, excepto alguna decisión puntual fundada en la experiencia clínica.</span></li>
+                    <li><i class="fas fa-shield-alt"></i> <span data-i18n-aps="u_2"><strong>Seguridad:</strong> Alertas de infradosificación o exceso. La pauta nunca supera la dosis máxima.</span></li>
+                    <li><i class="fas fa-chart-line"></i> <span data-i18n-aps="u_3"><strong>Optimización:</strong> Ajuste basado en el rango terapéutico.</span></li>
                 </ul>
             </div>
         </div>
 
         <div class="cta-box">
             <button id="abrirCalculadora" class="btn-main">
-                <i class="fas fa-calculator"></i> INICIAR HERRAMIENTA
+                <i class="fas fa-calculator"></i> <span data-i18n-aps="start">INICIAR HERRAMIENTA</span>
             </button>
         </div>
 
@@ -213,7 +213,7 @@
 <p>Para cambiar de antidepresivo, consulta el <a href="/adswitch">switch de antidepresivos</a>; para iniciar clozapina, el <a href="/clozapina">calendario de titulación</a>.</p><!-- /TABLA --></section>
 
         <section style="background: var(--surface, #fff); padding: 2rem; border-radius: var(--radius); border: 1px solid var(--border); margin: 4rem auto 0; max-width: 800px;">
-            <h2 style="font-size: 1.1rem; margin-top: 0; margin-bottom: 1rem;"><i class="fas fa-book-medical"></i> Bibliografía de Referencia</h2>
+            <h2 style="font-size: 1.1rem; margin-top: 0; margin-bottom: 1rem;"><i class="fas fa-book-medical"></i> <span data-i18n-aps="refs">Bibliografía de Referencia</span></h2>
             <ul class="ref-section">
                 <li><strong>Taylor D, et al.</strong> <em>The Maudsley Prescribing Guidelines in Psychiatry</em>, 15ª Ed. (2025).</li>
                 <li><strong>Leucht S, et al.</strong> Dose-Response Meta-Analysis. Am J Psychiatry. 2020;177(4):342‑353.</li>
@@ -222,7 +222,7 @@
         </section>
 
         <footer class="nav-footer">
-        <a href="/herramientas" class="link-back"><i class="fas fa-arrow-left"></i> VOLVER A HERRAMIENTAS</a>
+        <a href="/herramientas" class="link-back"><i class="fas fa-arrow-left"></i> <span data-i18n-aps="back">VOLVER A HERRAMIENTAS</span></a>
     </footer>
     </main>
 

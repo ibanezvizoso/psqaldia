@@ -36,7 +36,7 @@
             },
             titulo: 'Calculadora de equivalencia de benzodiacepinas', grupoMetodo: 'Método', zDrug: ' (fármaco Z)',
             actual: 'Fármaco actual', nuevo: 'Fármaco nuevo', dosis: 'Dosis actual (mg/día)', ej: 'Ej.: 10', swap: 'Intercambiar fármacos',
-            cargando: 'Cargando datos…', escribe: 'Escribe la dosis diaria del fármaco actual.', distintos: 'Elige dos fármacos distintos.',
+            cargando: 'Cargando datos…', escribe: 'Escribe la dosis diaria del fármaco actual.', distintos: 'Elige dos fármacos distintos.', sinDatoOp: ' — sin dato', sinDato: (m, f) => `No se puede calcular con ${m}: no incluye ${f}.`, ni: 'ni', prueba: 'Elige otro método u otro fármaco.',
             de: 'de', mgDe: (d, o) => `mg de ${o} ≈ ${d} mg de diazepam.`, con: 'Con', errorCarga: 'No se pudieron cargar los datos. Recarga la página en unos segundos.',
             fuentes: 'Fuentes', ashtonRef: 'Ashton CH. <i>Benzodiazepines: How They Work and How to Withdraw</i> (Manual de Ashton). Revisión de agosto de 2002, tabla 1 (dosis orales aproximadamente equivalentes).',
             inadaTabla: '(tabla 6)', dddRef: 'ATC/DDD Index, DDD por vía oral', ans: 'ansiolíticos', hip: 'hipnóticos benzodiacepínicos', zf: 'fármacos Z', consultado: 'Consultado en noviembre de 2026.'
@@ -62,7 +62,7 @@
             },
             titulo: 'Benzodiazepine equivalence calculator', grupoMetodo: 'Method', zDrug: ' (Z-drug)',
             actual: 'Current drug', nuevo: 'New drug', dosis: 'Current dose (mg/day)', ej: 'E.g. 10', swap: 'Swap drugs',
-            cargando: 'Loading data…', escribe: 'Enter the daily dose of the current drug.', distintos: 'Choose two different drugs.',
+            cargando: 'Loading data…', escribe: 'Enter the daily dose of the current drug.', distintos: 'Choose two different drugs.', sinDatoOp: ' — no data', sinDato: (m, f) => `Cannot be calculated with ${m}: ${f} not included.`, ni: 'and', prueba: 'Choose another method or another drug.',
             de: 'of', mgDe: (d, o) => `mg of ${o} ≈ ${d} mg of diazepam.`, con: 'With', errorCarga: 'The data could not be loaded. Reload the page in a few seconds.',
             fuentes: 'Sources', ashtonRef: 'Ashton CH. <i>Benzodiazepines: How They Work and How to Withdraw</i> (the Ashton Manual). August 2002 revision, table 1 (approximate equivalent oral doses).',
             inadaTabla: '(table 6)', dddRef: 'ATC/DDD Index, oral DDDs', ans: 'anxiolytics', hip: 'benzodiazepine hypnotics', zf: 'Z-drugs', consultado: 'Accessed November 2026.'
@@ -160,10 +160,10 @@
     window.tablaBZ = filas => { cargar(filas); return tablaHTML(); };
 
     function rellenar(sel, elegido, otro) {
-        const lista = Object.keys(F).filter(n => F[n][metodo]).sort((a, b) => nombre(a).localeCompare(nombre(b), lang));
-        // Si el fármaco no está en esta tabla, se vuelve a diazepam (o lorazepam si diazepam ya está en el otro selector)
+        // El fármaco elegido se mantiene aunque el método no lo incluya: se marca «sin dato» y no se sustituye por otro
+        const lista = Object.keys(F).filter(n => F[n][metodo] || n === elegido).sort((a, b) => nombre(a).localeCompare(nombre(b), lang));
         const reserva = ['Diazepam', 'Lorazepam'].find(n => lista.includes(n) && n !== otro) || lista.find(n => n !== otro);
-        sel.innerHTML = lista.map(n => `<option value="${esc(n)}">${esc(nombre(n))}${F[n].z ? T().zDrug : ''}</option>`).join('');
+        sel.innerHTML = lista.map(n => `<option value="${esc(n)}">${esc(nombre(n))}${F[n].z ? T().zDrug : ''}${F[n][metodo] ? '' : T().sinDatoOp}</option>`).join('');
         sel.value = lista.includes(elegido) ? elegido : reserva;
     }
 
@@ -177,6 +177,13 @@
         if (o === d) { res.innerHTML = `<div class="bz-vacio">${t.distintos}</div>`; return; }
         const equiv = convertir(dosis, o, d, metodo);
         const lineas = [];
+        if (!equiv) {
+            const faltan = [o, d].filter(n => !F[n]?.[metodo]).map(n => esc(nombre(n).toLowerCase())).join(` ${t.ni} `);
+            const conDato = Object.keys(METODOS).map(m => [m, convertir(dosis, o, d, m)]).filter(x => x[1])
+                .map(([m, r]) => `${t.con} ${t.metodo[m]}: ≈ ${fmtR(r)} ${lang === 'es' ? 'mg/día' : 'mg/day'} ${t.de} ${esc(nombre(d).toLowerCase())}`);
+            res.innerHTML = `<div class="t"><b>${t.sinDato(t.metodo[metodo], faltan)}</b></div><div class="s">${conDato.length ? conDato.join('<br>') : t.prueba}</div>`;
+            return;
+        }
         if (o !== 'Diazepam' && d !== 'Diazepam' && F.Diazepam?.[metodo]) lineas.push(`${fmt(dosis)} ${t.mgDe(fmtR(convertir(dosis, o, 'Diazepam', metodo)), esc(nombre(o).toLowerCase()))}`);
         const otros = Object.keys(METODOS).filter(m => m !== metodo).map(m => [m, convertir(dosis, o, d, m)]).filter(x => x[1]);
         if (otros.length) lineas.push(otros.map(([m, r]) => `${t.con} ${t.metodo[m]}: ≈ ${fmtR(r)} ${lang === 'es' ? 'mg/día' : 'mg/day'}`).join('<br>'));
@@ -282,7 +289,9 @@
         ['bz-orig', 'bz-dest', 'bz-dosis'].forEach(id => $(id).addEventListener('input', calcular));
         $('bz-swap').addEventListener('click', () => {
             // Al intercambiar, la dosis pasa a ser la equivalente calculada (el punto medio si es un rango)
-            const o = $('bz-orig').value; $('bz-orig').value = $('bz-dest').value; $('bz-dest').value = o;
+            const o = $('bz-orig').value, d = $('bz-dest').value;
+            rellenar($('bz-orig'), d, null);
+            rellenar($('bz-dest'), o, d);
             if (ultimo !== null) $('bz-dosis').value = redondear(ultimo);
             calcular();
         });
