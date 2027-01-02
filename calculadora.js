@@ -4,8 +4,44 @@ const CONFIG = {
     COL_INICIO_DESTINOS: 6        
 };
 
-// Estado global de idioma
-window.currentLang = 'es';
+// Estado global de idioma (compartido con el resto de herramientas)
+const APS_LS_IDIOMA = 'psq_idioma';
+window.currentLang = (() => { try { return localStorage.getItem(APS_LS_IDIOMA) === 'en' ? 'en' : 'es'; } catch (e) { return 'es'; } })();
+
+const APS_EN = {
+    'Haloperidol': 'Haloperidol', 'Risperidona': 'Risperidone', 'Paliperidona': 'Paliperidone', 'Olanzapina': 'Olanzapine',
+    'Quetiapina': 'Quetiapine', 'Aripiprazol': 'Aripiprazole', 'Brexpiprazol': 'Brexpiprazole', 'Cariprazina': 'Cariprazine',
+    'Lurasidona': 'Lurasidone', 'Amisulprida': 'Amisulpride', 'Ziprasidona': 'Ziprasidone'
+};
+function nombreAPS(n, lang) { return (lang || window.currentLang) === 'en' ? (APS_EN[n] || n) : n; }
+
+// Textos fijos de /equivalencias en inglés (atributo data-i18n-aps). El español es el del propio HTML.
+const APS_PAGINA_EN = {
+    nav: 'Tools',
+    h1: 'Antipsychotic equivalence calculator',
+    sub: 'Equivalent dose and switching schedule between antipsychotics, with minimum effective dose, ED95 and maximum dose.',
+    m_h: 'Metrics included',
+    m_1: '<strong>Equivalences:</strong> Maudsley equivalences and therapeutic range.',
+    m_2: '<strong>Max:</strong> maximum dose in the Summary of Product Characteristics.',
+    m_3: '<strong>MED:</strong> minimum effective dose in first-episode psychosis.',
+    m_4: '<strong>ED95:</strong> dose producing 95% of the maximum response.',
+    u_h: 'Clinical use',
+    u_1: '<strong>Switching:</strong> cross-tapering strategies. Schedules follow the matrix in the INTEGRATE supplementary material, except for a few specific decisions based on clinical experience.',
+    u_2: '<strong>Safety:</strong> underdosing and overdosing alerts. The schedule never exceeds the maximum dose.',
+    u_3: '<strong>Optimisation:</strong> adjustment based on the therapeutic range.',
+    start: 'START TOOL',
+    refs: 'References',
+    back: 'BACK TO TOOLS'
+};
+function aplicarIdiomaPaginaAPS() {
+    const els = document.querySelectorAll('[data-i18n-aps]');
+    if (!els.length) return;   // en la ventana de la portada no hay textos de página
+    els.forEach(el => {
+        if (el.textoES === undefined) el.textoES = el.innerHTML;
+        el.innerHTML = window.currentLang === 'en' ? (APS_PAGINA_EN[el.getAttribute('data-i18n-aps')] || el.textoES) : el.textoES;
+    });
+    document.documentElement.lang = window.currentLang;
+}
 
 window.iniciarInterfazCalculadora = async function() {
     const container = document.getElementById('modalData');
@@ -31,6 +67,8 @@ window.iniciarInterfazCalculadora = async function() {
             .res-container { margin-top: 1.5rem; border-radius: 1.5rem; display: none; border: 1px solid rgba(0,0,0,0.08); overflow: hidden; }
             .res-header { padding: 1.5rem; text-align: center; border-bottom: 1px solid rgba(0,0,0,0.05); }
             .res-pauta { padding: 1.5rem; background: var(--bg); }
+            .res-pauta:empty { display: none; }
+            .res-aviso { font-size: 0.95rem; font-weight: 700; }
             
             .pauta-step { display: flex; gap: 1rem; margin-bottom: 1.2rem; position: relative; }
             .pauta-step:not(:last-child)::after { content: ''; position: absolute; left: 17px; top: 35px; bottom: -15px; width: 2px; background: var(--border); opacity: 0.5; }
@@ -58,6 +96,12 @@ window.iniciarInterfazCalculadora = async function() {
         document.head.appendChild(styleTag);
     }
 
+    await cargarDatosAPS();
+    pintarTablaAPS();
+    renderInterfaz();
+};
+
+async function cargarDatosAPS() {
     if (!window.dbCalc) {
         try {
             const response = await fetch(`/?sheet=Data_APS`);
@@ -83,24 +127,30 @@ window.iniciarInterfazCalculadora = async function() {
             });
         } catch (e) { console.error(e); }
     }
-
-    pintarTablaAPS();
-    renderInterfaz();
-};
+}
 
 window.setLanguage = function(lang) {
+    // Se conservan los fármacos, la dosis y el resultado que hubiera en pantalla
+    const estado = {
+        orig: document.getElementById('f_orig').value, dest: document.getElementById('f_dest').value,
+        dosis: document.getElementById('d_orig').value
+    };
+    const conResultado = document.getElementById('res-box').style.display === 'block';
     window.currentLang = lang;
+    try { localStorage.setItem(APS_LS_IDIOMA, lang); } catch (e) { /* sin almacenamiento */ }
+    aplicarIdiomaPaginaAPS();
     pintarTablaAPS();
     renderInterfaz();
-    if (document.getElementById('res-box').style.display === 'block') {
-        ejecutarCalculo(); // Refrescar cálculo con el nuevo idioma
-    }
+    document.getElementById('f_orig').value = estado.orig;
+    document.getElementById('f_dest').value = estado.dest;
+    document.getElementById('d_orig').value = estado.dosis;
+    if (conResultado) ejecutarCalculo();
 };
 
 function renderInterfaz() {
     const isEs = window.currentLang === 'es';
     const container = document.getElementById('modalData');
-    const options = window.listaFarmacos.map(f => `<option value="${f}">${f}</option>`).join('');
+    const options = window.listaFarmacos.map(f => `<option value="${f}">${nombreAPS(f)}</option>`).join('');
     
     container.innerHTML = `
         <div class="calc-ui">
@@ -115,7 +165,7 @@ function renderInterfaz() {
             <select id="f_orig">${options}</select>
             
             <label>${isEs ? 'Dosis Actual (mg/día)' : 'Current Dose (mg/day)'}</label>
-            <input type="number" id="d_orig" step="any" value="10">
+            <input type="number" id="d_orig" step="any" min="0" inputmode="decimal" value="10">
             
             <label>${isEs ? 'Fármaco Destino' : 'Target Drug'}</label>
             <select id="f_dest">${options}</select>
@@ -129,6 +179,9 @@ function renderInterfaz() {
                 <div id="res-pauta" class="res-pauta"></div>
             </div>
         </div>`;
+    // Al cambiar un dato se retira el resultado anterior, que ya no corresponde a lo elegido
+    const ocultar = () => { document.getElementById('res-box').style.display = 'none'; };
+    ['f_orig', 'f_dest', 'd_orig'].forEach(id => document.getElementById(id).addEventListener('input', ocultar));
 }
 
 // --- TRADUCTOR MULTI-IDIOMA ---
@@ -300,11 +353,27 @@ window.ejecutarCalculo = function() {
     const o = window.dbCalc.find(f => f.farmaco === orig);
     const d = window.dbCalc.find(f => f.farmaco === dest);
     
-    if (!o || !d || isNaN(dosis)) return;
+    if (!o || !d) return;
+    if (!(dosis > 0)) {
+        const caja = document.getElementById('res-box');
+        caja.style.display = 'block';
+        caja.style.background = '#f1f5f9';
+        document.getElementById('res-header').innerHTML = `<div class="res-aviso" style="color:#475569;">${isEn ? 'Enter a daily dose greater than 0.' : 'Escribe una dosis diaria mayor que 0.'}</div>`;
+        document.getElementById('res-pauta').innerHTML = '';
+        return;
+    }
 
     const equivalente = (dosis / o.factor) * d.factor;
     const porcentajeRango = (dosis / o.max) * 100;
-    const dosisRango = (porcentajeRango / 100) * d.max;
+    const dosisRango = Math.min((porcentajeRango / 100) * d.max, d.max);
+    // La pauta nunca pasa de la dosis máxima de ficha técnica del fármaco nuevo
+    const superaMax = d.max > 0 && equivalente > d.max;
+    const objetivo = superaMax ? d.max : equivalente;
+    const avisoTope = superaMax && orig !== dest
+        ? `<p class="pauta-tope" style="margin:0 0 1.2rem; padding:0.8rem 1rem; border-radius:0.8rem; background:#fee2e2; color:#991b1b; font-size:0.85rem; line-height:1.45;">${isEn
+            ? `The calculated equivalence (${equivalente.toFixed(1)} mg/day) exceeds the maximum dose of ${nombreAPS(dest)}. The schedule stops at the maximum: <b>${d.max.toFixed(1)} mg/day</b>.`
+            : `La equivalencia calculada (${equivalente.toFixed(1)} mg/día) supera la dosis máxima de ${nombreAPS(dest)}. La pauta se detiene en la máxima: <b>${d.max.toFixed(1)} mg/día</b>.`}</p>`
+        : '';
 
     let bg, color, alerta;
     if (equivalente > d.max) { 
@@ -331,9 +400,9 @@ window.ejecutarCalculo = function() {
     document.getElementById('res-header').innerHTML = `
         <div style="background: rgba(255,255,255,0.7); padding: 1.5rem; border-radius: 1.2rem; margin-bottom: 10px;">
             <div style="font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); margin-bottom: 5px;">
-                ${isEn ? 'Target Dose (Maudsley)' : 'Dosis Objetivo (Maudsley)'}
+                ${isEn ? 'Equivalent dose (Maudsley)' : 'Dosis equivalente (Maudsley)'}
             </div>
-            <div style="font-size: 2.8rem; font-weight: 900; color: var(--text-main);">${equivalente.toFixed(1)} <span style="font-size: 1.2rem;">mg/día</span></div>
+            <div style="font-size: 2.8rem; font-weight: 900; color: var(--text-main);">${equivalente.toFixed(1)} <span style="font-size: 1.2rem;">${isEn ? 'mg/day' : 'mg/día'}</span></div>
             <div style="display: inline-block; margin-top: 10px; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 900; background: white; color: ${color}; border: 1px solid ${color};">${alerta}</div>
         </div>
         <div style="display: flex; justify-content: space-between; padding: 0 10px; font-size: 0.8rem;">
@@ -351,7 +420,8 @@ window.ejecutarCalculo = function() {
         <h4 style="margin:0 0 1.2rem 0; font-size:0.8rem; text-transform:uppercase; color:var(--text-muted);">
             ${isEn ? 'Suggested Strategy' : 'Estrategia Sugerida'}
         </h4>
-        ${orig === dest ? (isEn ? 'Same drug.' : 'Mismo fármaco.') : window.traducirPasos(rawInstr.toString(), dosis, equivalente, orig, dest, d.umbral)}
+        ${avisoTope}
+        ${orig === dest ? (isEn ? 'Same drug.' : 'Mismo fármaco.') : window.traducirPasos(rawInstr.toString(), dosis, objetivo, nombreAPS(orig), nombreAPS(dest), d.umbral)}
         ${orig === dest ? '' : `<p class="pauta-fuente" style="margin:1rem 0 0; font-size:0.72rem; line-height:1.4; color:var(--text-muted);">${window.FUENTE_PAUTAS[isEn ? 'en' : 'es']}</p>`}`;
 };
 
@@ -383,6 +453,8 @@ window.copiarEstrategia = function() {
             texto += `${dia}: [${farm}] ${desc}\n`;
         });
     }
+    const tope = document.querySelector('.pauta-tope');
+    if (tope) texto = texto.replace(/\n+$/, '\n') + `\n${tope.textContent.trim()}\n`;
     texto = texto.replace(/\n+$/, '\n') + `\n${window.FUENTE_PAUTAS[isEn ? 'en' : 'es']}\n`;
 
     navigator.clipboard.writeText(texto).then(() => {
@@ -410,7 +482,7 @@ window.tablaAPS = function(filas, lang) {
     return `<h2>${en ? 'Antipsychotic equivalence table' : 'Tabla de equivalencia de antipsicóticos'}</h2>
 <p>${en ? 'Oral dose, in mg/day, equivalent to <b>10 mg of olanzapine</b> (Maudsley), with the reference doses used by the calculator.' : 'Dosis oral, en mg/día, equivalente a <b>10 mg de olanzapina</b> (Maudsley), con las dosis de referencia que usa la calculadora.'}</p>
 <div class="psq-tabla-caja"><table class="psq-tabla"><thead><tr>${cab.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${
-        farmacos.map(f => `<tr><th scope="row">${f[0].toString().trim()}</th><td><b>${fmt(10 * n(f[1]) / n(base[1]))}</b></td><td>${fmt(n(f[4]))}</td><td>${fmt(n(f[2]))}</td><td>${fmt(n(f[3]))}</td></tr>`).join('')}</tbody></table></div>
+        farmacos.map(f => `<tr><th scope="row">${nombreAPS(f[0].toString().trim(), lang || 'es')}</th><td><b>${fmt(10 * n(f[1]) / n(base[1]))}</b></td><td>${fmt(n(f[4]))}</td><td>${fmt(n(f[2]))}</td><td>${fmt(n(f[3]))}</td></tr>`).join('')}</tbody></table></div>
 <p class="psq-tabla-nota">${en
         ? 'Minimum effective: first-episode psychosis. ED95: dose producing 95% of the maximum response in the meta-analysis by Leucht et al. (2020). Maximum: Summary of Product Characteristics. Equivalences are approximate: adjust the dose to response and tolerability.'
         : 'Mínima eficaz: primer episodio psicótico. ED95: dosis con la que se alcanza el 95 % de la respuesta máxima en el metaanálisis de Leucht et al. (2020). Máxima: ficha técnica. Las equivalencias son orientativas: ajusta la dosis según la respuesta y la tolerabilidad.'}</p>
@@ -420,4 +492,10 @@ function pintarTablaAPS() {
     const s = document.getElementById('aps-tabla');
     const html = s && window.dbRaw ? window.tablaAPS(window.dbRaw, window.currentLang) : '';
     if (html) s.innerHTML = html;
+}
+
+// En la página propia, el idioma elegido se aplica al abrirla, sin esperar a iniciar la herramienta
+if (window.currentLang === 'en' && document.querySelector('[data-i18n-aps]')) {
+    aplicarIdiomaPaginaAPS();
+    cargarDatosAPS().then(pintarTablaAPS);
 }
